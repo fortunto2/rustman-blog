@@ -25,6 +25,7 @@ The method behind them is [[harness-engineering-summary]].
 - [[tdd-inside-the-agent-loop]]: agent-run TDD cost 3 to 8 times the tokens with no better tests or design
 - [[control-bot]]: my private Telegram bot: cards instead of chat text, a queue in front of Claude Code, one send path with no model in it, and eight rules that each came from an incident
 - [[claude-code-channels]]: channels push outside events into an open session: my Telegram bot wired into the session that runs my day, a voice, a 40-line channel for your own product
+- [[mcp-events]]: the MCP extension for server-to-agent events (poll, push, webhook); what it would replace in our tick loop, and why not yet
 - [[claude-code-anatomy]]: Claude Code reverse-engineered: the seven-part loop, five layers of compaction, deny-first permissions
 - [[claude-code-code-mode]]: Code Mode, where the model writes JavaScript that makes the tool calls: measured on one task, half the model calls, a quarter fewer tokens, 2.4x slower; hooks still see every call
 - [[self-improving-harness]]: a Nov 2026 paper says harnesses should diagnose, patch, validate and deploy their own code; mapped onto my sensors, case log and nightly loops, with the gaps: no deploy gate, a checker the agent can edit, no early-stop rule
