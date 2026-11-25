@@ -29,6 +29,8 @@ claude plugin install solo@solo --scope user
 |---|---|---|
 | `solo:transcribe` | Speech to text on your machine: large-v3 on the Mac's GPU, language per stretch of speech, `.srt`, word timings for editing, optional speaker labels | [[creative-video-transcribe]] |
 | `solo:video-edit` | Footage to a film: the cut as a script, cutaways that match the words, the hook by eye, a critic pass, score and radio cleanup, masters for YouTube, Reels and messengers | [[creative-video-agent-cut]], [[creative-video-sound]], [[creative-video-shipping]] |
+| `solo:video-reverse` | Take a finished video apart shot by shot (rea-video): filmed, AI, 3D or code, camera, light, sound, and a remake plan | [[creative-video-reverse-and-html]] |
+| `solo:html-video` | Title cards, animated diagrams and promo shots from an HTML page, rendered to MP4 (HyperFrames) | [[creative-video-reverse-and-html]] |
 | `solo:stem-split` | Split a song or a film's soundtrack into vocals, drums, bass and other with Demucs, on the Mac GPU (60 s of music in 8 s) | [[creative-video-sound]] |
 | `solo:youtube-channel` | Upload from the terminal with two subtitle tracks, thumbnails, publish, link Shorts, read analytics | [[creative-video-shipping]] |
 
