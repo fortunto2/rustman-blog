@@ -24,6 +24,13 @@ piece only for another that says the same vowel, so a phrase stays a phrase.
 <source src="/media/projects/kubyz-breaker/demo.mp4" type="video/mp4">
 </video>
 
+## Listen: the album
+
+KUBYZ BREAKER, 13 tracks played live on the FM-1 by this firmware, one take each.
+
+<iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" style="border-radius:8px;margin:0.5em 0 1em"
+src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/2337321633&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0;clear:both">
 <a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Download the firmware</a>
 <a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Kubyz sound pack (free)</a>
