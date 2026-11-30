@@ -1,6 +1,6 @@
 ---
 type: project
-description: "Open-source firmware for the M-VAVE FM-1 that chops breaks played on the Bashkir kubyz (mouth harp): long melodic pieces, rests and vowel-true swaps instead of 16th-note clicks. 13 modes from rave to ambient, stems over USB, a free CC BY sound pack, and a Claude skill that plays it."
+description: "Open-source firmware for the M-VAVE FM-1 that chops breaks played on the Bashkir kubyz (mouth harp): long melodic pieces, rests and vowel-true swaps instead of 16th-note clicks. 13 modes from rave to ambient, stems over USB, a free royalty-free sound pack, and a Claude skill that plays it."
 title: "KUBYZ BREAKER — a break chopper for the FM-1 played on the Bashkir kubyz"
 created: 2026-11-30
 tags: [creative, project, open-source, kubyz, music, firmware, fm-1, hardware, bashkir, claude]
@@ -8,7 +8,7 @@ project_type: tool
 publish: true
 source_url: "https://github.com/fortunto2/kubyz-breaker"
 github: fortunto2/kubyz-breaker
-index_line: "KUBYZ BREAKER: open-source FM-1 firmware that chops real kubyz recordings into ambient, house, dub and rave; free CC BY kubyz sound pack; a Claude skill drives it over USB MIDI"
+index_line: "KUBYZ BREAKER: open-source FM-1 firmware that chops real kubyz recordings into ambient, house, dub and rave; free royalty-free kubyz sound pack; a Claude skill drives it over USB MIDI"
 ---
 
 # KUBYZ BREAKER
@@ -26,7 +26,7 @@ piece only for another that says the same vowel, so a phrase stays a phrase.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0;clear:both">
 <a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Download the firmware</a>
-<a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Kubyz sound pack (CC BY)</a>
+<a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Kubyz sound pack (free)</a>
 <a href="https://github.com/fortunto2/kubyz-breaker" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Source on GitHub</a>
 </div>
 
@@ -37,7 +37,7 @@ The fork keeps the machine and changes what it plays and how:
 
 | | LOAF BREAKER | KUBYZ BREAKER |
 |---|---|---|
-| Breaks | Amen and record breaks | 10 recordings of a real kubyz, my own, free as a CC BY pack |
+| Breaks | Amen and record breaks | 10 recordings of a real kubyz, my own, a free royalty-free pack |
 | Main page knobs | gate, break and drum filters | 13 KUBYZ modes, SPAN, LENGTH, SPACE (FX held: the old ones) |
 | Slices | 16ths | an 8th up to a bar, rests, swaps only within a vowel |
 | Patterns | empty | 64 built in, made on the kubyz |
@@ -58,8 +58,10 @@ The fork keeps the machine and changes what it plays and how:
 
 ## The sound pack
 
-Every kubyz recording behind the firmware, raw and tuned, Tatar, Bashkir and Yakut, free under CC BY 4.0: use them
-in your own tracks, credit "kubyz recordings by fortunto2". All of it is my own playing.
+Every kubyz recording behind the firmware, raw and tuned, Tatar, Bashkir and Yakut, free to use in your own tracks,
+commercial included. Credit "kubyz recordings by RUST"; don't resell them as a pack and don't register them with
+Content ID ([the licence](https://github.com/fortunto2/kubyz-breaker/blob/main/breaks/LICENSE.md)). All of it is my
+own playing.
 
 ## Play it from Claude
 
