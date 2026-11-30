@@ -13,8 +13,6 @@ index_line: "KUBYZ BREAKER: open-source FM-1 firmware that chops real kubyz reco
 
 # KUBYZ BREAKER
 
-<img src="/media/projects/kubyz-breaker/icon.png" alt="KUBYZ BREAKER" width="220" style="float:right;margin:0 0 1em 1.5em">
-
 Firmware for the M-VAVE FM-1, a pocket synth, that turns it into a break chopper for the Bashkir kubyz. The kubyz
 is a mouth harp: one steel reed, and the mouth shapes it into vowels. Chopped into 16ths like an Amen break, all of
 that turns into clicks. Here the machine plays longer pieces of a real kubyz recording, leaves rests, and swaps one
