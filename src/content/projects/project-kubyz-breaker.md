@@ -30,6 +30,20 @@ piece only for another that says the same vowel, so a phrase stays a phrase.
 <a href="https://github.com/fortunto2/kubyz-breaker" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Source on GitHub</a>
 </div>
 
+## What changed from LOAF BREAKER
+
+It is a GitHub fork of FLEXOR's [LOAF BREAKER](https://github.com/FLEXOR-R/loaf-breaker), a hardcore break chopper.
+The fork keeps the machine and changes what it plays and how:
+
+| | LOAF BREAKER | KUBYZ BREAKER |
+|---|---|---|
+| Breaks | Amen and record breaks | 10 recordings of a real kubyz, my own, free as a CC BY pack |
+| Main page knobs | gate, break and drum filters | 13 KUBYZ modes, SPAN, LENGTH, SPACE (FX held: the old ones) |
+| Slices | 16ths | an 8th up to a bar, rests, swaps only within a vowel |
+| Tuning | as recorded | C# at 120 BPM, the reed's note; kick tail G#1 |
+| USB audio | stereo | master + dry break and drum stems |
+| Control | on the device | also from a computer or Claude, over USB MIDI |
+
 ## What it does
 
 - **13 KUBYZ modes** on the main page's knobs, from RAVE (16ths) through HOUSE, DEEP, DUB and PHRASE to AMBIENT,
