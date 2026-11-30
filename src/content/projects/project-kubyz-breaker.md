@@ -40,6 +40,7 @@ The fork keeps the machine and changes what it plays and how:
 | Breaks | Amen and record breaks | 10 recordings of a real kubyz, my own, free as a CC BY pack |
 | Main page knobs | gate, break and drum filters | 13 KUBYZ modes, SPAN, LENGTH, SPACE (FX held: the old ones) |
 | Slices | 16ths | an 8th up to a bar, rests, swaps only within a vowel |
+| Patterns | empty | 64 built in, made on the kubyz |
 | Tuning | as recorded | C# at 120 BPM, the reed's note; kick tail G#1 |
 | USB audio | stereo | master + dry break and drum stems |
 | Control | on the device | also from a computer or Claude, over USB MIDI |
