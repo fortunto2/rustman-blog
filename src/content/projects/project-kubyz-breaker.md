@@ -53,8 +53,8 @@ it. Ask "make it more ambient" and Claude switches the mode, bends the knobs, tu
 
 ## The kubyz elsewhere
 
-- [KubizBeat](/projects/kubizbeat/), the kubyz on the iPhone.
-- [SuperDuper DSP](/projects/superduper-dsp/): the Kubyz plugin for your DAW, a synthesized reed and mouth.
+- [[project-kubizbeat|KubizBeat]], the kubyz on the iPhone.
+- [[project-superduper-dsp|SuperDuper DSP]]: the Kubyz plugin for your DAW, a synthesized reed and mouth.
 
 Built on [LOAF BREAKER](https://github.com/FLEXOR-R/loaf-breaker) by FLEXOR, CHOPPAH by Laurens Profittlich and
 fm1-base by Charles Vestal. Code MPL-2.0.

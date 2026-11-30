@@ -55,3 +55,4 @@ Swift + SwiftUI + AVAudioEngine. On-device audio synthesis, no server, no intern
 - [[portfolio-approach]] — niche cultural app in the portfolio
 - [[creative-music-with-claude]] — playing the kubyz from REAPER through Claude, alongside the rest of the plugins
 - [[project-superduper-dsp]] — the same kubyz physical-modeling engine ships as the **Kubyz** synth in the desktop CLAP plugin suite (Rust), reused from iOS into a DAW instrument
+- [[project-kubyz-breaker]] — the kubyz on hardware: FM-1 firmware that chops recordings of a real kubyz into breaks, with the recordings as a free CC BY sound pack
