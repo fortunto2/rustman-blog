@@ -42,10 +42,10 @@ page you can install it on an FM-1 over USB (Chrome or Edge), back up your patte
 your computer to film it, as in the video above.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0;clear:both">
-<a href="https://fortunto2.github.io/kubyz-breaker/emu/" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Play it in the browser</a>
-<a href="https://fortunto2.github.io/kubyz-breaker/install/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Install on your FM-1</a>
-<a href="https://fortunto2.github.io/kubyz-breaker/mirror/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Screen mirror</a>
-<a href="https://thefirmwarehub.com/firmware/kubyzbreaker/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">On the Firmware Hub</a>
+<a href="https://fortunto2.github.io/kubyz-breaker/emu/" data-sda-event="kubyz_emu_opened" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Play it in the browser</a>
+<a href="https://fortunto2.github.io/kubyz-breaker/install/" data-sda-event="kubyz_install_opened" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Install on your FM-1</a>
+<a href="https://fortunto2.github.io/kubyz-breaker/mirror/" data-sda-event="kubyz_mirror_opened" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Screen mirror</a>
+<a href="https://thefirmwarehub.com/firmware/kubyzbreaker/" data-sda-event="kubyz_hub_opened" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">On the Firmware Hub</a>
 </div>
 
 ## What changed from LOAF BREAKER
