@@ -18,7 +18,7 @@ is a mouth harp: one steel reed, and the mouth shapes it into vowels. Chopped in
 that turns into clicks. Here the machine plays longer pieces of a real kubyz recording, leaves rests, and swaps one
 piece only for another that says the same vowel, so a phrase stays a phrase.
 
-<video controls preload="none" poster="/media/projects/kubyz-breaker/demo-poster.jpg" style="width:100%;max-width:540px;border-radius:8px;margin:1em 0">
+<video controls preload="metadata" poster="/media/projects/kubyz-breaker/demo-poster.jpg" style="width:100%;max-width:860px;border-radius:8px;margin:1em 0">
 <source src="/media/projects/kubyz-breaker/demo.mp4" type="video/mp4">
 </video>
 
@@ -33,6 +33,19 @@ src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists
 <a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Download the firmware</a>
 <a href="https://github.com/fortunto2/kubyz-breaker/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Kubyz sound pack (free)</a>
 <a href="https://github.com/fortunto2/kubyz-breaker" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Source on GitHub</a>
+</div>
+
+## Try it without an FM-1
+
+The firmware also runs in the browser, with sound: the same code the FM-1 runs, built for the web. From the same
+page you can install it on an FM-1 over USB (Chrome or Edge), back up your patterns, or put the FM-1's screen big on
+your computer to film it, as in the video above.
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0;clear:both">
+<a href="https://fortunto2.github.io/kubyz-breaker/emu/" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111;color:#fff;font-weight:600;text-decoration:none">Play it in the browser</a>
+<a href="https://fortunto2.github.io/kubyz-breaker/install/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Install on your FM-1</a>
+<a href="https://fortunto2.github.io/kubyz-breaker/mirror/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">Screen mirror</a>
+<a href="https://thefirmwarehub.com/firmware/kubyzbreaker/" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">On the Firmware Hub</a>
 </div>
 
 ## What changed from LOAF BREAKER
