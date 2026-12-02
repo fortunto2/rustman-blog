@@ -74,3 +74,5 @@ Currently `alpha` — the spec will shift, and no large ecosystem has adopted it
 - [[context-engineering]] — two-layer file (machine values + human rationale) is a concrete realization of "context as code"
 - [[claude-code-anatomy]] — same observation at a higher level: the operational scaffolding (linter, spec, tokens) is where quality lives, not the generation itself
 - [[project-solo-factory]] — candidate for adoption: one `DESIGN.md` per stack template, linted in scaffold output
+
+Where to find the examples to show the agent next to the spec: [[design-inspiration-sources]].

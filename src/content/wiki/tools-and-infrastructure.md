@@ -38,6 +38,10 @@ in [[infra-two-tools]]; my own open-source tools are on [/projects/](/projects/)
 - [[dns-320l-openwrt-without-uart]]: an old D-Link DNS-320L NAS moved to OpenWrt 25.12 with no serial cable, by un-marking one read-only partition in Alt-F's device tree
 - [[zero-trust-private-network]]: a private network on Cloudflare Zero Trust instead of a VPN: tunnels, Access logins for people and agents, SSH without keys, WARP private IPs
 
+## Design references
+
+- [[design-inspiration-sources]]: a viral list of 17 AI-design sites checked one by one; mobbin, 60fps (with an MCP), beui, posts.design and iconly are worth keeping
+
 ## The terminal
 
 - [[tv-terminal-search]]: a fuzzy finder over this wiki, docs and stacks
