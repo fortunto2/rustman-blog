@@ -81,7 +81,7 @@ flowchart LR
 | **nauty** (canonical forms, C++ `-lnautyL1`) | #757: enumerate structures without isomorphic copies | settled (16,9) and (18,10) |
 | **HiGHS** LP (scipy `linprog`) | kissing d=12: sequential LP on the active pairs | took #1; basin hopping and L-BFGS never got below 0.5423 |
 | **Group-product DP** in C++ (residues mod 12 / mod 4, 256-bit counts) | Romanoff C₄₅ | 52 primes in 97 min on 2 cores; then a verified tail cutoff cut the final pairing from 97 min to 52 s |
-| **CP-SAT with a prescribed symmetry group** | Boolean degree/sensitivity (C₃₇, C₄₄) | a point that was UNKNOWN for 20 s became INFEASIBLE in 0.4-1.5 s |
+| **CP-SAT with a prescribed symmetry group** | Boolean degree/sensitivity (C₃₇, C₄₄) | cases that stayed UNKNOWN after 20-30 s became INFEASIBLE in 0.4-10.7 s |
 | **Exact rationals** (`fractions`, sympy) | every certificate | the float result is a hint, the rational one is the claim |
 | ShinkaEvolve + embeddings novelty filter | program evolution | useful only where there was no structure to exploit |
 
