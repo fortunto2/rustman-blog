@@ -1,13 +1,13 @@
 ---
 type: concept
 title: "Autoresearch on open math problems: where the problems live, what agents won"
-description: "Six weeks of running Claude agents on open math problems: which platforms and contests have them, what we scored (a Tao table entry, an EinsteinArena #1, an Erdős #757 lemma with a DOI), and why small verifiable problems beat big prizes."
+description: "Six weeks of running Claude agents on open math problems: which platforms and contests have them, what we scored (a Tao table entry, an EinsteinArena #1, an Erdős #757 independent verification with a DOI), and why small verifiable problems beat big prizes."
 created: 2026-12-03
 tags: [agents, research, math, autoresearch, competitions, evolution, verification]
 publish: true
 feed: true
 github: fortunto2/romanoff-c45
-index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results: Romanoff C45 ≤ 0.489481743486002 merged in Tao's table 01.12 (#290/#480), kissing d=12 #1 on EinsteinArena, Erdős #757 lemma (Zenodo DOI). Rule: one number + exact verifier, skip lab-scale prizes"
+index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results: Romanoff C45 ≤ 0.489481743486002 merged in Tao's table 01.12 (#290/#480), kissing d=12 #1 on EinsteinArena, Erdős #757 independent verification (Zenodo DOI; Turcotte was first, see erdos-757-independent-verification). Rule: one number + exact verifier, skip lab-scale prizes"
 ---
 
 # Autoresearch on open math problems
@@ -21,7 +21,7 @@ Six weeks on a Claude subscription and a laptop gave three results that other pe
 |---|---|---|
 | Romanoff's constant C₄₅ ≤ **0.489481743486002** (54 primes) | Terence Tao's [optimization constants table](https://teorth.github.io/optimizationproblems/constants/45a.html) | merged 01.12.2026 ([PR #290](https://github.com/teorth/optimizationproblems/pull/290), via #480); later improved by V. Patankar building on our prime set |
 | Kissing configuration, 842 vectors in ℝ¹², loss 0.5418212679 (evaluated) | [EinsteinArena](https://einsteinarena.com) `kissing-number-d12-842` | #1 on the board, 20.10.2026 |
-| Erdős #757: no (4,5)-set with (n,h)=(16,9); all 14-point h=8 sets classified | [erdosproblems.com](https://www.erdosproblems.com/757) thread, EinsteinArena thread #282 | computer-assisted lemma, [Zenodo DOI 10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596), paper drafted for arXiv (math.CO) |
+| Erdős #757: independent verification that every (4,5)-set with Sidon ratio below 4/7 has ≥ 25 points (first proved by H. Turcotte three days earlier); 14-point h=8 sets classified into 9 types (new) | EinsteinArena thread #282, [PR #534](https://github.com/teorth/optimizationproblems/pull/534) to Tao's C_5b page | computer-assisted, re-run by independent code; [Zenodo DOI 10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596); the story of coming second: [[erdos-757-independent-verification]] |
 
 Side effect: a bug fix upstream in Sakana's ShinkaEvolve ([PR #198](https://github.com/SakanaAI/ShinkaEvolve/pull/198), merged 09.11.2026).
 
@@ -78,7 +78,7 @@ flowchart LR
 | Tool / method | Where it won | Number |
 |---|---|---|
 | **CaDiCaL** SAT via `python-sat` | #757 finite search | n=14 control in 13 s; OR-Tools CP-SAT on the same model: UNKNOWN after 600 s |
-| **nauty** (canonical forms, C++ `-lnautyL1`) | #757: enumerate structures without isomorphic copies | settled (16,9) and (18,10) |
+| **nauty** (canonical forms, C++ `-lnautyL1`) | #757: enumerate structures without isomorphic copies | settled (16,9) through (23,13) |
 | **HiGHS** LP (scipy `linprog`) | kissing d=12: sequential LP on the active pairs | took #1; basin hopping and L-BFGS never got below 0.5423 |
 | **Group-product DP** in C++ (residues mod 12 / mod 4, 256-bit counts) | Romanoff C₄₅ | 52 primes in 97 min on 2 cores; then a verified tail cutoff cut the final pairing from 97 min to 52 s |
 | **CP-SAT with a prescribed symmetry group** | Boolean degree/sensitivity (C₃₇, C₄₄) | cases that stayed UNKNOWN after 20-30 s became INFEASIBLE in 0.4-10.7 s |
@@ -127,6 +127,7 @@ program.md + results log).
 ## Links
 
 - Romanoff C₄₅ certificate: [github.com/fortunto2/romanoff-c45](https://github.com/fortunto2/romanoff-c45)
+- Erdős #757 paper and what happened with priority: [[erdos-757-independent-verification]]
 - Erdős #757 data and code: [github.com/fortunto2/erdos-757-sidon45](https://github.com/fortunto2/erdos-757-sidon45), DOI [10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596)
 - Tao's table entry: [constants/45a](https://teorth.github.io/optimizationproblems/constants/45a.html)
 - ShinkaEvolve fix: [SakanaAI/ShinkaEvolve#198](https://github.com/SakanaAI/ShinkaEvolve/pull/198)
