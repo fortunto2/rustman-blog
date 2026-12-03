@@ -73,6 +73,50 @@ flowchart LR
   the C₄₅ certificate before the merge.
 - **Small machine.** Apple M5, 32 GB, no CUDA; long runs overnight.
 
+## What helped: libraries, algorithms, habits
+
+| Tool / method | Where it won | Number |
+|---|---|---|
+| **CaDiCaL** SAT via `python-sat` | #757 finite search | n=14 control in 13 s; OR-Tools CP-SAT on the same model: UNKNOWN after 600 s |
+| **nauty** (canonical forms, C++ `-lnautyL1`) | #757: enumerate structures without isomorphic copies | settled (16,9) and (18,10) |
+| **HiGHS** LP (scipy `linprog`) | kissing d=12: sequential LP on the active pairs | took #1; basin hopping and L-BFGS never got below 0.5423 |
+| **Group-product DP** in C++ (residues mod 12 / mod 4, 256-bit counts) | Romanoff C₄₅ | 52 primes in 97 min on 2 cores; then a verified tail cutoff cut the final pairing from 97 min to 52 s |
+| **CP-SAT with a prescribed symmetry group** | Boolean degree/sensitivity (C₃₇, C₄₄) | a point that was UNKNOWN for 20 s became INFEASIBLE in 0.4-1.5 s |
+| **Exact rationals** (`fractions`, sympy) | every certificate | the float result is a hint, the rational one is the claim |
+| ShinkaEvolve + embeddings novelty filter | program evolution | useful only where there was no structure to exploit |
+
+Rule of thumb that held every time: **exact structure first** (bounds, then SAT/LP with symmetry
+breaking), continuous polishing second, evolution last.
+
+Habits that caught real bugs before they became claims:
+
+- **Known-answer control on every run.** A batch on Shannon capacity of C₇ reported "0 valid bases
+  everywhere", including the one input where the published answer must appear. Cause: a screen
+  passed ~840k candidates and a cap kept an arbitrary 5000 with equal scores. The null result was
+  retracted; the log now prints how much it truncated.
+- **Two independent counters.** The Romanoff DP's counts overflowed `u128` (the total is ≈1e47 >
+  2¹²⁸). The DP's own total check overflowed the same way and passed; the verifier's big-int total
+  would have failed. Bins are 256-bit now.
+- **Reproduce the previous record byte for byte** before trying to beat it (Yoo's and Griego's
+  histograms, PR #281's sha256), so the pipeline is proven on someone else's answer first.
+
+### What transfers to other projects (Rust included)
+
+Nothing here was written in Rust (Python + C++ hot loops), but the pattern carries over directly:
+
+- **Checked or wide integers on anything that counts.** The `u128` overflow above is exactly the
+  silent wraparound that release-mode Rust also gives you. Use `checked_*`/`u256` types or a big-int
+  crate for totals, and verify the total by a second, independent path.
+- **A verifier separate from the optimiser**, with exact arithmetic, as a CLI that a stranger can run.
+  In Rust that is a small binary next to the solver, not a function inside it.
+- **SAT/LP/MIP before heuristics** for scheduling, packing, allocation or matching problems in a
+  product. Rust has bindings for these solvers (`rustsat` with CaDiCaL, `highs`, `good_lp`); not
+  tested here, check before relying on them.
+- **Symmetry breaking and canonical forms** whenever a search revisits equivalent states (layouts,
+  configs, game states): shrinks the search by the size of the group.
+- **Log truncation.** Any cap (top-N, timeout, beam width) prints what it dropped, or a "nothing
+  found" is worthless.
+
 ## What it has in common with daily work
 
 The research loop is the same loop as running a product or a dev cycle: name the number, let
