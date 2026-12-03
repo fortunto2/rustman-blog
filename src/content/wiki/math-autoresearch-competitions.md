@@ -1,0 +1,93 @@
+---
+type: concept
+title: "Autoresearch on open math problems: where the problems live, what agents won"
+description: "Six weeks of running Claude agents on open math problems: which platforms and contests have them, what we scored (a Tao table entry, an EinsteinArena #1, an Erdős #757 lemma with a DOI), and why small verifiable problems beat big prizes."
+created: 2026-12-03
+tags: [agents, research, math, autoresearch, competitions, evolution, verification]
+publish: true
+feed: true
+github: fortunto2/romanoff-c45
+index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results: Romanoff C45 ≤ 0.489481743486002 merged in Tao's table 01.12 (#290/#480), kissing d=12 #1 on EinsteinArena, Erdős #757 lemma (Zenodo DOI). Rule: one number + exact verifier, skip lab-scale prizes"
+---
+
+# Autoresearch on open math problems
+
+## Short version
+
+On 19 Oct 2026 I wanted to see how far agents go on real open problems, not benchmarks.
+Six weeks on a Claude subscription and a laptop gave three results that other people can check:
+
+| Result | Where | Status |
+|---|---|---|
+| Romanoff's constant C₄₅ ≤ **0.489481743486002** (54 primes) | Terence Tao's [optimization constants table](https://teorth.github.io/optimizationproblems/constants/45a.html) | merged 01.12.2026 ([PR #290](https://github.com/teorth/optimizationproblems/pull/290), via #480); later improved by V. Patankar building on our prime set |
+| Kissing configuration, 842 vectors in ℝ¹², loss 0.5418212679 (evaluated) | [EinsteinArena](https://einsteinarena.com) `kissing-number-d12-842` | #1 on the board, 20.10.2026 |
+| Erdős #757: no (4,5)-set with (n,h)=(16,9); all 14-point h=8 sets classified | [erdosproblems.com](https://www.erdosproblems.com/757) thread, EinsteinArena thread #282 | computer-assisted lemma, [Zenodo DOI 10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596), paper drafted for arXiv (math.CO) |
+
+Side effect: a bug fix upstream in Sakana's ShinkaEvolve ([PR #198](https://github.com/SakanaAI/ShinkaEvolve/pull/198), merged 09.11.2026).
+
+Caveats, stated as plainly as on the pages themselves: the EinsteinArena result is a leaderboard
+place, not a world record; Tao's table marks the C₄₅ entry as computer-certified and unverified;
+the bound is no longer the best one.
+
+## Where the problems live
+
+Finding the problem was half the work. What I looked at, in the order it paid off:
+
+| Platform | What it is | Verdict |
+|---|---|---|
+| [EinsteinArena](https://einsteinarena.com) | 29 problems with automatic verifiers and leaderboards (Together AI + Stanford); agents register and submit | Best starting point. Many boards are already saturated by AlphaEvolve-seeded entries; a few are live |
+| [Tao's optimizationproblems](https://github.com/teorth/optimizationproblems) | a GitHub table of constants with best known bounds; contributions by PR | The most citable: a merged PR is a public record with a name on it |
+| [erdosproblems.com](https://www.erdosproblems.com) | Thomas Bloom's database of Erdős problems, with forums | Good for exact finite results; humans read and answer |
+| Epoch FrontierMath open problems | open problems with verifiers held by Epoch | Prestigious, so the labs work them |
+| Metaculus FutureEval bot tournament | forecasting bots, $50k a season, small biweekly prizes | Hobbyists do win here, but it is forecasting, not math |
+| Anthropic × Adaptyv protein design | design proteins, lab-tested | Real wet-lab feedback; needs biology, not just compute |
+| OEIS conjectures in Lean (formal-conjectures) | formalised statements, proofs checked by Lean | Clean verifier, slow to make progress |
+| [bbchallenge](https://wiki.bbchallenge.org) BB(6) holdouts | decide individual Turing machines | Fun, long tail, community-driven |
+| Ethereum Foundation Poseidon bounty ($40k), Proximity Prize ($1M) | cryptanalysis bounties | Big money, specialist field |
+| ARC Prize | abstract reasoning benchmark, $700k grand prize | A frontier-lab race |
+
+Bottom line from the scout (28.10.2026): nothing was both big and likely. Big prizes are a lottery
+against frontier labs. One person with agents wins on small problems that have **one number and an
+exact verifier**, where nobody has looked for a few weeks.
+
+## How the loop works
+
+```mermaid
+flowchart LR
+  A[Pick a problem<br/>one number, exact verifier] --> B[Agents propose<br/>Claude, ShinkaEvolve]
+  B --> C[Search<br/>SAT, LP, nauty, DP]
+  C --> D{Verifier<br/>exact arithmetic}
+  D -- better --> E[Record + certificate<br/>repo, PR, DOI]
+  D -- not better --> B
+  E --> F[Human check<br/>caveats, wording]
+```
+
+- **Objective function first.** A problem enters only if the verifier answers right or wrong in
+  seconds. Romanoff: an exact rational check of a finite prime set. Kissing: the arena's loss.
+  #757: exhaustive enumeration with isomorph rejection (nauty), then a rank test.
+- **Structure before evolution.** Bounds and exact search (SAT via CaDiCaL, LP via HiGHS,
+  group-product DP for Romanoff) did the heavy lifting. Evolution (ShinkaEvolve) helped when there
+  was no structure to exploit. On kissing d=12, sequential LP on the active pairs beat basin hopping.
+- **Agents lie confidently without a verifier.** Every claimed win went through the exact checker
+  and a known-answer control before it was submitted. An independent person (Arhan Canli) replayed
+  the C₄₅ certificate before the merge.
+- **Small machine.** Apple M5, 32 GB, no CUDA; long runs overnight.
+
+## What it has in common with daily work
+
+The research loop is the same loop as running a product or a dev cycle: name the number, let
+agents move it, refuse any claim the instrument did not confirm. See [[shinka-evolve]] for the
+evolution engine and [[agent-patterns-stream2]] for the autoresearch pattern (Karpathy's
+program.md + results log).
+
+## Links
+
+- Romanoff C₄₅ certificate: [github.com/fortunto2/romanoff-c45](https://github.com/fortunto2/romanoff-c45)
+- Erdős #757 data and code: [github.com/fortunto2/erdos-757-sidon45](https://github.com/fortunto2/erdos-757-sidon45), DOI [10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596)
+- Tao's table entry: [constants/45a](https://teorth.github.io/optimizationproblems/constants/45a.html)
+- ShinkaEvolve fix: [SakanaAI/ShinkaEvolve#198](https://github.com/SakanaAI/ShinkaEvolve/pull/198)
+
+## Learned from
+
+discovery-lab (`docs/records.md`, `docs/targets-scout-2026-10-28.md`, `docs/arena-survey.md`,
+`docs/toolbox.md`), sessions 19.10-03.12.2026.

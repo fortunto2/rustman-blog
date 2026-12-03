@@ -89,6 +89,7 @@ on screen as a caption. Length 6-15 s.
 - **Numbers on screen come from the spec page**, verbatim (how many inputs, outputs, channels).
 
 Details and the shot-list template: [references/directing.md](references/directing.md).
+How things move (measured defaults, slop tells, the across-the-years genre) and the scripted motion gates every render passes: [references/motion.md](references/motion.md).
 
 ### Edit in a timeline, on the beat, one film per hook
 
