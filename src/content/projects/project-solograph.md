@@ -158,3 +158,4 @@ As a [[agent-memory-architecture|memory system]]: episodic memory (session_searc
 - [[code-graph-mcp-landscape]] — the tools solograph sits among, October 2026
 - [[graphify-vs-solograph]] — the closest competitor and what to take from it
 - [[agent-toolkit-landscape]] — where solograph fits in the ecosystem
+- [[e-means-kmeans-replacement]] — k-means for a vector index, only once the KB passes ~10^6 vectors

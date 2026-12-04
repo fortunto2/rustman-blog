@@ -366,17 +366,6 @@ claude mcp add iphone -s user -- iph mcp   # the same commands as MCP tools
   not open into a log, an issue or a report.
 - `iph batch` (JSON steps) and `iph script` (JavaScript: `read()`, `tap()`,
   `scroll()`) make a walk repeatable; save the walk next to the feature.
-- **A drag is `iph swipe x1,y1,x2,y2`** — it reaches a SwiftUI `DragGesture`
-  (moving a sticker, a point on a volume curve). `read` afterwards: the moved
-  control's frame or value is the proof, not the swipe's exit code.
-- **Judge a render by the file, not the screen.** What the app wrote into its
-  Documents comes back over the same pairing, no Finder, no AirDrop:
-  `xcrun devicectl device info files --device <UDID> --domain-type appDataContainer --domain-identifier com.example.app --username mobile --subdirectory Documents/<dir>`
-  lists it, `xcrun devicectl device copy from --device <UDID> --domain-type appDataContainer --domain-identifier com.example.app --user mobile --source Documents/<dir>/<file> --destination <local>`
-  pulls it; then cut frames with ffmpeg and look. A fade or an overlay that
-  only exists in the export can be checked nowhere else.
-- **Walk with the volume at zero.** The phone is somebody's; a film with music
-  at night is not a test step.
 
 ## Debugging a stall on a real device below iOS 27 (no screenshots there)
 

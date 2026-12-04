@@ -30,6 +30,7 @@ in [[infra-two-tools]]; my own open-source tools are on [/projects/](/projects/)
 - [[llm-providers-credits]]: free tiers, startup credits and open models
 - [[cartesia]]: speech synthesis, transcription and voice agents; the 12-month startup grant and where it goes
 - [[codex-oauth-proxy]]: LLM calls through a ChatGPT subscription, no API key
+- [[e-means-kmeans-replacement]]: Meta's k-means replacement, where k-means already runs in our code, and the triggers that would make it worth adding
 - [[rlhf-book]]: the free textbook on RLHF, from preference data to DPO and RLVR
 
 ## Search for agents

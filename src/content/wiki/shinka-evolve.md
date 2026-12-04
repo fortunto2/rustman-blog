@@ -79,3 +79,4 @@ Or via our skills:
 - [Docs](https://sakanaai.github.io/ShinkaEvolve/)
 - [ICLR 2026 paper](https://openreview.net/forum?id=shinkaevolve)
 - [Agent skills](https://github.com/SakanaAI/ShinkaEvolve) -- `npx skills add SakanaAI/ShinkaEvolve`
+- [[e-means-kmeans-replacement]] -- an untested idea: cluster the archive's embeddings into niches and sample parents across them
