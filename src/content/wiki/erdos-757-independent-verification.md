@@ -1,14 +1,14 @@
 ---
 type: concept
 title: "Erdős #757: we got there second, and why the paper is still worth writing"
-description: "An agent-run proof that no (4,5)-set beats 4/7 below 25 points, the discovery that another agent-run project had the same result three days earlier, and how the paper, the repo and the Tao PR were rewritten as an independent verification."
+description: "An agent-run proof that no (4,5)-set beats 4/7 below 25 points, the discovery that another agent-run project had the same result three days earlier, the rewrite as an independent verification, and then the first new value: f(25) = 15."
 created: 2026-12-03
 tags: [agents, research, math, erdos, verification, publishing, priority]
 publish: true
 feed: true
 github: fortunto2/erdos-757-sidon45
 related: [math-autoresearch-competitions]
-index_line: "Write-up 2026-12-03: Erdős #757 paper. Our proof that no (4,5)-set has Sidon ratio below 4/7 on fewer than 25 points (n=16..23 excluded by nauty enumeration + exact rank test, 86,094 classes at n=23, second generator) turned out to be second: H. Turcotte's agent-run repo hturcotte1/Erdos-757 had it on 17-20 Oct, we started 19 Oct. Reframed as independent verification (v1.2.2, DOI 10.5281/zenodo.23494596), Tao PR #534 credits him first, 30-point set credited to Gill. New and ours: 9 hypergraph types at n=14. Lesson: search GitHub and Zenodo, not only arXiv, before saying 'first'"
+index_line: "Write-up 2026-12-03: Erdős #757 paper. Our proof that no (4,5)-set has Sidon ratio below 4/7 on fewer than 25 points (n=16..23 excluded by nauty enumeration + exact rank test, 86,094 classes at n=23, second generator) turned out to be second: H. Turcotte's agent-run repo hturcotte1/Erdos-757 had it on 17-20 Oct, we started 19 Oct. Reframed as independent verification (v1.2.2, DOI 10.5281/zenodo.23494596), Tao PR #534 credits him first, 30-point set credited to Gill. New and ours: 9 hypergraph types at n=14. Lesson: search GitHub and Zenodo, not only arXiv, before saying 'first'. Update 2026-12-04: f(25) = 15, new and first (4,568 classes, none realisable; chain run twice byte-identically; v1.3.0)"
 ---
 
 # Erdős #757: we got there second
@@ -174,8 +174,40 @@ not arXiv papers. Before writing "first" or "smallest known", search the problem
 GitHub (repos and code), Zenodo and the problem's own sites, on the day of publishing.
 This is now a rule in the paper skill of [[project-solo-factory]].
 
+## Update 4 Dec 2026: f(25) = 15, and this time we are first
+
+The first size nobody had closed was n = 25. A Claude Science prior-work pass the evening before
+found nothing on it, and that n = 26, 27, 28 were already out (Henning–Yeo arithmetic for 26 and
+28, Turcotte's f(27) = 16 for 27). So 25 and 29 were the only open sizes below the 30-point sets.
+
+The same max-degree chain, now on a rented 78-thread machine (Vast.ai, $0.34/h), with τ = 11 and
+m between 21 and 23:
+
+| k | 21 | 22 | 23 | 24 | 25 |
+|---|---|---|---|---|---|
+| classes | 714,576 | 2,433,913 | 17,446,802 | 623,172 | **4,568** |
+
+None of the 4,568 is realisable, so **no 25-point (4,5)-set has Sidon ratio below 4/7, and
+f(25) = 15** (an explicit 25-point set with h = 15 gives the other side).
+
+What it took to trust it, after October:
+- a review agent found that a dead worker would have been invisible (the parent ignored exit
+  codes), so the whole chain ran a second time on another machine with a different work split
+  and worker checks: levels 21 to 24 and the final list came out **byte-identical**;
+- an independent generator (no nauty, own canonical form) reproduced the last step exactly;
+- the exhaustive FLINT test agreed on the 19 odd classes and on 300 random ones;
+- before calling it new, GitHub and Zenodo were searched again the same morning.
+
+The run itself broke three times: one worker got a parent with a huge fan-out while 77 sat idle
+(fixed by splitting each parent into 16 parts handed out from a shared counter), the parent
+merge was single-threaded (k-way merge of sorted shards), and at n = 27 one task alone filled a
+64 GB machine (dedup inside the generator). Each fix was checked against the known level counts
+of n = 20 and 22 before going back on the box.
+
+Paper v1.3 and data: [release v1.3.0](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.3.0),
+[PDF](https://github.com/fortunto2/erdos-757-sidon45/blob/v1.3.0/paper/main.pdf).
+
 ## Still open
 
-The range 25 ≤ n ≤ 29: which is the smallest (4,5)-set below 4/7? Turcotte's n = 27 run
-stopped half done. n = 25 is the next target, and a new result there would be first, checked
-against GitHub this time.
+n = 29 (h = 16), now running. If it closes, and our own n = 27 run confirms Turcotte's
+f(27) = 16, the smallest (4,5)-set with Sidon ratio below 4/7 has exactly 30 points.

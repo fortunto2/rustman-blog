@@ -3,7 +3,7 @@ type: project
 description: "MCP server for a portfolio of projects: symbol search across every repository, full-text search over Claude Code sessions, a knowledge base and external sources. 5 tools, all SQLite FTS5: no graph database, no embeddings."
 title: "solograph — portfolio index and agent memory over SQLite"
 created: 2026-02-07
-updated: 2026-11-18
+updated: 2026-12-04
 tags: [project, open-source, mcp, fts5, sqlite, tree-sitter, rust, agent-memory, company-brain]
 project_type: tool
 course_module: 3
@@ -12,7 +12,7 @@ publish: true
 source_url: "https://github.com/fortunto2/solograph"
 pypi: solograph
 github: fortunto2/solograph
-index_line: "solograph: one Rust binary — symbol search across 68 projects (77 in Oct) + FTS5 over sessions/KB/sources, 5 MCP tools (12 until 0.17), the same reads as CLI commands, HTTP for sources. Vectors out in 0.7 (0/40 recall, 14 s cold); structural graph out in 0.8 (0 structural questions in 4 months); the Python duplicate out in 0.9; KB search, link graph and prompt hint on one index (Oct 2026), Russian→English via an alias table: 0→21/22 in top 5; 0.18-0.21: brain_start + capture (kind, topic) when the KB has a brain: section, alwaysLoad, usage --json asked_again (28 of 366, 8%), mcp-http read-only unless SOLOGRAPH_MCP_WRITE=1"
+index_line: "solograph: one Rust binary — symbol search across 68 projects (77 in Oct) + FTS5 over sessions/KB/sources, 5 MCP tools (12 until 0.17), the same reads as CLI commands, HTTP for sources. Vectors out in 0.7 (0/40 recall, 14 s cold); structural graph out in 0.8 (0 structural questions in 4 months); the Python duplicate out in 0.9; KB search, link graph and prompt hint on one index (Oct 2026), Russian→English via an alias table: 0→21/22 in top 5; 0.18-0.21: brain_start + capture (kind, topic) when the KB has a brain: section, alwaysLoad, usage --json asked_again (28 of 366, 8%), mcp-http read-only unless SOLOGRAPH_MCP_WRITE=1; 0.22-0.23: mail_search over a local Gmail index, moved to its own repo solomail"
 ---
 
 # Solograph
@@ -60,6 +60,14 @@ day: nothing used it.
 the same tool on the same question) and the agent searches that found nothing. That is the signal
 the brain's nightly loop reads: over 14 days to 17 November, 366 agent searches, 99% found
 something, 28 (8%) were the same question asked again.
+
+## Mail, from solomail (0.22-0.23)
+
+`mail_search` searches my Gmail boxes in a local index: one SQLite FTS5 file, 23 ms a search,
+read-only. It was built here as `solograph mail` (0.22), then moved into its own repo,
+[solomail](https://github.com/fortunto2/solomail) (0.23), which solograph uses by git tag. It is
+offered only on stdio and only once the index exists; `mcp-http` never serves mail. The story and
+the numbers: [[solomail-local-gmail-index]].
 
 ## How it works
 
