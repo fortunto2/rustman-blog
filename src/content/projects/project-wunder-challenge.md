@@ -168,6 +168,9 @@ are not the same thing. What carries over, and what has to change:
 7. **Only then search.** LLM-driven code evolution (Shinka and similar) is worth running once the
    evaluator is leak-free and cost-aware. Otherwise it finds the leak faster than a human would.
 
+The same lessons, learned the hard way on a real trading strategy evolved with Shinka, are in
+[[project-supertrader]].
+
 ## Later editions
 
 Wunder ran the competition again: a second round from January to early March 2026, and a third
