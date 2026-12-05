@@ -1,10 +1,11 @@
 # Crawlers and audits ask for /sitemap.xml first; @astrojs/sitemap writes an index.
 /sitemap.xml /sitemap-index.xml 301
 
-# 2026-12-06: the full STREAM page carried personal context (income, family) and is no longer published.
-/wiki/stream-framework /wiki/stream-framework-summary/ 301
-/wiki/stream-framework/ /wiki/stream-framework-summary/ 301
-/wiki/stream-framework.md /wiki/stream-framework-summary.md 301
+# 2026-12-06: the full STREAM page was a private prompt with personal context (income, family); the
+# public framework is the solo:stream skill, so its old URLs go there.
+/wiki/stream-framework /skills/stream/ 301
+/wiki/stream-framework/ /skills/stream/ 301
+/wiki/stream-framework.md /skills/stream.md 301
 
 # 2026-11-01: posts and creative notes became ordinary wiki pages (one URL space).
 # Listed slug by slug so /creative/ and /creative/rss.xml stay where they are.
@@ -121,9 +122,9 @@
 /posts/stanford-cleantech-hackathon-2026 /wiki/stanford-cleantech-hackathon-2026/ 301
 /posts/stanford-cleantech-hackathon-2026/ /wiki/stanford-cleantech-hackathon-2026/ 301
 /posts/stanford-cleantech-hackathon-2026.md /wiki/stanford-cleantech-hackathon-2026.md 301
-/posts/stream-framework /wiki/stream-framework-summary/ 301
-/posts/stream-framework/ /wiki/stream-framework-summary/ 301
-/posts/stream-framework.md /wiki/stream-framework-summary.md 301
+/posts/stream-framework /skills/stream/ 301
+/posts/stream-framework/ /skills/stream/ 301
+/posts/stream-framework.md /skills/stream.md 301
 /posts/superset-hackathon-consentshield-2026 /wiki/superset-hackathon-consentshield-2026/ 301
 /posts/superset-hackathon-consentshield-2026/ /wiki/superset-hackathon-consentshield-2026/ 301
 /posts/superset-hackathon-consentshield-2026.md /wiki/superset-hackathon-consentshield-2026.md 301
