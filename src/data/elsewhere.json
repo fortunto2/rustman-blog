@@ -1,5 +1,12 @@
 [
   {
+    "title": "How the top AI films prompt Seedance: 4,446 open prompts, read",
+    "description": "We read the open prompts behind 36 of the most watched AI films on Higgsfield (Sep-Dec 2026): Seedance 2.5 prompts run a median 878 words, references do the heavy lifting, and the platform's own presets stay at default.",
+    "date": "2026-12-05",
+    "url": "https://superduperai.co/blog/higgsfield-seedance-prompts-2026",
+    "site": "superduperai.co"
+  },
+  {
     "title": "After the RSA panic: the 1024-bit keys that still sign your email",
     "description": "How many domains still sign email with 1024-bit or weaker RSA DKIM keys, who shares one key across thousands of domains, and how to check yours. A census of DKIM keys after the December 2026 RSA scare.",
     "date": "2026-12-04",

@@ -86,5 +86,7 @@ Soul and Cinema Studio models, which carry the look of a good share of these fil
   on 3,125 credits, Nano Banana Pro plus Seedance 2.5.
 - [Life Meter](https://higgsfield.ai/@muzart/projects/life-meter): a typical budget, 6:41 on 8,565.
 
-Related: [[neu-wave-ai-film-festival-2026]], where the room said generation got cheap and
+Related: [[seedance-2-5-prompting]] for how to prompt the model that takes 42% of the spend; [[neu-wave-ai-film-festival-2026]], where the room said generation got cheap and
 directing did not. A fuller write-up with charts and an explainer video comes later.
+
+The prompts behind these films, read: [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026).

@@ -8,6 +8,7 @@ tags: [creative, video, montage, guide]
 course_module: 7
 course_order: 5
 publish: true
+listed_on: [life2film]
 tools: [life2film-studio, life2film-engine, solo-video-edit, solo-transcribe]
 index_line: "Edit video with Claude: Life2Film Studio + MCP, nine Chicago days to films, beat-cut montage, subtitles, rules learned on bad cuts. Guide for non-programmers"
 audience: creative

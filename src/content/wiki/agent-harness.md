@@ -60,6 +60,7 @@ The method behind them is [[harness-engineering-summary]].
 
 ## Evals and structure
 
+- [[agent-outbound-approval]]: the agent prepares a message or a deletion, the human lets it go with a finger; gate the action, not the tool
 - [[plugin-eval-ablation]]: only the arm without your plugin measures what the plugin adds
 - [[deepeval-llm-testing]]: 50+ eval metrics with pytest in CI
 - [[agent-benchmarks]]: SWE-bench, PAC-1, LongMemEval and what each one scores

@@ -6,6 +6,7 @@ description: "Behind the Studio guide: for a month of travel films I mostly ran 
 created: 2026-10-25
 tags: [creative, video, montage, agents, ffmpeg]
 publish: true
+listed_on: [life2film]
 tools: [solo-video-edit, solo-transcribe, life2film-engine]
 index_line: "Chicago films behind the Studio: Claude as editor over Rust core + ffmpeg, cut as script.json, skill file as memory of bad cuts, critic pass, read the film as text, theme film from day films"
 audience: creative
