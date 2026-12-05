@@ -33,9 +33,33 @@ body { font-family: var(--font-sans); }
     background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 65, 0.03) 2px, rgba(0, 255, 65, 0.03) 4px);
   }
   .section-badge { text-shadow: 0 0 6px var(--color-glow); }
-  .prompt::before { color: var(--color-accent); text-shadow: 0 0 8px var(--color-glow); }
 }
 .section-badge { color: var(--color-accent); border: 1px solid var(--color-line); }
+
+/* Code. Typography paints <pre> slate and highlight.js paints <code> white, so a reader saw a white
+   box inside a dark frame. One frame in both themes, on the theme's surfaces. Inline code is a small
+   chip, without the literal backticks typography adds around it. */
+.prose pre:not(.mermaid) {
+  background: var(--color-surface-raised);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+}
+.prose pre code.hljs { background: transparent; padding: 0; }
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after { content: none; }
+.prose :where(code):not(:where(pre *)) {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line);
+  padding: 0.05em 0.3em;
+  font-weight: 500;
+  overflow-wrap: break-word;  /* a URL longer than the line breaks; shorter code moves to the next line whole */
+}
+
+/* A wide table scrolls inside itself on a phone instead of widening the page (16 pages were). */
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; }
+}
 
 /* Mermaid diagrams */
 pre.mermaid { background: transparent !important; border: none !important; text-align: center; padding: 1rem 0; }
@@ -69,6 +93,10 @@ pre.mermaid svg { max-width: 100%; height: auto; }
 
 /* Terminal prompt decorator */
 .prompt::before { content: '>_ '; color: var(--color-fg-muted); font-family: var(--font-mono); font-weight: 400; }
+/* After the base rule, or the base wins at equal specificity and night loses its green prompt. */
+@media (prefers-color-scheme: dark) {
+  .prompt::before { color: var(--color-accent); text-shadow: 0 0 8px var(--color-glow); }
+}
 
 /* A/B audio player (```ab blocks, see lib/md.ts) */
 .ab-player { margin: 1.5rem 0; padding: 0.75rem; border: 1px solid var(--color-line); font-family: var(--font-mono); font-size: 0.875rem; }

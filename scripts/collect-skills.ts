@@ -52,6 +52,10 @@ function extractDescription(content: string): string {
   desc = desc.replace(/^Use when\s+/, '');
   // Remove all "quoted phrases", patterns
   desc = desc.replace(/"[^"]*",?\s*/g, '');
+  // A description that leads with what the skill does and ends in "Use when user says" kept that
+  // tail once the quoted phrases were gone; the page then ended mid-sentence (5 skills, 06.12.2026).
+  const useWhen = desc.search(/\s+Use when\b/);
+  if (useWhen > 0) desc = desc.slice(0, useWhen).trim();
   // Clean leftover "or " at start
   desc = desc.replace(/^or\s+/, '');
   // Remove trailing comma/period

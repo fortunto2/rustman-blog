@@ -147,6 +147,10 @@ const isArticle = !!article;
   <style is:global>
     .sd-codecopy { --sd-copy-fg: var(--color-fg-muted); --sd-copy-bg: var(--color-surface); --sd-copy-bd: var(--color-line); --sd-copy-accent: var(--color-accent); }
     .sd-codecopy > .sd-copy-btn { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; border-radius: 0; top: 0.4rem; right: 0.4rem; }
+    /* The kit's button is a 44px touch target with its own radius; square it, and give a one-line block
+       room so the button does not touch the frame or cover the end of a long line. */
+    .sd-codecopy > .sd-copy-btn.sd-copy-btn { border-radius: 0; }
+    .sd-codecopy > pre { padding-top: 1rem; padding-bottom: 1rem; padding-right: 5.5rem; }
   </style>
 
   <Search section={section} />
