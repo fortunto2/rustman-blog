@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "title": "After the RSA panic: the 1024-bit keys that still sign your email",
+    "description": "How many domains still sign email with 1024-bit or weaker RSA DKIM keys, who shares one key across thousands of domains, and how to check yours. A census of DKIM keys after the December 2026 RSA scare.",
+    "date": "2026-12-04",
+    "url": "https://superduperai.co/blog/dkim-census-2026/",
+    "site": "superduperai.co"
+  },
+  {
+    "title": "Edit video with an AI assistant: Claude Code, ChatGPT and Codex",
+    "description": "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. No upload, no timeline.",
+    "date": "2026-11-05",
+    "url": "https://life2film.com/guides/edit-video-with-ai-agents/",
+    "site": "life2film.com"
+  },
+  {
+    "title": "Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music",
+    "description": "What auto beat sync actually detects, how to use it in CapCut and Filmora, why the markers still need fixing by hand, and which apps do the whole cut for you.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/auto-beat-sync-apps/",
+    "site": "life2film.com"
+  },
+  {
+    "title": "The automatic montage tools that came and went",
+    "description": "Magisto, GoPro Quik, Google Photos and the idea that software should pick your clips for you — what worked, what closed, and why the problem is still open.",
+    "date": "2026-07-31",
+    "url": "https://life2film.com/blog/automatic-montage-tools/",
+    "site": "life2film.com"
+  },
+  {
+    "title": "Cut video to the beat automatically, free in the browser (or by hand)",
+    "description": "Which tools cut video to the beat for you, with links: a free browser auto-montage that needs no upload, CapCut, Filmora, GoPro Quik. Plus how to place cuts on downbeats by hand.",
+    "date": "2026-07-31",
+    "url": "https://life2film.com/blog/cut-video-to-the-beat/",
+    "site": "life2film.com"
+  },
+  {
+    "title": "Where your footage actually goes when you edit on your phone",
+    "description": "Most video editors upload your clips before they touch them. Here is which ones do it, what it means in practice, and how to tell without reading a privacy policy.",
+    "date": "2026-07-31",
+    "url": "https://life2film.com/blog/where-your-footage-goes/",
+    "site": "life2film.com"
+  },
+  {
+    "title": "Seedance AI: From 1.0 to 2.5, Prompts and Pricing (2026)",
+    "description": "ByteDance's Seedance went from silent 1.0 (June 2025) to 2.5 with sound and 30 s clips. Versions, where to use it, BytePlus prices per second, shot-list prompts to copy.",
+    "date": "2025-07-07",
+    "url": "https://superduperai.co/blog/seedance-ai",
+    "site": "superduperai.co"
+  },
+  {
+    "title": "Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)",
+    "description": "Google's own Veo 3.1 prompt formula, 10 copy-ready prompts with dialogue and sound, max length, languages, prices and where Veo runs now that Gemini uses Omni.",
+    "date": "2025-06-20",
+    "url": "https://superduperai.co/blog/veo3",
+    "site": "superduperai.co"
+  }
+]
