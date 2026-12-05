@@ -1,6 +1,6 @@
 ---
 title: "/ad-video"
-description: "Make short ad videos and stills for Meta (Facebook, Instagram) and Google (YouTube, Demand Gen, image assets) from real product material, 3D renders and generated transitions, and gate every one on measured picture quality before it ships. Use when user says or a creative needs scoring before launch"
+description: "Make short ad videos and stills for Meta (Facebook, Instagram) and Google (YouTube, Demand Gen, image assets) from real product material, 3D renders and generated transitions, and gate every one on measured picture quality before it ships"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

@@ -1,6 +1,6 @@
 ---
 title: "/tts"
-description: "Generate speech locally on the Apple GPU — clone a voice from a 10-60 s clip, read a line or a whole voice-over script in 30-43 languages (English, Russian, Turkish, German, Spanish, French…), Russian with controllable stress, cleaned of model hiss; nothing is uploaded. Use when user says or a video, reel or demo needs narration in someone's voice"
+description: "Generate speech locally on the Apple GPU — clone a voice from a 10-60 s clip, read a line or a whole voice-over script in 30-43 languages (English, Russian, Turkish, German, Spanish, French…), Russian with controllable stress, cleaned of model hiss; nothing is uploaded"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

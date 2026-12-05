@@ -1,6 +1,6 @@
 ---
 title: "/skill-shelf"
-description: "Keep rarely used skills off the session's skill list and bring them back on demand — usage stats from transcripts, shelve, list, restore, plugin and claude.ai sync switches. Use when user says or a task needs a capability no loaded skill covers"
+description: "Keep rarely used skills off the session's skill list and bring them back on demand — usage stats from transcripts, shelve, list, restore, plugin and claude.ai sync switches"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

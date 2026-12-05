@@ -1,6 +1,6 @@
 ---
 title: "/ios-release"
-description: "Ship an iPhone/iOS app to testers (TestFlight) or to the App Store, or push an update to an app already listed there. Use when the user says or wants store attribution set up (campaign links, `ct` tokens, App Analytics, an in-app counter and the matching App Privacy declaration). CLI-first via the `asc` tool (official App Store Connect API) — the browser is a fallback for the few things the API cannot do. Pair with the `ios-app` skill for the build/signing/archive checklist"
+description: "Ship an iPhone/iOS app to testers (TestFlight) or to the App Store, or push an update to an app already listed there"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

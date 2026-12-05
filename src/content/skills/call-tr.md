@@ -1,6 +1,6 @@
 ---
 title: "/call-tr"
-description: "Start live transcription and a rolling agent summary for a phone call in Turkish in seconds, without editing config. Use when user says or a call in Turkish is about to start"
+description: "Start live transcription and a rolling agent summary for a phone call in Turkish in seconds, without editing config"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

@@ -1,6 +1,6 @@
 ---
 title: "/video-edit"
-description: "Edit real footage into a film with the agent as the editor — read the day's speech as text, write the cut as a script, lay cutaways that match the words, score it, strip other people's music, and render masters for YouTube, Reels and messengers with ffmpeg. Use when user says or drops a folder of clips expecting a film"
+description: "Edit real footage into a film with the agent as the editor — read the day's speech as text, write the cut as a script, lay cutaways that match the words, score it, strip other people's music, and render masters for YouTube, Reels and messengers with ffmpeg"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

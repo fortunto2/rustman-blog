@@ -1,6 +1,6 @@
 ---
 title: "/paper"
-description: "Turn a research result (math, algorithms, video/audio, systems, measurements, datasets) into a solid preprint or conference paper, LaTeX (amsart/article) built locally with tectonic, written from the project's research journal, with figures and tables that carry the main claim, references verified against databases, every number traced to data, reviewed by a separate agent for errors and overclaims, privacy-linted, code and data with a DOI, then submitted to arXiv (endorsement, category, license, AI-use disclosure). Use when the user says or a result is ready to be published, or it needs ORCID/Scholar/OpenReview, a DOI or promotion after publishing"
+description: "Turn a research result (math, algorithms, video/audio, systems, measurements, datasets) into a solid preprint or conference paper, LaTeX (amsart/article) built locally with tectonic, written from the project's research journal, with figures and tables that carry the main claim, references verified against databases, every number traced to data, reviewed by a separate agent for errors and overclaims, privacy-linted, code and data with a DOI, then submitted to arXiv (endorsement, category, license, AI-use disclosure)"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

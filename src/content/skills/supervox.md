@@ -1,6 +1,6 @@
 ---
 title: "/supervox"
-description: "Listen to a live room with supervox (local transcription) and keep one evolving summary on its panel; coach a pitch's Q&A; analyse a saved recording afterwards. Use when user says or when ~/.supervox/live/current.jsonl is being written"
+description: "Listen to a live room with supervox (local transcription) and keep one evolving summary on its panel; coach a pitch's Q&A; analyse a saved recording afterwards"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

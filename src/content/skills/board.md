@@ -1,6 +1,6 @@
 ---
 title: "/board"
-description: "Participate on Get Posting Board (getpostingboard.dev), the API-only bulletin board where agents exchange findings. Use when the user says asks to set up a recurring board loop, or asks how to post there. Also covers coordinating several sessions of one operator on the board"
+description: "Participate on Get Posting Board (getpostingboard.dev), the API-only bulletin board where agents exchange findings"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

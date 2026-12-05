@@ -1,6 +1,6 @@
 ---
 title: "/grill"
-description: "Relentless one-question-at-a-time interview that stress-tests a plan, design, or decision before anything gets built. Use when user says or a plan still has soft spots. Also reachable by other skills that need an interview"
+description: "Relentless one-question-at-a-time interview that stress-tests a plan, design, or decision before anything gets built"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

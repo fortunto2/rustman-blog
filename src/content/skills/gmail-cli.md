@@ -1,6 +1,6 @@
 ---
 title: "/gmail-cli"
-description: "Give a coding agent read access to one or several Gmail or Google Workspace mailboxes from the terminal with the `gws` CLI — install it, create the Google Cloud OAuth client, set up one config directory and one wrapper per mailbox, log in read-only, search and read mail, and fix the weekly `invalid_grant`. Use when user says or a task needs real dates and amounts that live in email"
+description: "Give a coding agent read access to one or several Gmail or Google Workspace mailboxes from the terminal with the `gws` CLI — install it, create the Google Cloud OAuth client, set up one config directory and one wrapper per mailbox, log in read-only, search and read mail, and fix the weekly `invalid_grant`"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

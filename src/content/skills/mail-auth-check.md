@@ -1,6 +1,6 @@
 ---
 title: "/mail-auth-check"
-description: "Check a domain's email authentication from public DNS — DKIM key sizes (flags 1024-bit and weaker RSA), known shared provider keys (Mailchimp/Mandrill, Brevo), SPF (duplicates, +all) and DMARC — and say exactly what to change. Use when the user asks or after DNS changes to a mail setup. Read-only; sends no mail"
+description: "Check a domain's email authentication from public DNS — DKIM key sizes (flags 1024-bit and weaker RSA), known shared provider keys (Mailchimp/Mandrill, Brevo), SPF (duplicates, +all) and DMARC — and say exactly what to change"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

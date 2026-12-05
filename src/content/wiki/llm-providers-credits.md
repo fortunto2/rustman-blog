@@ -111,6 +111,8 @@ Start building today for $0.
 | **SambaNova** | $5 credits (30 days) | Llama, Qwen, DeepSeek | Limited | Fast RDU inference |
 | **OpenRouter** | 29 free models | GPT-OSS 120B, Nemotron 120B, Llama 70B, DeepSeek R1, Gemma 4 | 20 RPM, 200 req/day per model | Routing + fallback, no card |
 | **Cloudflare Workers AI** | 10K neurons/day free | Llama, Mistral, Gemma, Phi, etc | 10K neurons/day, zero egress | Edge inference, startup credits up to $50K |
+> Measured 6 Dec 2026: no separate API token needed. A `wrangler login` OAuth token already carries `ai:write`, and `https://api.cloudflare.com/client/v4/accounts/<id>/ai/v1/chat/completions` is OpenAI-compatible. The token lives ~1 h; `wrangler whoami` refreshes it. Tools that split model ids on "@" (Shinka) need a proxy mapping `cf/...` to `@cf/...` (discovery-lab `scripts/cf_ai_proxy.py`). Catalog: `wrangler ai models list --json` (25 text models on that date, incl. deepseek-v4.1-flash, glm-5.3, qwen3.8-27b, inkling-2-small).
+
 | **NVIDIA NIM** | Free preview | Llama, Mistral, CodeLlama, DeepSeek, etc | Rate limited, API key required | Code gen, inference preview | [build.nvidia.com](https://build.nvidia.com/models) |
 | **Hugging Face** | Free inference | All open models | Rate limited, queue | Testing open models |
 | **Ollama** | Free (local) | Any GGUF model | Your hardware | Privacy, offline |

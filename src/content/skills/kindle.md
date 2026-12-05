@@ -1,6 +1,6 @@
 ---
 title: "/kindle"
-description: "Make, convert, find and e-mail books to a Kindle (Send to Kindle by e-mail). Use when user says or hands a file, URL or outline that should end up as a book on a Kindle"
+description: "Make, convert, find and e-mail books to a Kindle (Send to Kindle by e-mail)"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

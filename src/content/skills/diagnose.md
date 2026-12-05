@@ -1,6 +1,6 @@
 ---
 title: "/diagnose"
-description: "Diagnosis loop for hard bugs and performance regressions — build a tight feedback loop first, hypothesise second. Use when user says or reports something throwing, failing, flaky, or slow"
+description: "Diagnosis loop for hard bugs and performance regressions — build a tight feedback loop first, hypothesise second"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

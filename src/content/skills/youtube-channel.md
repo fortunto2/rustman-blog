@@ -1,6 +1,6 @@
 ---
 title: "/youtube-channel"
-description: "Run a solo founder's YouTube channel from the terminal — upload through the YouTube Data API, subtitles as tracks, thumbnails, publish, bulk hide, link Shorts to the long video, and read the YouTube Analytics API into conclusions. Use when user says or hands a finished mp4 for a channel"
+description: "Run a solo founder's YouTube channel from the terminal — upload through the YouTube Data API, subtitles as tracks, thumbnails, publish, bulk hide, link Shorts to the long video, and read the YouTube Analytics API into conclusions"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

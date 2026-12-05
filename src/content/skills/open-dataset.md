@@ -1,6 +1,6 @@
 ---
 title: "/open-dataset"
-description: "Publish a dataset openly with a citable DOI — one GitHub repo per dataset, CITATION.cff, CC BY 4.0, Zenodo minting a DOI for every GitHub release, large media on Hugging Face. Use when the user says or a project collects data meant for researchers"
+description: "Publish a dataset openly with a citable DOI — one GitHub repo per dataset, CITATION.cff, CC BY 4.0, Zenodo minting a DOI for every GitHub release, large media on Hugging Face"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

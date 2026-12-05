@@ -1,6 +1,6 @@
 ---
 title: "/macos-release"
-description: "Ship a macOS app outside the Mac App Store - Developer ID signing, hardened runtime, DMG, notarization with notarytool, stapling, verification, GitHub release and a Homebrew cask bump. Use when the user says or . Works for native Swift, Rust (Dioxus, Tauri) and any bundle with helper binaries"
+description: "Ship a macOS app outside the Mac App Store - Developer ID signing, hardened runtime, DMG, notarization with notarytool, stapling, verification, GitHub release and a Homebrew cask bump"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

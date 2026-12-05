@@ -1,6 +1,6 @@
 ---
 title: "/call-report"
-description: "Turn a finished supervox session folder (transcript, speakers, owner notes) into a typed report.md, route it to the right place and end with one follow-up list. Use when user says or when a call-ru, call-en, call-tr or supervox session stops"
+description: "Turn a finished supervox session folder (transcript, speakers, owner notes) into a typed report.md, route it to the right place and end with one follow-up list"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

@@ -1,6 +1,6 @@
 ---
 title: "/rent-compute"
-description: "Run a heavy job off the laptop — rent CPU cores or a GPU by the hour (Vast.ai), push GPU work to free Kaggle, or run short datacenter-GPU measurements on Modal (H100/H200/B200) — with a budget cap, a ledger, a known-answer check and nothing left billing. Use when user says or a job would take hours on the laptop or needs CUDA"
+description: "Run a heavy job off the laptop — rent CPU cores or a GPU by the hour (Vast.ai), push GPU work to free Kaggle, or run short datacenter-GPU measurements on Modal (H100/H200/B200) — with a budget cap, a ledger, a known-answer check and nothing left billing"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

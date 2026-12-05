@@ -1,6 +1,6 @@
 ---
 title: "/call-en"
-description: "Start live transcription and a rolling agent summary for a phone call in English in seconds, without editing config. Use when user says or a call in English is about to start"
+description: "Start live transcription and a rolling agent summary for a phone call in English in seconds, without editing config"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

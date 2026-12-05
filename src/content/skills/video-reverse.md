@@ -1,6 +1,6 @@
 ---
 title: "/video-reverse"
-description: "Reverse-engineer a finished video shot by shot with the rea-video CLI, locally and without a video-model key — for each shot whether it was filmed, AI-generated, 3D or built in code, camera setups and moves, light, grade, captions, the sound track, and a remake plan; output is a VIDEO.md package plus report.html. Use when user says"
+description: "Reverse-engineer a finished video shot by shot with the rea-video CLI, locally and without a video-model key — for each shot whether it was filmed, AI-generated, 3D or built in code, camera setups and moves, light, grade, captions, the sound track, and a remake plan; output is a VIDEO.md package plus report.html"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

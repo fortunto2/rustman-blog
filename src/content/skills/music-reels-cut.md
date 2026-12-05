@@ -1,6 +1,6 @@
 ---
 title: "/music-reels-cut"
-description: "Cut a vertical reels/shorts/TikTok music video from a source video plus a new audio track. Real beat detection (no guessed BPM), section-aware cut density (verse = mirror/water, chorus = kaleidoscope/RGB shift, peak = fastest cuts with a flash on every downbeat), 14-effect ffmpeg palette. Use when user says or hands over an audio file and a video expecting a montage"
+description: "Cut a vertical reels/shorts/TikTok music video from a source video plus a new audio track. Real beat detection (no guessed BPM), section-aware cut density (verse = mirror/water, chorus = kaleidoscope/RGB shift, peak = fastest cuts with a flash on every downbeat), 14-effect ffmpeg palette"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

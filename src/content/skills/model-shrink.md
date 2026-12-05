@@ -1,6 +1,6 @@
 ---
 title: "/model-shrink"
-description: "Take a trained neural model to devices — ONNX export, int8 quantization, Core ML conversion, on-device benchmarking, download-on-demand delivery. Use when user says or an ML feature needs to ship inside a mobile/web app"
+description: "Take a trained neural model to devices — ONNX export, int8 quantization, Core ML conversion, on-device benchmarking, download-on-demand delivery"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

@@ -1,6 +1,6 @@
 ---
 title: "/mirror"
-description: "Weekly reflection that compares what a person says they focus on with what the data shows they did, names at most three repeating patterns with counts and dates, sets one experiment, and shrinks the load (cut list, three items for this week). Read-only; returns a report and ledger entries, the caller applies them. Use when user says"
+description: "Weekly reflection that compares what a person says they focus on with what the data shows they did, names at most three repeating patterns with counts and dates, sets one experiment, and shrinks the load (cut list, three items for this week). Read-only; returns a report and ledger entries, the caller applies them"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

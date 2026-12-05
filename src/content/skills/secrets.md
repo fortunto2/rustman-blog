@@ -1,6 +1,6 @@
 ---
 title: "/secrets"
-description: "Keep API keys, tokens and passwords out of repos, configs, argv and chat logs — store them in the OS keystore (macOS Keychain, Linux libsecret), track rotation, scan for plaintext and migrate it. Use when user says or a credential shows up in a file, a prompt or a tool output"
+description: "Keep API keys, tokens and passwords out of repos, configs, argv and chat logs — store them in the OS keystore (macOS Keychain, Linux libsecret), track rotation, scan for plaintext and migrate it"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

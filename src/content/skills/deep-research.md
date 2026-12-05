@@ -1,6 +1,6 @@
 ---
 title: "/deep-research"
-description: "Deep research on any question from three independent angles in parallel, every claim tied to a source, contradictions checked before the answer. Use when or a decision rests on facts one quick search will not settle"
+description: "Deep research on any question from three independent angles in parallel, every claim tied to a source, contradictions checked before the answer"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

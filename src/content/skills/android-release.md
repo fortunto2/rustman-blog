@@ -1,6 +1,6 @@
 ---
 title: "/android-release"
-description: "Ship an Android app to testers or to Google Play, or push an update to an app already listed there. Use when the user says wants install attribution set up (Play referrer UTMs, Install Referrer API, an in-app counter and the matching Data safety form), or hits a Play policy deadline (). Leads with the MINIMAL tester-link workflow (fastest), then the FULL production listing, then UPDATE for an existing app. Carries the exact Play Console browser steps, signing/keystore setup, the testing-track comparison, required assets, and the gotchas (lintVitalRelease crash, 16 KB alignment, target API deadline) so you don't re-learn them"
+description: "Ship an Android app to testers or to Google Play, or push an update to an app already listed there"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

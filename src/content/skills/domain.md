@@ -1,6 +1,6 @@
 ---
 title: "/domain"
-description: "Check whether a product name is actually free — across domain zones (RDAP + whois), the App Store, Google Play, GitHub and trademarks — before buying anything. Use when the user says is picking a brand, or is about to buy a domain"
+description: "Check whether a product name is actually free — across domain zones (RDAP + whois), the App Store, Google Play, GitHub and trademarks — before buying anything"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

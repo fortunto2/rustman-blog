@@ -1,6 +1,6 @@
 ---
 title: "/transcribe"
-description: "Transcribe audio or video to text locally — on the Apple GPU with mlx-whisper large-v3, or faster-whisper on CPU/CUDA — with the language decided per stretch of speech, .srt subtitles, word timings for editing, and optional speaker labels. Nothing is uploaded. Use when user says or hands a recording, a call, a voice memo or a folder of clips that needs its speech as text"
+description: "Transcribe audio or video to text locally — on the Apple GPU with mlx-whisper large-v3, or faster-whisper on CPU/CUDA — with the language decided per stretch of speech, .srt subtitles, word timings for editing, and optional speaker labels. Nothing is uploaded"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

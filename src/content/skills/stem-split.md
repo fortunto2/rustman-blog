@@ -1,6 +1,6 @@
 ---
 title: "/stem-split"
-description: "Separate a song or a film's soundtrack into stems (vocals, drums, bass, other) with Demucs, locally, on the Apple GPU when there is one. Use when user says or needs a voice separated from music in footage, stems for a mashup or sample chops, or drums+bass to detect music"
+description: "Separate a song or a film's soundtrack into stems (vocals, drums, bass, other) with Demucs, locally, on the Apple GPU when there is one"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

@@ -1,6 +1,6 @@
 ---
 title: "/html-video"
-description: "Make standalone motion graphics from plain HTML and render them to MP4 with HyperFrames (headless Chrome, one seeked frame at a time, FFmpeg) — title cards, animated explainers and diagrams, app-store previews, promo and ad shots, kinetic captions. Use when user says"
+description: "Make standalone motion graphics from plain HTML and render them to MP4 with HyperFrames (headless Chrome, one seeked frame at a time, FFmpeg) — title cards, animated explainers and diagrams, app-store previews, promo and ad shots, kinetic captions"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

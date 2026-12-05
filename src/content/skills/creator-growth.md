@@ -1,6 +1,6 @@
 ---
 title: "/creator-growth"
-description: "Plan growth for a consumer app through short vertical video — founder-led content first, paid UGC creators only after a measured signal. Use when user says or an app works but nobody installs it"
+description: "Plan growth for a consumer app through short vertical video — founder-led content first, paid UGC creators only after a measured signal"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"

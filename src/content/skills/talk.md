@@ -1,6 +1,6 @@
 ---
 title: "/talk"
-description: "Talk with the agent by voice, fully local — one process hears (Silero VAD, smart-turn end-of-turn, GigaAM or Parakeet ASR) and speaks (VoxCPM2, cloned or designed voice) and plugs into Claude Code as a channel at start, or attaches to an already open session through Monitor, so the session is the brain and can use every tool mid-conversation. Use when user says or wants to work hands-free with the agent"
+description: "Talk with the agent by voice, fully local — one process hears (Silero VAD, smart-turn end-of-turn, GigaAM or Parakeet ASR) and speaks (VoxCPM2, cloned or designed voice) and plugs into Claude Code as a channel at start, or attaches to an already open session through Monitor, so the session is the brain and can use every tool mid-conversation"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"
