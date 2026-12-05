@@ -18,10 +18,10 @@ if (ungrouped.length > 0) grouped.push({ phase: 'other', items: ungrouped });
 <BaseLayout title="Toolkit" description={`Solo Factory: ${all.length} executable skills for Claude Code, plus the stack templates they build on.`} section="skills">
   <div class="mb-8">
     <h1 class="text-2xl font-bold mb-2 font-mono prompt">Solo Factory Skills</h1>
-    <p class="text-[var(--color-muted)]">{all.length} executable skills. Pipeline: research → validate → scaffold → build → deploy → launch. They build on the <a href="/stacks/" class="link-muted underline">stack templates</a>.</p>
-    <div class="text-sm text-[var(--color-muted)] mt-2 font-mono space-y-1">
-      <div>install all: <code class="bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-1.5 py-0.5 text-xs">npx skills add fortunto2/solo-factory --all</code></div>
-      <div>install one: <code class="bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-1.5 py-0.5 text-xs">npx skills add fortunto2/solo-factory/research</code></div>
+    <p class="text-fg-muted">{all.length} executable skills. Pipeline: research → validate → scaffold → build → deploy → launch. They build on the <a href="/stacks/" class="link-muted underline">stack templates</a>.</p>
+    <div class="text-sm text-fg-muted mt-2 font-mono space-y-1">
+      <div>install all: <code class="bg-line px-2 py-0.5 text-xs">npx skills add fortunto2/solo-factory --all</code></div>
+      <div>install one: <code class="bg-line px-2 py-0.5 text-xs">npx skills add fortunto2/solo-factory/research</code></div>
       <div>source: <a href="https://github.com/fortunto2/solo-factory" target="_blank" rel="noopener" class="link-muted hover:underline">github.com/fortunto2/solo-factory</a></div>
     </div>
   </div>
@@ -31,16 +31,16 @@ if (ungrouped.length > 0) grouped.push({ phase: 'other', items: ungrouped });
       <h2 class="text-lg font-semibold mb-3 prompt capitalize">{phase}</h2>
       <div class="space-y-0 font-mono text-sm">
         {items.map(item => (
-          <a href={`/skills/${item.slug}/`} class="group flex items-baseline gap-3 py-1.5 hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)] transition-colors">
-            <span class="text-[var(--color-accent)] dark:text-[var(--color-accent-dark)] shrink-0 w-40">/{item.slug}</span>
-            <span class="text-[var(--color-muted)] truncate text-xs">{item.frontmatter.description}</span>
+          <a href={`/skills/${item.slug}/`} class="group flex items-baseline gap-3 py-2 hover:text-accent transition-colors">
+            <span class="text-accent shrink-0 w-40">/{item.slug}</span>
+            <span class="text-fg-muted truncate text-xs">{item.frontmatter.description}</span>
           </a>
         ))}
       </div>
     </section>
   ))}
 
-  <div class="mt-10 pt-6 border-t border-[var(--color-border)] dark:border-[var(--color-border-dark)] text-sm font-mono">
+  <div class="mt-10 pt-6 border-t border-line text-sm font-mono">
     <h3 class="font-semibold mb-2">Related</h3>
     <div class="space-y-0">
       <a href="/projects/project-solo-factory/" class="block py-0.5 link-muted">Solo Factory — full product overview, agents, stacks, pipeline</a>

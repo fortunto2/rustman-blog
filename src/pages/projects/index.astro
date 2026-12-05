@@ -49,7 +49,7 @@ const catalogue = {
 <BaseLayout title="Projects" description="Open source tools and products I'm building in public." section="projects" jsonLd={[catalogue]}>
   <div class="mb-8">
     <h1 class="text-2xl font-bold mb-2 font-mono prompt">Projects</h1>
-    <p class="text-[var(--color-muted)]">Open source tools and products I'm building in public.</p>
+    <p class="text-fg-muted">Open source tools and products I'm building in public.</p>
   </div>
 
   {grouped.map(({ label, items }) => (
@@ -66,5 +66,5 @@ const catalogue = {
     </section>
   )}
 
-  {projects.length === 0 && <p class="text-[var(--color-muted)]">No projects published yet.</p>}
+  {projects.length === 0 && <p class="text-fg-muted">No projects published yet.</p>}
 </BaseLayout>

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/design-gate.mjs && astro build && pagefind --site dist",
     "preview": "astro preview",
     "deploy": "pnpm build && wrangler pages deploy dist --project-name rustman-blog",
     "collect": "tsx scripts/collect-content.ts && tsx scripts/collect-skills.ts && tsx scripts/og-images.ts",
-    "links": "tsx scripts/check-links.ts"
+    "links": "tsx scripts/check-links.ts",
+    "gate": "node scripts/design-gate.mjs"
   },
   "keywords": [
     "blog",
@@ -29,14 +30,14 @@
   "dependencies": {
     "@astrojs/cloudflare": "^13.1.7",
     "@astrojs/sitemap": "^3.7.2",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.2.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^6.1.4",
     "highlight.js": "^11.11.1",
     "markdown-it": "^14.1.1",
     "superduper-site-kit": "git+file:///Users/rustam/startups/shared/superduper-site-kit",
     "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@pagefind/default-ui": "^1.5.0",

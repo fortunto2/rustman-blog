@@ -34,7 +34,7 @@ function renderYouTube(content: string): string {
     const ratio = vertical ? 'aspect-ratio: 9 / 16; max-width: 360px;' : 'aspect-ratio: 16 / 9;';
     return `<figure class="yt-embed not-prose" style="margin: 1.5rem 0;">
 <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(caption || 'Video')}" style="${ratio} width: 100%; border: 0; border-radius: 8px;" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-${caption ? `<figcaption style="font-size: 0.875rem; color: var(--color-muted); margin-top: 0.5rem;">${esc(caption)}</figcaption>` : ''}
+${caption ? `<figcaption style="font-size: 0.875rem; color: var(--color-fg-muted); margin-top: 0.5rem;">${esc(caption)}</figcaption>` : ''}
 </figure>`;
   }).join('\n') + '\n';
 }

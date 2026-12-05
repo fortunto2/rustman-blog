@@ -141,8 +141,8 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     width: 100%;
     max-width: 640px;
     margin: 0 1rem;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
     display: flex;
     flex-direction: column;
     max-height: 70vh;
@@ -151,7 +151,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
   .search-header {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .search-input {
@@ -160,22 +160,22 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     font-size: 1rem;
     font-family: 'JetBrains Mono', monospace;
     background: transparent;
-    color: var(--color-text);
+    color: var(--color-fg);
     border: none;
     outline: none;
   }
-  .search-input::placeholder { color: var(--color-muted); }
+  .search-input::placeholder { color: var(--color-fg-muted); }
 
   .search-close {
     padding: 0.75rem 1rem;
     font-size: 1.25rem;
-    color: var(--color-muted);
+    color: var(--color-fg-muted);
     background: none;
     border: none;
     cursor: pointer;
     font-family: 'JetBrains Mono', monospace;
   }
-  .search-close:hover { color: var(--color-text); }
+  .search-close:hover { color: var(--color-fg); }
 
   .search-results {
     overflow-y: auto;
@@ -186,11 +186,11 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     display: block;
     padding: 0.5rem 1rem;
     text-decoration: none;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-line);
     transition: background 0.1s;
   }
   .search-result-item:last-child { border-bottom: none; }
-  .search-result-item:hover { background: var(--color-border); }
+  .search-result-item:hover { background: var(--color-line); }
 
   .search-result-row {
     display: flex;
@@ -203,13 +203,13 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
   .search-result-section {
     font-size: 0.7rem;
     text-transform: uppercase;
-    color: var(--color-muted);
+    color: var(--color-fg-muted);
     flex-shrink: 0;
     width: 4rem;
   }
 
   .search-result-title {
-    color: var(--color-text);
+    color: var(--color-fg);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -217,7 +217,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
 
   .search-result-excerpt {
     font-size: 0.75rem;
-    color: var(--color-muted);
+    color: var(--color-fg-muted);
     margin-top: 0.2rem;
     line-height: 1.4;
     display: -webkit-box;
@@ -234,7 +234,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
   .search-empty {
     padding: 1.5rem 1rem;
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-fg-muted);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
   }
@@ -244,26 +244,26 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     justify-content: space-between;
     padding: 0.4rem 1rem;
     font-size: 0.7rem;
-    color: var(--color-muted);
+    color: var(--color-fg-muted);
     font-family: 'JetBrains Mono', monospace;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-line);
   }
 
   @media (prefers-color-scheme: dark) {
     .search-container {
-      background: var(--color-bg-dark);
-      border-color: var(--color-border-dark);
+      background: var(--color-surface);
+      border-color: var(--color-line);
     }
-    .search-header { border-color: var(--color-border-dark); }
-    .search-input { color: var(--color-text-dark); }
-    .search-close:hover { color: var(--color-text-dark); }
-    .search-result-item { border-color: var(--color-border-dark); }
-    .search-result-item:hover { background: var(--color-border-dark); }
-    .search-result-title { color: var(--color-text-dark); }
+    .search-header { border-color: var(--color-line); }
+    .search-input { color: var(--color-fg); }
+    .search-close:hover { color: var(--color-fg); }
+    .search-result-item { border-color: var(--color-line); }
+    .search-result-item:hover { background: var(--color-line); }
+    .search-result-title { color: var(--color-fg); }
     .search-result-excerpt mark {
       background: rgba(0, 255, 65, 0.15);
-      color: var(--color-accent-dark);
+      color: var(--color-accent);
     }
-    .search-hint { border-color: var(--color-border-dark); }
+    .search-hint { border-color: var(--color-line); }
   }
 </style>

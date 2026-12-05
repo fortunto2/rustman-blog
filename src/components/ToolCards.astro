@@ -18,15 +18,15 @@ const { tools, heading = 'Made with' } = Astro.props;
     <h2 class="text-lg font-semibold mb-3 font-mono prompt">{heading}</h2>
     <div class="grid gap-3 sm:grid-cols-2">
       {tools.map(tool => (
-        <div class="border border-[var(--color-border)] dark:border-[var(--color-border-dark)] dark:bg-[var(--color-surface-dark)] p-4 flex flex-col gap-2">
+        <div class="border border-line p-4 flex flex-col gap-2">
           <h3 class="font-medium font-mono text-sm">
-            {tool.page ? <a href={tool.page} class="hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)]">{tool.name}</a> : tool.name}
+            {tool.page ? <a href={tool.page} class="hover:text-accent">{tool.name}</a> : tool.name}
           </h3>
-          <p class="text-sm text-[var(--color-muted)]">{tool.what}</p>
-          <code class="text-xs font-mono break-words bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-2 py-1">{tool.install}</code>
+          <p class="text-sm text-fg-muted">{tool.what}</p>
+          <code class="text-xs font-mono break-words bg-line px-2 py-1">{tool.install}</code>
           <div class="flex flex-wrap gap-3 font-mono text-xs mt-1">
             {tool.links.map(l => (
-              <a href={l.href} class="text-[var(--color-accent)] dark:text-[var(--color-accent-dark)] hover:underline">{l.label} &rarr;</a>
+              <a href={l.href} class="text-accent hover:underline">{l.label} &rarr;</a>
             ))}
           </div>
         </div>

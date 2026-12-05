@@ -52,14 +52,14 @@ const related = sections
 ---
 
 {related.length > 0 && (
-  <div class="mt-8 pt-4 border-t border-[var(--color-border)] dark:border-[var(--color-border-dark)]">
-    <h3 class="text-sm font-semibold font-mono text-[var(--color-muted)] mb-3">Related</h3>
+  <div class="mt-8 pt-4 border-t border-line">
+    <h3 class="text-sm font-semibold font-mono text-fg-muted mb-3">Related</h3>
     {related.map(section => (
       <div class="mb-3">
-        <span class="text-xs uppercase font-mono text-[var(--color-muted)] dark:text-[var(--color-accent-dim)]">{section.label}</span>
+        <span class="text-xs uppercase font-mono text-fg-muted">{section.label}</span>
         <div class="space-y-0 font-mono text-sm mt-1">
           {section.items.map(item => (
-            <a href={`/${item.section}/${item.slug}/`} class="block py-0.5 link-muted hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)] transition-colors truncate">
+            <a href={`/${item.section}/${item.slug}/`} class="block py-0.5 link-muted hover:text-accent transition-colors truncate">
               {item.frontmatter.title || item.slug}
             </a>
           ))}

@@ -50,18 +50,18 @@ const list = limit ? items.slice(0, limit) : items;
     const tags = entry.frontmatter.tags;
     const hasTags = showTags && tags && typeof tags !== 'string';
     return (
-      <a href={href} class="group flex items-baseline gap-3 py-1 hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)] transition-colors">
+      <a href={href} class="group flex items-baseline gap-3 py-1 hover:text-accent transition-colors">
         {showDate && date && (
-          <span class="text-xs text-[var(--color-muted)] shrink-0 w-20">{date}</span>
+          <span class="text-xs text-fg-muted shrink-0 w-20">{date}</span>
         )}
         {showSection && entry.section && (
-          <span class="text-xs uppercase text-[var(--color-muted)] dark:text-[var(--color-accent-dim)] shrink-0 w-16">{entry.section}</span>
+          <span class="text-xs uppercase text-fg-muted shrink-0 w-16">{entry.section}</span>
         )}
-        <span class="truncate group-hover:text-[var(--color-accent)] dark:group-hover:text-[var(--color-accent-dark)]">{entry.frontmatter.title || entry.slug}</span>
+        <span class="truncate group-hover:text-accent">{entry.frontmatter.title || entry.slug}</span>
         {hasTags && (
-          <span class="hidden sm:inline-flex gap-1.5 shrink-0 ml-auto">
+          <span class="hidden sm:inline-flex gap-2 shrink-0 ml-auto">
             {tags.filter((t: string) => t !== 'project' && t !== 'open-source').slice(0, 3).map((tag: string) => (
-              <span class="text-xs text-[var(--color-muted)] bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-1 py-0">{tag}</span>
+              <span class="text-xs text-fg-muted bg-line px-1 py-0">{tag}</span>
             ))}
           </span>
         )}

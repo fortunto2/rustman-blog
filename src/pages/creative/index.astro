@@ -26,7 +26,7 @@ const releases = await latestReleases();
 <BaseLayout title="Creative" description="Music and video with an AI assistant: how I make tracks and edit films, written for artists, not programmers.">
   <div class="mb-8">
     <h1 class="text-2xl font-bold mb-2 font-mono prompt">Creative</h1>
-    <p class="text-[var(--color-muted)]">Music and video with an AI assistant. How I make tracks and cut films, written for artists, not programmers. Every tool here is free.</p>
+    <p class="text-fg-muted">Music and video with an AI assistant. How I make tracks and cut films, written for artists, not programmers. Every tool here is free.</p>
     <p class="text-sm font-mono mt-2"><a href="/creative/rss.xml" class="link-muted">RSS for this section</a></p>
   </div>
 
@@ -45,8 +45,8 @@ const releases = await latestReleases();
       <ul class="font-mono text-sm space-y-1">
         {releases.map(r => (
           <li class="flex gap-3">
-            <span class="text-xs text-[var(--color-muted)] w-20 shrink-0 pt-0.5">{r.date}</span>
-            <a href={r.url} class="hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)]">{r.tool} {r.tag.replace(/^desktop-/, '')}</a>
+            <span class="text-xs text-fg-muted w-20 shrink-0 pt-0.5">{r.date}</span>
+            <a href={r.url} class="hover:text-accent">{r.tool} {r.tag.replace(/^desktop-/, '')}</a>
           </li>
         ))}
       </ul>

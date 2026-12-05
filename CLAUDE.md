@@ -5,7 +5,8 @@ Personal build-in-public blog at **rustman.org**. Astro 5 static site deployed t
 ## Stack
 
 - **Framework:** Astro 5 (static output)
-- **Styling:** Tailwind CSS 4 + @tailwindcss/typography
+- **Styling:** Tailwind CSS 4 + @tailwindcss/typography on the shared theme `superduper-site-kit/design/theme.css`;
+  read `DESIGN.md` before touching UI. `pnpm build` runs the design gate first.
 - **Markdown:** markdown-it + highlight.js (github/github-dark themes) + [[wikilinks]]
 - **Search:** Pagefind (client-side, indexed at build)
 - **Deploy:** Cloudflare Pages (free tier)

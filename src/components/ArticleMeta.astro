@@ -11,13 +11,13 @@ const linked = getTagPages();
 const written = eventDate && date && date !== eventDate ? date : undefined;
 const hasTags = tags && typeof tags !== 'string';
 ---
-<div class="flex flex-wrap gap-2 text-xs text-[var(--color-muted)] mb-6 not-prose font-mono">
+<div class="flex flex-wrap gap-2 text-xs text-fg-muted mb-6 not-prose font-mono">
   {(eventDate || date) && <span>{eventDate || date}</span>}
   {written && <span>written {written}</span>}
-  {type && <span class="uppercase bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-1.5 py-0.5">{type}</span>}
+  {type && <span class="uppercase bg-line px-2 py-0.5">{type}</span>}
   {hasTags && tags.map(tag => linked.has(tag) ? (
-    <a href={`/tags/${tag}/`} class="bg-[var(--color-border)] dark:bg-[var(--color-border-dark)] px-1.5 py-0.5 hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent-dark)] transition-colors">{tag}</a>
+    <a href={`/tags/${tag}/`} class="bg-line px-2 py-0.5 hover:text-accent transition-colors">{tag}</a>
   ) : (
-    <span class="px-1.5 py-0.5">{tag}</span>
+    <span class="px-2 py-0.5">{tag}</span>
   ))}
 </div>

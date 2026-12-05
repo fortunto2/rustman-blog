@@ -35,8 +35,8 @@ const links = [
   <div class="not-prose flex flex-wrap gap-2 -mt-3 mb-6 font-mono text-xs">
     {links.map(l => (
       <a href={l.href} target="_blank" rel="noopener"
-         class="inline-flex items-center gap-1 px-2 py-1 border border-[var(--color-border)] dark:border-[var(--color-border-dark)] hover:border-[var(--color-accent)] dark:hover:border-[var(--color-accent-dark)] transition-colors">
-        <span class="text-[var(--color-muted)]">{l.label}</span>
+         class="inline-flex items-center gap-1 px-2 py-1 border border-line hover:border-accent transition-colors">
+        <span class="text-fg-muted">{l.label}</span>
         <span>{l.text}</span>
       </a>
     ))}
