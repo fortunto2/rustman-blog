@@ -9,6 +9,7 @@ publish: true
 source_url: "https://github.com/fortunto2/kubyz-breaker"
 github: fortunto2/kubyz-breaker
 index_line: "KUBYZ BREAKER: open-source FM-1 firmware that chops real kubyz recordings into ambient, house, dub and rave; free royalty-free kubyz sound pack; a Claude skill drives it over USB MIDI"
+cover: https://rustman.org/covers/project-kubyz-breaker.webp
 ---
 
 # KUBYZ BREAKER

@@ -7,6 +7,7 @@ updated: 2026-11-12
 tags: [agents, swarm, orchestration, claude-code, plugins, mcp, memory, federation, ruvnet]
 publish: true
 index_line: "Ruflo (ex-Claude Flow): 32 plugins, 100+ agents, AgentDB vector memory (HNSW 150-12500x), agent federation (zero-trust), GOAP A* goal planner. Two install paths — lite (slash commands) and full (MCP + hooks + daemon)"
+cover: https://rustman.org/covers/ruflo-orchestration.webp
 ---
 
 # Ruflo — Multi-Agent Orchestration

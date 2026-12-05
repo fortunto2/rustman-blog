@@ -9,6 +9,7 @@ feed: true
 github: fortunto2/solomail
 learned_from: "Session 4 Dec 2026: building the mail index inside solograph 0.22, importing three mailboxes, then moving it into its own repo (solomail 0.1.0-0.1.2, solograph 0.23). Numbers measured on an M5 MacBook."
 index_line: "solomail (Rust, MIT): local Gmail index, SQLite FTS5, CLI + MCP (mail_search, mail_people, mail_graph, mail_inbox; all read-only). 0.2: `solomail` alone = inbox view (what matters + groups to archive/unsubscribe), writes only with --yes, logged, undo; optional Jev verdicts (its importance beats its action); `solomail auth` = port of the DKIM census check (SPF, DMARC, DKIM key sizes over DoH) + Claude Code skill. Search 23 ms vs ~2.5 s per gws get; 8,060 msgs imported in 447 s (18/s), 83 MB. Sync: historyId first, queue table (resumable), history.list, 404 = expired cursor -> resync. --from-gws reuses gws's refresh token, access narrowed per refresh to gmail.readonly or gmail.modify alone (invalid_scope otherwise). Quota: a 2026 GCP project has 'Total Query Cost' 6000/min/user, ~3 full gets/s; rate= leaves gws room. Bugs: mcp-http would have served mail, deferred SQLite tx -> database is locked, macos-14 runners gone."
+cover: https://rustman.org/covers/solomail-local-gmail-index.webp
 ---
 
 # solomail: my Gmail boxes as a local index my agents search in 20 ms

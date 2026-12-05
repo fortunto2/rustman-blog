@@ -11,6 +11,7 @@ publish: true
 learned_from: "~/startups/hackathons/hacknation-ai-apprentice (README.md, CLAUDE.md, docs/plan.md, docs/pitch.md, docs/demo-script.md, docs/challenge-01-elevenlabs.txt, app/eval/cases); https://github.com/fortunto2/ai-apprentice"
 index_line: "Post: Hack-Nation 7 (3-4 Oct 2026, Stanford hub Palo Alto, ElevenLabs challenge 01), AI Apprentice, ~18 h, team of 2, with a self-critique. Keep: each guardrail twice, expert's quote + `when → must` check → tutor stops the save, agent export stops a queue at an unknown supplier; pause gate in code (3 s idle, VAD, ≥40 s since last question, 3-5 per 10 min). Weak: eval 23/23 is one case (sabine-invoicing) with Gemini playing the expert; sandbox ERP posts structured state to the checker; PII masked in Gemini's output, so changed frames leave the browser first unless the on-screen mask is on. Capture: tab frame every 1.5 s, 64×36 gray diff ≥1.2% → Gemini returns events. Gemini free tier 20 req/model/key/day → 5 models × 2 keys, BYOK, labelled recorded fallback. Placement not recorded"
 feed: true
+cover: https://rustman.org/covers/hack-nation-ai-apprentice-2026.webp
 ---
 
 # AI Apprentice: a voice agent that asks an expert why

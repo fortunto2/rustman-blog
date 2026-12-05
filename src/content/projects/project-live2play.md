@@ -9,6 +9,7 @@ app_store_id: "6794370589"
 publish: true
 source_url: "https://superduperai.co/products/live2play/"
 index_line: "Live2play: vertical reel camera for musicians, clean WiFi audio mix, motion-tracking synth and MIDI"
+cover: https://rustman.org/covers/project-live2play.webp
 ---
 
 # Live2play

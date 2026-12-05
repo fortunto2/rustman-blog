@@ -9,6 +9,7 @@ app_store_id: "6794369239"
 publish: true
 source_url: "https://apps.apple.com/app/apple-store/id6794369239"
 index_line: "PhotoSweep: iPhone storage cleaner that says what iOS won't let it do. Large videos, screenshots, and honest guidance for the rest"
+cover: https://rustman.org/covers/project-photosweep.webp
 ---
 
 # PhotoSweep

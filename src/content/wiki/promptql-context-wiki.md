@@ -8,6 +8,7 @@ tags: [agents, memory, context-engineering, harness, inspiration]
 source_url: https://promptql.io/why-promptql-works
 learned_from: 7d5bb78e-28d5-4bbc-8632-3f8ad5cb16b1
 publish: true
+cover: https://rustman.org/covers/promptql-context-wiki.webp
 ---
 
 # PromptQL: a context wiki instead of a semantic layer

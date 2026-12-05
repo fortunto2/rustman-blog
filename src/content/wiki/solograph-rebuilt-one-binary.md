@@ -9,6 +9,7 @@ github: fortunto2/solograph
 learned_from: "This session, 27-28 Oct 2026: the solograph review, rewrite and measurements (solograph commits 88433d7..a9c8dbe, solopreneur scripts/kb_eval.py and the held-out Russian set), the codegraph benchmark in [[code-graph-mcp-landscape]], the earlier history in [[project-solograph]]; fresh install checked from GitHub with a clean HOME on 28 Oct."
 index_line: "Post, 4 mermaid diagrams + glossary: solograph 0.10 as one Rust binary over SQLite FTS5 (MCP, CLI, hook, nightly scan). Cut: vectors (0/39 sessions found, 14 s cold KB), FalkorDB call graph (0 structural questions in 4 months; codegraph vs grep same accuracy 8/8, -16% cost on one question), the Python duplicate (drift kept session_search broken 7 weeks). Borrowed: codebase-memory-mcp tokenizer, codegraph benchmark method, Trail-Code per-query sync, Graphify hook nudge, Epiphan agent field weights + aliases + per-layer eval, Karpathy llm-wiki. KB: 12 ms search, RU->EN 0->21/22 in wiki scope (held-out 19/22), hook 74->19-35 ms, .solograph.yaml config. Setup: release binary or cargo install --git, claude mcp add, scan, kb, hook. Open: RU over whole KB 7/22, hand-kept aliases, wiki-shaped evals."
 feed: true
+cover: https://rustman.org/covers/solograph-rebuilt-one-binary.webp
 ---
 
 # Solograph, rebuilt: one Rust binary over SQLite instead of a graph database and vectors

@@ -11,6 +11,7 @@ publish: true
 tools: [solo-video-edit, solo-youtube-channel]
 index_line: "Shipping travel films: HEVC master 1.6 vs 3.2 GB, 1440p upload trick, Telegram stays h264, face-following 9:16 (31/37 faces vs 5/37), hand-picked hook, cover with geo badges, outro card, dates in descriptions, archive to iCloud after"
 audience: creative
+cover: https://rustman.org/covers/creative-video-shipping.webp
 ---
 
 # One film, four doors

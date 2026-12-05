@@ -12,6 +12,7 @@ learned_from:
   - "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"
   - "Telegram channel digest, 12 Nov 2026 (second-hand, the starting claim)"
 index_line: "Gemini Decisions API (gemini-decision-1, Google, Nov 2026): POST /v1beta/decisions, questions noul/choice/score, up to 1,000 per call, 262,144-token context, text+image+audio+video+PDF, calibrated probs, 0 output tokens, 150-250 ms, $0.10/MTok in, free tier in AI Studio. Hosted only, no caching/batch. Same class as Jev ([[jev-system-one]]); Google does not name Jev in the pages read. Eval plan on our own cases, not run"
+cover: https://rustman.org/covers/gemini-decisions-api.webp
 ---
 
 # Gemini Decisions API (`gemini-decision-1`)

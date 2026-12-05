@@ -6,6 +6,7 @@ created: 2026-08-13
 tags: [swift, ios, concurrency, debugging, swift6]
 index_line: "Swift 6: framework callbacks inherit @MainActor isolation and SIGTRAP on the framework's own queue — pull the crash report first"
 publish: true
+cover: https://rustman.org/covers/swift6-callback-isolation.webp
 ---
 
 # Swift 6 callback isolation

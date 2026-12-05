@@ -10,6 +10,7 @@ publish: true
 source_url: "https://github.com/fortunto2/superduper-dsp"
 github: fortunto2/superduper-dsp
 index_line: "SuperDuper DSP: 36 free open-source Rust audio plugins (CLAP/VST3/AU), one macOS installer. Every parameter on an MCP bus, so Claude/Cursor/Codex can measure and mix. Kubyz jaw harp, Space panner, MIT"
+cover: https://rustman.org/covers/project-superduper-dsp.webp
 ---
 
 # SuperDuper DSP

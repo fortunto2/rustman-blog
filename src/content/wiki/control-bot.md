@@ -9,6 +9,7 @@ github: fortunto2/pult
 feed: true
 learned_from: "control-bot repo (CLAUDE.md, skill references, plans of 12-18 Nov 2026) and the sessions that built it, 23 Oct to 18 Nov 2026"
 index_line: "Post, 4 mermaid + glossary: my private Telegram control bot, built 23 Oct-18 Nov 2026; core open source as fortunto2/pult 19 Nov; reply button (tap to draft 56 s live) and streamed drafts with Stop (20 s). Worker (Cloudflare + D1) holds items and an event queue (P0 my text, P1 buttons, P2 jobs, P3 family; lease 90 s, heartbeat 20 s, 3 tries, 24 h expiry, limit pause capped 6 h); Mac runs claude -p on the subscription, no API key anywhere; jobs write cards not chat text; chat is a remote for sessions (reply = continue, /new, /stop, voice via whisper large-v3, files up to 20 MB); button jobs are read-and-draft; one send path: Gmail draft, two taps, hash check, no model, 10/day; 8 hard rules (one wrangler process, live switches in D1, no in-place edits of running scripts, work-content wall, contract tests, reply_markup on edits, family box off by default) each from an incident; live-session channel 18 Nov (see claude-code-channels)"
+cover: https://rustman.org/covers/control-bot.webp
 ---
 
 # My Telegram control bot

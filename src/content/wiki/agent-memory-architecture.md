@@ -10,6 +10,7 @@ course_order: 1
 publish: true
 source_path: "1-methodology/agent-memory-architecture.md"
 feed: true
+cover: https://rustman.org/covers/agent-memory-architecture.webp
 ---
 
 # Agent Memory Architecture

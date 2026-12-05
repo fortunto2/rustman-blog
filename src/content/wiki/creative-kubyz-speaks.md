@@ -13,6 +13,7 @@ media:
   - voice=~/Music/1music/demos/src/voice30.wav
   - shaped=~/Music/1music/demos/mp3/01_kubyz_speaks.mp3
 audience: creative
+cover: https://rustman.org/covers/creative-kubyz-speaks.webp
 ---
 
 # Make a kubyz speak your words

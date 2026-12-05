@@ -8,6 +8,7 @@ tags: [agents, discipline, drift, complexity, harness, methodology]
 publish: true
 source_path: "1-methodology/dev-principles.md"
 index_line: "Drift detector (5 anti-patterns), complexity thresholds (150/1000/40k/15), evolution = commit"
+cover: https://rustman.org/covers/agent-self-discipline.webp
 ---
 
 Principles for fighting AI agent degradation. The agent tends to drift into comfortable but unproductive patterns. Two mechanisms fight this:

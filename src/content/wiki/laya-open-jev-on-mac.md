@@ -8,6 +8,7 @@ publish: true
 learned_from: "~/startups/active/laya-ane (measured 2026-09-20); vivekhaldar.com article; OC AI Builders Lightning Hackathon 21.10.2026"
 index_line: "Post: Laya (open Jev, Apache 2.0, mmBERT 322M) on Apple M5. 10/12 EN+RU smoke (both misses RU, one confidently wrong). Core ML fp16 GPU 13.7 ms/question, int8 309 MB; ONNX int8 325 MB; ANE refuses. 5 coremltools 9.0 blockers. Haldar's gate pattern: act at p>=0.8, else LLM"
 feed: true
+cover: https://rustman.org/covers/laya-open-jev-on-mac.webp
 ---
 
 # Running an open Jev on a Mac: Laya, measured

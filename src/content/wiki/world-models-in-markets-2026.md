@@ -9,6 +9,7 @@ feed: true
 source_url: "https://arliwork.com/"
 learned_from: "Dmitry (ARLI Research, https://arliwork.com/), 'World Models in Markets: Where Prediction is Already Sold, and Where It Remains Research', Deep Dive, November 2026, received as world-models-trading-2026-11-EN.html on 5 Nov 2026; my own numbers from active/metaculus-bot runs of 29 Oct 2026"
 index_line: "Post: my take on Dmitry's (ARLI Research) survey of world models in markets. Three levels: environment (order-book generators MarS 32B tokens, TradeFM 524M params 9,000 stocks, LOB-Bench) is open and works; signal has no public proof (Griffin: genAI gives productivity, not alpha; StockBench best +2.5% in 4 months vs +0.4% hold; LiveTradeBench GPT-4.1 +6.25% stocks, -33.7% Polymarket); physical world is the only paid layer (Jua weather, $27M raised). Three walls: alpha decay (36 bp first month, 0 at 12), backtest overfitting, costs. Live fleet of 14,596 trades: 60% of variance is the operational layer, 72.99% of decisions had an audit gap. My data: metaculus-bot 60 questions, Claude without search Brier 0.425 vs naive 0.250 vs market 0.139, 746 leak flags, best shrink 0.40. Attributes all survey figures to Dmitry; links arliwork.com."
+cover: https://rustman.org/covers/world-models-in-markets-2026.webp
 ---
 
 # World models in markets: what is sold today, what is still research

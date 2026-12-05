@@ -15,6 +15,7 @@ pypi: openai-oxide
 docs_url: "https://docs.rs/openai-oxide"
 github: fortunto2/openai-oxide
 index_line: "openai-oxide: idiomatic Rust client for OpenAI API, crates.io"
+cover: https://rustman.org/covers/project-openai-oxide.webp
 ---
 
 # openai-oxide

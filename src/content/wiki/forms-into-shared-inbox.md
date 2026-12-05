@@ -6,6 +6,7 @@ created: 2026-12-05
 tags: [forms, email, inbox, agents, mcp, anti-spam, design]
 index_line: "Forms into a shared inbox: one pipeline behind every door (hosted no-JS page, plain POST, embed script, agent JSON, MCP tool, /.well-known discovery); store first, deliver with an idempotency key, cron retry; honeypot answered as success; captcha only where a browser can run it, per-network hourly limits where it can't; Reply-To = submitter so the inbox reply reaches them."
 publish: true
+cover: https://rustman.org/covers/forms-into-shared-inbox.webp
 ---
 
 # Website forms delivered into a shared inbox

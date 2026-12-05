@@ -8,6 +8,7 @@ course_module: 2
 course_order: 4
 publish: true
 index_line: "How to write effective CLAUDE.md: Karpathy 4 principles (197k stars, #24 all-time on GitHub), hierarchical approach, Quality Gate, drift detection, what works and what doesn't"
+cover: https://rustman.org/covers/writing-claude-md.webp
 ---
 
 # Writing effective CLAUDE.md files

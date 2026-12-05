@@ -7,6 +7,7 @@ related: [self-hosted-email-on-mailroom, project-solomail, forms-into-shared-inb
 tags: [email, dmarc, dkim, spf, ses, mailroom, deliverability]
 index_line: "Mail domains for a product: news.<d> sends, reply.<d> receives AND sends (a reply leaves from the address the mail came to), MAIL FROM on bounce.<sub>, `v=spf1 -all` on names that are never an envelope, DMARC quarantine from day one on fresh subdomains, apex to quarantine only after listing every sender; check with selectors the provider really uses."
 publish: true
+cover: https://rustman.org/covers/mail-domains-for-a-product.webp
 ---
 
 # Mail domains for a product

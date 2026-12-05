@@ -7,6 +7,7 @@ tags: [evals, llm, testing, pytest, ragas, methodology, observability]
 publish: true
 source_url: "https://deepeval.com/"
 index_line: "DeepEval: pytest-native LLM evaluation framework (Confident AI, Apache-2.0). G-Eval, DAG, RAGAS, 50+ metrics. Evals as CI assertions, not dashboards"
+cover: https://rustman.org/covers/deepeval-llm-testing.webp
 ---
 
 # DeepEval — pytest-native LLM evaluation framework

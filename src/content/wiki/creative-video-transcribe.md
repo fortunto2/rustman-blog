@@ -9,6 +9,7 @@ publish: true
 tools: [solo-transcribe, solo-video-edit, life2film-engine]
 index_line: "Transcription for editing: speech as the timeline, per-chunk language for RU+EN clips, mlx-whisper large-v3 on the Apple GPU vs faster-whisper on CPU, word timings for cuts, crowd hallucinations, name glossary. Skill: solo:transcribe"
 audience: creative
+cover: https://rustman.org/covers/creative-video-transcribe.webp
 ---
 
 # Speech is the timeline

@@ -9,6 +9,7 @@ course_order: 3
 publish: true
 learned_from: "session 2026-11-07, OAuth Testing to Production; yt_upload.py and the youtube-publish skill"
 index_line: "How-to: upload/manage YouTube channels from terminal via Data API v3 (one Python script, OAuth Desktop client, --account NAME = token file per brand channel). Quota 10000 units/day, upload 1600 = 5-6 per day, reset midnight Pacific; unaudited API project uploads land private. Key trap: OAuth app in Testing = refresh token dies in 7 days; fix = Publish app after Branding"
+cover: https://rustman.org/covers/youtube-channels-from-terminal.webp
 ---
 
 # YouTube channels from the terminal

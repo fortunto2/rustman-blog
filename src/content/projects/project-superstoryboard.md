@@ -11,6 +11,7 @@ publish: true
 source_url: "https://github.com/fortunto2/superstoryboard"
 github: fortunto2/superstoryboard
 index_line: "SuperStoryboard: AI storyboard generation + Figma sync, 2nd place Supabase Hackathon"
+cover: https://rustman.org/covers/project-superstoryboard.webp
 ---
 
 # SuperStoryboard

@@ -9,6 +9,7 @@ feed: true
 source_url: "https://arxiv.org/abs/2611.22299 ; https://arxiv.org/abs/2611.22901 ; https://arxiv.org/abs/2611.23216"
 learned_from: "Claude Code session 20221b3e, 19 Nov 2026: three arXiv papers read against solo-factory rules/harness-sensors.md, docs/harness-case-log.md, wiki-learn, solo:dream and the brain nightly"
 index_line: "Self-improving harness (arXiv 2611.22299: 4 components, 4-stage loop diagnose/propose/validate/deploy; gated modular edits beat prompt rules and full rewrites on 60 SWE-bench Lite tasks) mapped onto my sensors, case log, wiki-learn, dream, brain nightly; gaps: no deploy gate, evaluator in agent write scope, rule edits not human-approved, no early-stop rule (2611.22901: twice-passed rule saves 23%, non-inferiority not shown); better model did not raise merge rate (2611.23216)"
+cover: https://rustman.org/covers/self-improving-harness.webp
 ---
 
 A paper from 17 November says the next step for coding agents is a harness that reads its own failures and rewrites its own code. I already run a smaller version of that. The useful part of the comparison is where mine stops.

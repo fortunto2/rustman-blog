@@ -9,6 +9,7 @@ learned_from: 7d5bb78e-28d5-4bbc-8632-3f8ad5cb16b1
 course_module: 3
 course_order: 4
 publish: true
+cover: https://rustman.org/covers/wiki-feedback-loop.webp
 ---
 
 # Wiki Feedback Loop

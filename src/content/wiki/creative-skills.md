@@ -9,6 +9,7 @@ publish: true
 tools: [solo-transcribe, solo-video-edit, solo-stem-split, solo-youtube-channel, sdsp-skills, life2film-engine]
 index_line: "Creative skills hub: solo:transcribe, solo:video-edit, solo:stem-split, solo:youtube-channel (solo-factory); sdsp-mix, superduper-song, sdsp-chain, audio-to-midi, track-teardown, vocal-mix (superduper-dsp); life2film-engine (npm). What each does, where it lives, install"
 audience: creative
+cover: https://rustman.org/covers/creative-skills.webp
 ---
 
 # Skills for films and music

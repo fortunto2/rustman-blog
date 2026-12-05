@@ -6,6 +6,7 @@ created: 2026-11-01
 tags: [hub, harness, agents, claude-code, context-engineering, memory, evals]
 publish: true
 index_line: "Hub: running coding agents. Harness (always-on Gnome, cost by model tier, TDD inside the loop costs 3-8x tokens), context (CLAUDE.md, skills standard, effort/cost on Claude 5.5, 80% fewer web tokens), memory (4 types/3 loops, AI-NOTE comments, wiki feedback loop, solograph on FTS5), delegation (Fable+sidekick beats Opus, cheap-model boundaries), evals (plugin ablation, deepeval, benchmarks, SGR)"
+cover: https://rustman.org/covers/agent-harness.webp
 ---
 
 # Agent Harness and Claude Code

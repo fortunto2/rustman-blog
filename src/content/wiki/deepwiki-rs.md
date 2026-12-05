@@ -7,6 +7,7 @@ tags: [rust, documentation, ai, tools, open-source]
 publish: true
 source_url: "https://github.com/sopaco/deepwiki-rs"
 index_line: "deepwiki-rs (Litho): AI documentation generator, C4 model from code, Mermaid diagrams, multi-language"
+cover: https://rustman.org/covers/deepwiki-rs.webp
 ---
 
 # deepwiki-rs (Litho)

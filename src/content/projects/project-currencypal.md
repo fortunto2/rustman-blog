@@ -9,6 +9,7 @@ app_store_id: "6759005730"
 publish: true
 source_url: "https://apps.apple.com/app/apple-store/id6759005730"
 index_line: "CurrencyPals: 36 currencies converted at once, every row editable, works offline with cached rates. No account, no ads, no tracking"
+cover: https://rustman.org/covers/project-currencypal.webp
 ---
 
 # CurrencyPals

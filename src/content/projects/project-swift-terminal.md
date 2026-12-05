@@ -9,6 +9,7 @@ app_store_id: "6758515520"
 publish: true
 source_url: "https://apps.apple.com/app/apple-store/id6758515520"
 index_line: "SuperDuper Terminal: iPhone SSH client with a real PTY and tmux by default. Keys generated on device, behind Face ID"
+cover: https://rustman.org/covers/project-swift-terminal.webp
 ---
 
 # SuperDuper Terminal

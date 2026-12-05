@@ -9,6 +9,7 @@ course_order: 7
 publish: true
 index_line: "Opus/Sonnet 5.5 field notes: effort is a verification dial, every CLAUDE.md line is resent per turn, rules 37.7→16 KB, build-eval/hillclimb"
 feed: true
+cover: https://rustman.org/covers/claude-5-5-effort-and-cost.webp
 ---
 
 # What I changed in my Claude Code setup after the Opus 5.5 and Sonnet 5.5 posts

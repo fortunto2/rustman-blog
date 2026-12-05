@@ -7,6 +7,7 @@ tags: [manifesto, values, privacy, principles]
 publish: true
 source_path: "0-principles/manifest.md"
 index_line: "Solo Founder Manifesto (0-principles/manifest.md). 6 core values + The Oath + red flags"
+cover: https://rustman.org/covers/manifest-summary.webp
 ---
 
 ## Key Claims

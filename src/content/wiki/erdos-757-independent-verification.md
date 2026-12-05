@@ -9,6 +9,7 @@ feed: true
 github: fortunto2/erdos-757-sidon45
 related: [math-autoresearch-competitions]
 index_line: "Write-up 2026-12-03: Erdős #757 paper. Our proof that no (4,5)-set has Sidon ratio below 4/7 on fewer than 25 points (n=16..23 excluded by nauty enumeration + exact rank test, 86,094 classes at n=23, second generator) turned out to be second: H. Turcotte's agent-run repo hturcotte1/Erdos-757 had it on 17-20 Oct, we started 19 Oct. Reframed as independent verification (v1.2.2, DOI 10.5281/zenodo.23494596), Tao PR #534 credits him first, 30-point set credited to Gill. New and ours: 9 hypergraph types at n=14. Lesson: search GitHub and Zenodo, not only arXiv, before saying 'first'. Update 2026-12-04: f(25) = 15, new and first (4,568 classes, none realisable; chain run twice byte-identically; v1.3.0)"
+cover: https://rustman.org/covers/erdos-757-independent-verification.webp
 ---
 
 # Erdős #757: we got there second

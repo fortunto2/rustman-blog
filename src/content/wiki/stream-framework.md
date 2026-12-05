@@ -15,6 +15,7 @@ related:
   - 0-principles/manifest.md
   - 1-methodology/launch-playbook.md
 feed: true
+cover: https://rustman.org/covers/stream-framework.webp
 ---
 
 # Системный промпт: Персональный ассистент «STREAM»

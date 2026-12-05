@@ -8,6 +8,7 @@ publish: true
 feed: true
 learned_from: "Public Higgsfield community data pulled 05.12.2026 (project list API + project pages, no login): _work/higgsfield-films/ (projects.csv, report.md, scrape.py, analyze.py); prices from higgsfield.ai/pricing.md 05.12.2026; API prices from 3-inbox/2026-11-24-seedance-2-5-api-price-comparison note"
 index_line: "Note: cost of AI films on Higgsfield, 158 public community films >60 s made 06.09-05.12.2026 (130 most viewed + 28 others). p25/median/p75: length 229/322/411 s; credits per film 1,857/6,171/14,953; per finished minute 494/1,239/2,453; generations per minute 24/56/105 (~1 take per final second). 5-min film ~6,200 credits median, p75 ~12,300; 65% of films cost ≤10,000 credits. Popular half spends 8,880 vs 4,139 median (longer, pricier takes, same take count). Credit share: Seedance 42%, Soul/Cinema Studio 12%, GPT Image 9%, Nano Banana 8%, Kling 0.2%. Leader pipeline: Nano Banana Pro or Soul stills → Seedance 2.5 motion → Topaz upscale. $: monthly plans $0.042-0.049/credit → 10k credits $420-490; same Seedance work via cheapest API ~$230 (Soul/Cinema Studio not on API)"
+cover: https://rustman.org/covers/ai-film-cost-higgsfield-2026.webp
 ---
 
 # What an AI film costs: 158 Higgsfield community films, measured

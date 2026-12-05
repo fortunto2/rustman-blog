@@ -9,6 +9,7 @@ publish: true
 learned_from: "https://builderbase.com/event/dell-x-nvidia-ai-hackathon-san-francisco; live notes via supervox (top 8 demos and Q&A, 25 Oct 2026); public finalist repos read afterwards; ~/startups/hackathons/2026-10-25-dell-nvidia-gb10/docs (gallery.md, projects.json)"
 index_line: "Post: Dell x NVIDIA GB10 hackathon SF 25.10.2026, top 8 demos with verdicts. Hook: only Spark MD of 8 finalists runs NemoClaw+OpenClaw+OpenShell per README (12 of 40 overall); stage vs repo differ for 4 of 8 (Mission Control $88B/$36B and 15 agents vs one 120B running, SSO 40-47 vs ~37 tok/s, Night Shift numbers absent from README, Spark MD % vs mm). Pattern: LLM reads/writes, code decides (20 of 40 READMEs); approve blocked by OpenShell policy (403) in 1 of 40; NO_REPLY when calm; NemoClaw custom skills don't load (#12670) → AGENTS.md. GB10: 121 of 128 GB free, Qwen3.8-Flash-Next 125B NVFP4 with n-gram table on SSD ~37-47 tok/s, Whisper CPU→CUDA 4 s→0.4 s, 3× Qwen3-Coder ~63 GB. Teams: Mission Control, Solar Storm Ops, On the Record, Night Shift, Spark MD, WreckLess, Braille Dive, Dwayne (grid, smoke scenario, no repo)"
 feed: true
+cover: https://rustman.org/covers/dell-nvidia-gb10-hackathon-2026.webp
 ---
 
 # Eight always-on agents on one GB10

@@ -8,6 +8,7 @@ tags: [agents, competition, sgr, rust, tools, benchmarks, onnx, pipelines, crm]
 publish: true
 index_line: "Agent-Bit: PAC1 competition agent in Rust. SGR pipeline, 14 tools, FileBackend trait, dev 41/43; prod 17/104 on the day, 74 after a rebuild, best 81/104 (Haiku 4.5)"
 feed: true
+cover: https://rustman.org/covers/agent-bit-pac1.webp
 ---
 
 # Agent-Bit: 93% on the PAC1 dev set with a Rust agent framework

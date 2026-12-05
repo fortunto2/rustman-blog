@@ -10,6 +10,7 @@ course_order: 4
 publish: true
 index_line: "PAC1 retrospective: $250 spent, 17→74/104, architecture deep dive, Mermaid diagrams"
 feed: true
+cover: https://rustman.org/covers/pac1-competition-retrospective.webp
 ---
 
 # How I spent $250+ on an AI agent competition and what I learned

@@ -11,6 +11,7 @@ publish: true
 learned_from: "~/startups/hackathons/2026-10-09-cyberdefense-aws (README.md, SUBMISSION.md, ARCHITECTURE.md, DEMO.md, NOTES.md up to the result, REVIEW-TODO.md, competitors/assessment.md, competitors/projects.md); https://github.com/fortunto2/screenshield (shield-rs/src re-read 26 Oct); https://tokensand.com/cyberhack/projects"
 index_line: "Post: Cyberdefense Hackathon (tokens&, AWS Builder Loft SF, 9 Oct 2026, 78 projects, 11 judges), ScreenShield, solo, 3rd place, with a self-critique. Only video project: 29 agent-guard, 14 find-fix-verify, 7 content protection. Fast loop on device, no LLM: keyframes → Apple Vision OCR/QR → deterministic detectors → blur, 0.3-0.8 s/keyframe; venue Wi-Fi slide via iPhone: 22 detections in 20 s. Slow loop: agent audits the archive, vision review (30 confirmed, 1 rejected), rotate_in_repo PR forced by policy (gpt-oss skipped it when left to the prompt). Weak: taint gate unit-tested but never called by scan or responder (tainted=0); ClickHouse figures (26-34 ms) over 6.0M synthetic rows, match_hash=0; revoke is dry-run; blur hold trails a panning camera. Judges: make it installable → shield run, Homebrew, Claude Code plugin same evening. Gallery: AgentWatch, Sauron, HoneyStack, Breakglass"
 feed: true
+cover: https://rustman.org/covers/cyberdefense-hackathon-screenshield-2026.webp
 ---
 
 # ScreenShield: DLP for screen recordings

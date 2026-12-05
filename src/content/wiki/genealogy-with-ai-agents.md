@@ -8,6 +8,7 @@ publish: true
 feed: true
 github: fortunto2/shezhere
 index_line: "Write-up 2026-11-04: genealogy with Claude Code agents. Source table for a 22-generation line (Shakhmanov 2007 on kitaptar 100/635, Asfandiyarov 662, MIB IV-2 p.45 via ufagen, Yakty-Kul wiki); tree.yaml as truth + validator; a source tag on every fact, rejected versions kept; 8 parallel subagents + 4 fact-checkers (tree 145→220, 9 errors caught); Pamyat Naroda `birth_place` vs `place_birth` silent-ignore trap; publishing rule born<1900 or died>75y, enforced by shezhere-public.py; 22-generation paternal line, last 4 folded; plugin fortunto2/shezhere; datasets DOI 22747578, 23503840"
+cover: https://rustman.org/covers/genealogy-with-ai-agents.webp
 ---
 
 # Genealogy with AI agents: 22 generations, and what stays closed

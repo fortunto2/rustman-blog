@@ -9,6 +9,7 @@ course_order: 3
 publish: true
 source_path: "1-methodology/dev-principles.md"
 index_line: "Every project gets CLI mirror. `make integration` mandatory. If it works from CLI, it's decoupled"
+cover: https://rustman.org/covers/cli-first-testing.webp
 ---
 
 Every project should have a **CLI utility** that mirrors the core business logic without UI. Not a separate tool — the same modules, different entry point.

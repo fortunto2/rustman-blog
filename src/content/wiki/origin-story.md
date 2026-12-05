@@ -9,6 +9,7 @@ course_module: 1
 course_order: 2
 publish: true
 index_line: "Life2Film → SuperDuperAI, second mountain, products from life. `personal`"
+cover: https://rustman.org/covers/origin-story.webp
 ---
 
 Started Life2Film in 2014: help people turn everyday moments into meaningful stories. Not just videos — a way to reflect on life. Technology wasn't ready, people weren't ready, I wasn't ready. The first version closed in 2021.

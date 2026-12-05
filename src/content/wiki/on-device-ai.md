@@ -6,6 +6,7 @@ created: 2026-11-01
 tags: [hub, on-device, ios, apple, swift, privacy]
 publish: true
 index_line: "Hub: on-device AI + Apple apps. Apple 3B model plans 11/24 free-text vs a grammar-constrained form; Beat This! downbeat F 0.846 vs DSP 0.080; learned shot detectors on phone footage; Needle 45M tool picker (14 MB); Bonsai ternary 500M in browser; Swift 6 main-actor callback crash; analytics without cookies on one Cloudflare counter; KMP offline sync (Supabase+PowerSync)"
+cover: https://rustman.org/covers/on-device-ai.webp
 ---
 
 # On-Device AI and Apple Apps

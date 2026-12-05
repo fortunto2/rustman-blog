@@ -10,6 +10,7 @@ github: fortunto2/schur-6
 related: [math-autoresearch-competitions, erdos-757-independent-verification, cheap-compute-cpu-gpu]
 learned_from: 48463094-34aa-4bb1-9220-c0d03718c616
 index_line: "Schur S(6) round 1, 2026-12-04 (paused, repo fortunto2/schur-6). Record moved 537 (Chen-Zhu-Long, arXiv 2610.31362) -> 538 (McKenna, Nov 2026, Lean) before we started; Chen's 24.5 h multi-LLM evolve run found no 539. Measured: McKenna's 538 not palindromic, not sum-free mod 539; lemma: palindromic sum-free mod N impossible when 3|N, so no symmetric 539. 33 kissat jobs on Modal (1 core, 2 h cap): Chen 537 reproduced in 210-231 s; 18 frame families mod 540 UNSAT (uncertified); McKenna prefix 250-450 -> 539 UNSAT in 0.1 s; palindromic 538/540 timeout. ~20 core-h, ~$1.5. Next: cube-and-conquer on palindromic families, DRAT for the UNSATs"
+cover: https://rustman.org/covers/schur-number-6-search.webp
 ---
 
 # Schur number S(6): one day and $1.5 of SAT toward 539

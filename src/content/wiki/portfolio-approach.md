@@ -9,6 +9,7 @@ course_order: 3
 publish: true
 source_path: "2-inspiration/patterns.md"
 index_line: "Multiple small bets, not one big bet. 7/10 fail = expected. Kill discipline required"
+cover: https://rustman.org/covers/portfolio-approach.webp
 ---
 
 Build multiple small products instead of going all-in on one. Pieter Levels: 70+ projects, 3-4 active revenue sources. John Rush: 20+ products. Danny Postma: HeadshotPro + ProfilePicture.ai + others.

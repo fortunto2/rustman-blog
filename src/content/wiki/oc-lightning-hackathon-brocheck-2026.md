@@ -12,6 +12,7 @@ publish: true
 learned_from: "~/startups/hackathons/2026-10-21-oc-lightning-jev (README.md, CLAUDE.md, Makefile, app/decide.py, app/modes.py, app/server.py, app/index.html, app/local.html, data/verdicts.jsonl); https://github.com/fortunto2/mama-approves; wiki/jev-system-one.md (the twelve demos)"
 index_line: "Post: OC AI Builders Lightning Hackathon (EvoNexus Irvine, 21 Oct 2026, Vivek Haldar, Nebius, theme decision models + LLMs, 50-min build, ~12 demos), team of 3, with a self-critique. BroCheck: two photos → one Jev call, 9 typed questions → score = 0.35 vibe + 0.15 smile + 0.25 style + 0.25 friends in code; same person > 0.7 → 'that's you'; unsure → 'get a better pic'. Mama Approves: 10 questions, mom's rules as weights, gate 0.6 → REVIEW. Weak: weights hand-set, composite never checked, no labelled test set (13 logged verdicts), relationship questions have no ground truth, 'expired' hard-codes today's date. Gotchas: image header, every question re-sends the image (shrink to 768 px), ask 'empty plate?' separately. After: per-IP daily budget + BYOK, /local CLIP ViT-B/32 int8 in browser. Room: ImageKit delete gate, Kill Bill watchdog (token 68, p=0.97), SiteScout, kitchen router; JSON-LLM 7/17 confidently wrong, zero-shot Laya ~9/17. Placement not recorded"
 feed: true
+cover: https://rustman.org/covers/oc-lightning-hackathon-brocheck-2026.webp
 ---
 
 # BroCheck: a decision model, not an LLM, judges two photos

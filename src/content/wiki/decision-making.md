@@ -7,6 +7,7 @@ updated: 2026-04-07
 tags: [hub, decisions, stream, mental-models]
 publish: true
 index_line: "Decision frameworks, mental models, psychological traps"
+cover: https://rustman.org/covers/decision-making.webp
 ---
 
 # Decision Making

@@ -7,6 +7,7 @@ updated: 2026-11-01
 tags: [hub, methodology, ai-driven, solo]
 publish: true
 index_line: "AI-driven solo dev: harness engineering, TDD, pipeline, codegraph"
+cover: https://rustman.org/covers/solo-methodology.webp
 ---
 
 # Solo Methodology

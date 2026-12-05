@@ -9,6 +9,7 @@ course_order: 4
 publish: true
 source_path: "1-methodology/launch-playbook.md"
 index_line: "Hard numeric kill/iterate/scale thresholds. Fake-door < 10 clicks per $20 = KILL"
+cover: https://rustman.org/covers/kill-iterate-scale.webp
 ---
 
 Hard numeric thresholds for weekly product decisions. No "let's wait and see":

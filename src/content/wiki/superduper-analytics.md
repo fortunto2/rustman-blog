@@ -9,6 +9,7 @@ learned_from: "https://github.com/fortunto2/superduper-analytics"
 course_module: 7
 course_order: 2
 publish: true
+cover: https://rustman.org/covers/superduper-analytics.webp
 ---
 
 # Analytics without tracking anyone

@@ -10,6 +10,7 @@ source_path: "0-principles/stream-framework.md"
 sources: [stream-framework-summary]
 links: [optimizer-syndrome]
 index_line: "Authentic ikigai = 8-9 small daily joys, not one grand mission (Okinawan centenarians)"
+cover: https://rustman.org/covers/ikigai-micro-joys.webp
 ---
 
 The Western interpretation of ikigai (intersection of "what I love / what I'm good at / what pays / what the world needs") is a distortion of the original. Authentic Japanese ikigai, per Okinawan centenarian research, is **8-9 small sources of daily joy** — not one grand mission.

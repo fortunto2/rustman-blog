@@ -10,6 +10,7 @@ listed_on: [life2film]
 tools: [solo-video-edit, solo-transcribe, life2film-engine]
 index_line: "Chicago films behind the Studio: Claude as editor over Rust core + ffmpeg, cut as script.json, skill file as memory of bad cuts, critic pass, read the film as text, theme film from day films"
 audience: creative
+cover: https://rustman.org/covers/creative-video-agent-cut.webp
 ---
 
 # How the Chicago films were actually cut

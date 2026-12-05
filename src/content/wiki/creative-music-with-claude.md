@@ -9,6 +9,7 @@ publish: true
 tools: [superduper-dsp, sdsp-skills, solo-stem-split, kubizbeat]
 index_line: "Make music with Claude: REAPER via MCP, SuperDuper DSP plugins, stems, audio-to-MIDI, mixing by measurement. Guide for musicians + downloadable kit"
 audience: creative
+cover: https://rustman.org/covers/creative-music-with-claude.webp
 ---
 
 # Make music with an AI assistant

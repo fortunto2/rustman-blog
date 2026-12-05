@@ -7,6 +7,7 @@ tags: [rust, ffmpeg, media, tools, open-source, video]
 publish: true
 source_url: "https://github.com/kimono-koans/dano"
 index_line: "dano: media stream checksums via ffmpeg. Stable across renames, metadata, containers. Duplicate detection"
+cover: https://rustman.org/covers/dano-media-checksums.webp
 ---
 
 # dano

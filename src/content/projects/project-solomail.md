@@ -11,6 +11,7 @@ feed: true
 source_url: "https://github.com/fortunto2/solomail"
 github: fortunto2/solomail
 index_line: "solomail (Rust, MIT, macOS + Linux): local Gmail index (SQLite FTS5), search 23 ms; `solomail` alone = inbox view (what matters, groups to archive/unsubscribe, --yes to act, undo); people graph (graph, intro, path); `auth` = SPF/DMARC/DKIM key sizes (port of the DKIM census check); optional Jev verdicts; tokens in the OS keystore like `solo secret` (Keychain, libsecret, 0600 file). MCP: mail_search, mail_people, mail_graph, mail_inbox, all read-only. Story: [[solomail-local-gmail-index]]"
+cover: https://rustman.org/covers/project-solomail.webp
 ---
 
 # solomail

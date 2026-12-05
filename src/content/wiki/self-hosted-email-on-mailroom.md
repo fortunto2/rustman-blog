@@ -8,6 +8,7 @@ related: [mail-domains-for-a-product, forms-into-shared-inbox]
 source_url: "https://github.com/RVP97/mailroom"
 index_line: "Our email stack: Mailroom (open-source, Resend-style) on Cloudflare Workers + D1, sending through SES; one organization, a brand per product; dashboard behind Zero Trust (WARP-enrolled devices), only machine doors with their own auth outside it; scoped keys per job; agent sends behind a Touch ID approval; forms and sign-ups land in the same inbox; events reach analytics without addresses; SES's own reputation numbers decide, not the app's counters."
 publish: true
+cover: https://rustman.org/covers/self-hosted-email-on-mailroom.webp
 ---
 
 # Our email stack: self-hosted Mailroom on Cloudflare and Amazon SES

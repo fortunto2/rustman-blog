@@ -11,6 +11,7 @@ publish: true
 learned_from: "~/startups/hackathons/2026-10-22-superset-consent (README.md, CLAUDE.md, docs/SUBMISSION.md, docs/CONTEXT.md, docs/ROADMAP.md, docs/mcp-transcript.md, consent/gate.py, app/server.py, tests/test_policy.py); https://github.com/fortunto2/consentshield"
 index_line: "Post: super{set} national renaissance hackathon (SF, 22 Oct 2026, track personal agents + data privacy; studio behind Ketch), ConsentShield, solo, one day, with a self-critique. Gate on the Mac between screen and cloud agent: Apple Vision OCR → detectors (secrets, cards, money, injection; credentials locked) → Laya (open Jev, 322M, ~30 ms/line) picks the data category → consent per category × purpose (assistant/analytics/training/third party) → ≥0.8 send or blur alone, else hold blurred and ask; ledger keeps category + outcome, never text. MCP screenshot(purpose). Measured on 3 synthetic screens: 6 of 20 regions asked (chat 7 → 2 sent/2 blurred/3 asked); 0.16-0.32 s after warm-up. Weak: Laya zero-shot, 0.8 taken from an article, unsure lines framed as a feature in the day's notes; per-line answers live in the browser tab (MCP/CLI don't see them); 7 tests, none loads the model; README and MCP run disagree on the chat counts. Neighbour-line context made Laya worse (biopsy → ask, address → allow), off by default. Placement not recorded"
 feed: true
+cover: https://rustman.org/covers/superset-hackathon-consentshield-2026.webp
 ---
 
 # ConsentShield: consent checked at the moment an agent takes your screen

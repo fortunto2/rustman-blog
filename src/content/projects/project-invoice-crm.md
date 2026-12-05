@@ -9,6 +9,7 @@ publish: true
 source_url: "https://github.com/fortunto2/invoice-pdf-crm"
 github: fortunto2/invoice-crm
 index_line: "Invoice CRM: free file-based PDF invoice generator"
+cover: https://rustman.org/covers/project-invoice-crm.webp
 ---
 
 # Invoice CRM

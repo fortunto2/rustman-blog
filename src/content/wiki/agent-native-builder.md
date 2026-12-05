@@ -7,6 +7,7 @@ tags: [agents, framework, mcp, a2a, unified-actions, builder-io, harness-enginee
 publish: true
 source_url: "https://github.com/BuilderIO/agent-native"
 index_line: "Builder.io's Agent-Native: define an action once, it powers UI + agent + HTTP + MCP + A2A + CLI. Agent acts inside the real app (not a sidebar chatbot), one SQL-backed state syncs both surfaces. Templates are clone-and-own; ships SKILL.md skills for Claude Code/Cursor/Copilot"
+cover: https://rustman.org/covers/agent-native-builder.webp
 ---
 
 # Agent-Native — One Action, Every Surface

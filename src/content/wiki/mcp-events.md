@@ -7,6 +7,7 @@ tags: [mcp, events, polling, webhooks, channels, harness, claude-code, gnome]
 publish: true
 learned_from: "https://github.com/modelcontextprotocol/ext-events (specification/beta/events/events.mdx, merged 20 Nov 2026), SEP-3415, anthropics/claude-code#101434, the tg-jobs.sh loop read on 21 Nov 2026"
 index_line: "MCP Events ext (io.modelcontextprotocol/events, SEP-3415, Beta since 20 Nov 2026, needs protocol rev 2026-07-28): server lists event types (events/list: name, inputSchema, payloadSchema, delivery[]), client subscribes; occurrence {eventId, name, timestamp, data, cursor}; 3 modes per event type: poll (events/poll, cursor + nextPollMs, SDK calls LLM only when events[] non-empty), push (events/stream, SSE/stdout), webhook (events/subscribe, client-supplied whsec_ secret, TTL refresh, Standard Webhooks, retries, 410 = stop). At-least-once with durable cursor, dedupe by eventId. Claude Code 2.1.330: no client support, open request #101434 (routines from connector events); ChatGPT webhook mode since 2026-09-29; Mastra, opencode, lobehub have clients. For us: the tick (30-min empty cron turns, 288 calwatch + 288 ask polls/day) is the target; today build it as a channel with event-shaped payloads"
+cover: https://rustman.org/covers/mcp-events.webp
 ---
 
 # MCP Events: letting a server tell the agent that something happened

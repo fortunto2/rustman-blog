@@ -8,6 +8,7 @@ publish: true
 source_url: "https://code.claude.com/docs/en/code-mode"
 learned_from: "Claude Code session 20221b3e, 19 Nov 2026 (two parallel runs of one task)"
 index_line: "Claude Code Code Mode (CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1, v2.1.323+): JS makes the tool calls; one run: 3 model calls vs 6, ~26% fewer token units, 2.4x slower; PreToolUse hooks still see every call; Remote Control and Chrome off"
+cover: https://rustman.org/covers/claude-code-code-mode.webp
 ---
 
 **Definition.** Without Code Mode the model asks for one tool call (Bash, Read, Edit), reads the

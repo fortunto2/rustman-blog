@@ -11,6 +11,7 @@ audience: creative
 tools: [solo-video-reverse, solo-html-video, solo-ad-video, solo-video-edit]
 source_url: "https://github.com/JuneYaooo/rea-video"
 index_line: "rea-video (13,140 stars in <1 month, Apache-2.0) + HyperFrames (47,037 → 89,777 stars, 8 Sep → 25 Nov 2026) as solo:video-reverse and solo:html-video: measured runs (162 s CPU breakdown of a 29 s clip, filmed clip mislabelled '3D render 100%' without a vision model; 6 s 1080x1920 card in 21-26 s, byte-identical re-render), reverse → remake loop"
+cover: https://rustman.org/covers/creative-video-reverse-and-html.webp
 ---
 
 # Take any video apart, then make one from HTML

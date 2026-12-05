@@ -7,6 +7,7 @@ tags: [gmail, google-workspace, cli, oauth, agents, security]
 publish: true
 learned_from: "session 2026-11-07, OAuth Testing to Production; gmail-dig and gws-automation skills"
 index_line: "How-to: connect N Gmail/Workspace mailboxes to a coding agent via gws CLI (v0.22.5): GCP project + Desktop OAuth client, one GOOGLE_WORKSPACE_CLI_CONFIG_DIR + wrapper per mailbox, --readonly login, query/read/attachment commands. Key trap: OAuth app in Testing = refresh token dies in 7 days (invalid_grant); fix = Publish app after filling Branding (no logo, no Google trademark in name)"
+cover: https://rustman.org/covers/gmail-cli-several-mailboxes-gws.webp
 ---
 
 # Gmail from the terminal: several mailboxes for a coding agent

@@ -15,6 +15,7 @@ publish: true
 source_url: "https://visayes.app"
 github: fortunto2/visa-photo
 index_line: "VisaYes: does your visa photo meet the spec? Rust + WASM in the browser, 9 languages, nothing uploaded. Google went to ~0 by September 2026; 73% of visitors now arrive from ChatGPT citations. Visa-help chat (Claude Haiku, contact = request) and agent-readable twins, skill, WebMCP. Desktop app on Dioxus from the same core"
+cover: https://rustman.org/covers/project-visayes.webp
 ---
 
 # VisaYes

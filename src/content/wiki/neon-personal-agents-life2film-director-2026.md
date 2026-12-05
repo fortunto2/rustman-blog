@@ -12,6 +12,7 @@ publish: true
 learned_from: "~/startups/hackathons/2026-10-04-neon-personal-agents (README.md, CLAUDE.md, docs/plan.md, docs/plan-v2-reel-agent.md, docs/pitch.md, docs/tech-review.md, docs/hackathon-brief.txt); https://github.com/fortunto2/tech-week-agent"
 index_line: "Post: Build Personal Agents Hack (Neon, Terra Gallery SF, 4 Oct 2026, ~200 hackers, kickoff of SF Tech Week), solo, one day, with a self-critique. Pivot 11:20 from conference concierge (room full of them) to Life2Film Director. Weak: engine, renderer, editing scripts and rules existed before kickoff, so the day built the agent glue; learning shown with one rule (11th, from one remark) and 'second cut is better' never measured; only OpenAI direct tested; hosted demo cannot transcribe or render. Neon Postgres days → clips → sentences/moments + rules table; Lakebase hybrid search (1536-d vectors + RU/EN BM25, RRF k=60); Mastra director, 10 tools; WASM 31 measurements/frame (26 s clip: 52 frames in 3.6 s); week as text (2,367 sentences, 163 clips), script in 97 s, 2-4 min trailer in 150-170 s. AI Gateway needed paid plan, Fly needed a card, Kernel not reached. BYOK hosted demo. Placement not recorded"
 feed: true
+cover: https://rustman.org/covers/neon-personal-agents-life2film-director-2026.webp
 ---
 
 # Life2Film Director: a personal agent that learns your editing taste

@@ -8,6 +8,7 @@ tags: [tool-calling, llm, inference, constrained-decoding, vllm, chat-template, 
 publish: true
 source_url: "https://t.me/neuraldeep/2047"
 index_line: "Tool calling internals: HTTP → Jinja2 chat template → xgrammar constrained decoding → Hermes parser"
+cover: https://rustman.org/covers/tool-calling-four-layers.webp
 ---
 
 How tool calling actually works end-to-end, traced through vLLM internals. Four layers of abstraction that everyone confuses with each other.

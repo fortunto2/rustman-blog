@@ -8,6 +8,7 @@ publish: true
 feed: false
 learned_from: "BytePlus ModelArk Seedance 2.5 prompt guide and model page, read 05.12.2026; our runs on Seedance 2.5 via OpenRouter (solo-factory ad-video references/seedance.md, 2026-11); rebuilding the prompt book in superduperai-studio (library/prompts/video-models.json)"
 index_line: "Guide: Seedance 2.5 prompting. Bind every reference by number in words (Image 1 is X), timestamps 0-3s… with no gaps (2.0 ignores them, use Shot N), positive phrasing (negatives only for subtitles/BGM), dialogue as Name (how): {words}, no-music synonyms at both ends; first frame/edit/extend lock the aspect (ratio adaptive), edit duration -1, MOV for edit/extend; 480p draft then final by id. Length scales with clip length (40-90 words at 5 s, 150-280 at 30 s); 2.0 stays 60-100. Product rules (measured): light only behind it, small arcs, crop to the output aspect first."
+cover: https://rustman.org/covers/seedance-2-5-prompting.webp
 ---
 
 # Prompting Seedance 2.5

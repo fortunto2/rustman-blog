@@ -6,6 +6,7 @@ created: 2026-11-04
 tags: [hub, genealogy, research, archives, agents]
 publish: true
 index_line: "Hub: genealogy research with AI agents. Methods and tools for archives, civil records, Wikipedia; no private family data. 1 article: genealogy-with-ai-agents (setup, traps, publishing rule as a script)"
+cover: https://rustman.org/covers/genealogy-research.webp
 ---
 
 # Genealogy Research

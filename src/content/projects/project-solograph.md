@@ -13,6 +13,7 @@ source_url: "https://github.com/fortunto2/solograph"
 pypi: solograph
 github: fortunto2/solograph
 index_line: "solograph: one Rust binary — symbol search across 68 projects (77 in Oct) + FTS5 over sessions/KB/sources, 5 MCP tools (12 until 0.17), the same reads as CLI commands, HTTP for sources. Vectors out in 0.7 (0/40 recall, 14 s cold); structural graph out in 0.8 (0 structural questions in 4 months); the Python duplicate out in 0.9; KB search, link graph and prompt hint on one index (Oct 2026), Russian→English via an alias table: 0→21/22 in top 5; 0.18-0.21: brain_start + capture (kind, topic) when the KB has a brain: section, alwaysLoad, usage --json asked_again (28 of 366, 8%), mcp-http read-only unless SOLOGRAPH_MCP_WRITE=1; 0.22-0.23: mail_search over a local Gmail index, moved to its own repo solomail"
+cover: https://rustman.org/covers/project-solograph.webp
 ---
 
 # Solograph

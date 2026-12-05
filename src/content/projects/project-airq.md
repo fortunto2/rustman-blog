@@ -10,6 +10,7 @@ source_url: "https://github.com/fortunto2/airq"
 crate: airq
 github: fortunto2/airq
 index_line: "airq: CLI air quality checker, Rust core, sensor+model merge, WASM"
+cover: https://rustman.org/covers/project-airq.webp
 ---
 
 # airq

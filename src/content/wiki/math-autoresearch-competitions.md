@@ -8,6 +8,7 @@ publish: true
 feed: true
 github: fortunto2/romanoff-c45
 index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results: Romanoff C45 ≤ 0.489481743486002 merged in Tao's table 01.12 (#290/#480), kissing d=12 #1 on EinsteinArena, Erdős #757 independent verification (Zenodo DOI; Turcotte was first, see erdos-757-independent-verification). Rule: one number + exact verifier, skip lab-scale prizes"
+cover: https://rustman.org/covers/math-autoresearch-competitions.webp
 ---
 
 # Autoresearch on open math problems

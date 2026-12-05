@@ -6,6 +6,7 @@ created: 2026-11-01
 tags: [hub, agents, tools, comparison, open-source, memory, orchestration]
 publish: true
 index_line: "Hub: other people's agent tools by problem. Orchestration (Conductor & co, Paperclip org charts, Ruflo, BMAD, Buzz on Nostr), runtimes (Cloudflare computer, DeepSeek harness, Hermes, Rust agents: Moltis/ZeroClaw/IronClaw), memory & code search (15 code-graph tools → tree-sitter+FTS5, Graphify, MemPalace, fff, PromptQL, Semantica), browser (agent-browser refs, Webwright code-as-action), agent-native apps (Builder.io, Clips, HyperFrames), research agents (ASI-Evolve, ShinkaEvolve), safety (DSEWiki collusion)"
+cover: https://rustman.org/covers/agent-landscape.webp
 ---
 
 # Agent Landscape

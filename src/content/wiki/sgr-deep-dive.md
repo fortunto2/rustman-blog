@@ -7,6 +7,7 @@ tags: [sgr, llm, structured-output, pydantic, tool-calling, agents]
 publish: true
 source_path: "1-methodology/sgr/sgr-complete.md"
 index_line: "SGR Complete (1-methodology/sgr/sgr-complete.md). Code examples, cycle pattern, tool calling via Union types"
+cover: https://rustman.org/covers/sgr-deep-dive.webp
 ---
 
 ## Key Takeaways

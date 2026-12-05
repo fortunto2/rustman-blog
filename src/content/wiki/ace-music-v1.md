@@ -15,6 +15,7 @@ learned_from:
   - "https://alphasignal.ai/news/ace-studio-s-ace-music-v1-beats-suno-to-top-ai-music-leaderboard"
   - "Telegram channel digest, 12 Nov 2026 (second-hand, the starting claim)"
 index_line: "ACE Music v1 (ACE Studio, closed, hosted at acemusic.ai, no public API): #1 on AA-Music-Vocal v1.1, Elo 1160 [1139-1181] vs Suno v6 1144 [1126-1162], intervals overlap. Free = 20 credits/day (v1 costs 2/song), no downloads/stems/commercial rights; paid from $7.90/mo. NOT the open model: that is ACE-Step 1.5 (MIT, local, co-led with StepFun); v1 Flash open-source promised late 2026. Not tested by us"
+cover: https://rustman.org/covers/ace-music-v1.webp
 ---
 
 # ACE Music v1

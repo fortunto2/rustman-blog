@@ -9,6 +9,7 @@ publish: true
 source_url: "https://github.com/fortunto2/OpenWok"
 github: fortunto2/OpenWok
 index_line: "OpenWok: open-source food delivery. Dioxus fullstack (SSR+WASM), transparent pricing, Cloudflare Containers, self-hosted path, QR payments (SEPA/EMVCo/SWIFT/crypto), privacy-first, AI-agent compatible"
+cover: https://rustman.org/covers/project-openwok.webp
 ---
 
 # OpenWok

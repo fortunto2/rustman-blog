@@ -8,6 +8,7 @@ publish: true
 feed: true
 learned_from: "harness-core README, models.py and cli/ (task, standup, systems, jobs, improve), hook.py, the personal profile's harness/README and skills (solo-tasks, solo-standup, solo-inbox), measurements on 18.11.2026"
 index_line: "Post, Nov 2026: harness-core (Python, 18 commits since 22 Oct 2026, 68 tests in 21 s) + the personal profile. Topic = one JSON file (id, ball, next, items, sources, sessions, log, swarm read model); 30 open topics with 110 items, 10 closed. Standup order: chase, away, stalled, moving, not started, waiting, closed. 19 checks (10 weekly, 6 daily, 3 monthly, 11 are one command, 93 recorded runs), jobs with resume + evidence, improvement proposals with evidence (none queued yet), hooks on SessionStart / PreCompact / UserPromptSubmit. One core, two profiles (personal, client), separate stores, pinned by a test. Topic id links swarm tasks, captures, commits (on_status hook + hourly sync, idempotent, log only)"
+cover: https://rustman.org/covers/harness-registry.webp
 ---
 
 # The registry: one file per open topic, and a core that two profiles share without sharing a byte

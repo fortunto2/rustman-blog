@@ -8,6 +8,7 @@ source_url: "https://arxiv.org/abs/2611.09501"
 publish: true
 learned_from: "4935bdde-776d-44c2-a752-b096f4bac37b (4 Dec 2026, discovery-lab gnfs-gpu: asked whether the new Faiss k-means replacement could speed up GNFS sieving; it cannot, but it fits other tools)"
 index_line: "e-means (Meta FAIR, Bessa et al., arXiv 2611.09501 v2 27 Nov 2026; Faiss 1.16.0, `from faiss.contrib.e_means import Emeans`): mini-batch k-means with exponential moving averages, batch and step size set by fitted scaling laws, so k is the only setting. Authors' figures: beats Lloyd's 25-epoch loss in 0.7-1.6 epochs (12-102x GPU wall clock), DINO10B into 16M clusters in 1.5 epochs. Not independently replicated, not run by us. Our use: none needed at current sizes (<=10^5 vectors); would matter for a Shinka archive map or a vector index past ~10^6; the mail index (433k messages) is grouped exactly by sender, 85% in the top 1,000. Not for GNFS (no vectors there)."
+cover: https://rustman.org/covers/e-means-kmeans-replacement.webp
 ---
 
 # e-means: Meta FAIR's mini-batch replacement for k-means

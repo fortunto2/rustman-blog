@@ -6,6 +6,7 @@ created: 2026-11-01
 tags: [hub, talk, event, agents, ai]
 publish: true
 index_line: "Hub: non-hackathon events 2026. Aaron Levie at AGI House (chatbot on old workflow tops out ~30%); Rootly panel (bottleneck moved from writing code to judging it); robotics deployment panels; LA Tech Week video agents + live worlds; Neu Wave AI film festival (micro-dramas pay); Ljubljana philosophers at Stanford on 'instanternity'; Stanford AI Index 2026 numbers; Bay Area hackerspaces guide with prices"
+cover: https://rustman.org/covers/talks-and-events.webp
 ---
 
 # Talks and Events

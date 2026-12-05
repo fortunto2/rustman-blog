@@ -8,6 +8,7 @@ publish: true
 source_url: "https://claude.dev/blog/which-claude-model-should-you-build-with/"
 learned_from: "https://claude.dev/blog/which-claude-model-should-you-build-with/ ; https://cellcog.ai/blog/which-claude-model-to-use/ (secondary summary, used for the author and date)"
 index_line: "Anthropic guide 9 Nov 2026 (Addy Osmani, claude.dev; own benchmarks, unreproduced): start Opus 5.5 @medium; order when stuck = add self-check, +1 effort, next model at LOWER effort. Prices /M in/out: Haiku 5.5 $0.10/$0.50 (<=100K prompt, 5x above), Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Fable 5.2 $8/$40; cache read $0.20 Opus/Fable. SWE-bench Pro Opus 5.5: medium -2.5pt @70% cost, low -8pt @33%, xhigh +1.4pt @2.5x; low + rerun failures at high = 97% @ $0.17 vs 95.3% @ $0.29. Opus lead + 25 Sonnet workers -33% cost, same score. Cache belongs to the model: switch at a break. Built-in Explore now inherits the session model (define own Explore with model: haiku); haiku alias = 5.5 on Anthropic API only, needs CC 2.1.293+; opusplan puts edits on Sonnet, unmeasured"
+cover: https://rustman.org/covers/claude-model-choice-guide-nov-2026.webp
 ---
 
 # Which Claude model to use (guide of 9 November 2026)

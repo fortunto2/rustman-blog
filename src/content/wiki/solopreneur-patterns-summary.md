@@ -9,6 +9,7 @@ course_order: 5
 publish: true
 source_path: "2-inspiration/patterns.md"
 index_line: "Patterns (2-inspiration/patterns.md). Revenue benchmarks, pricing, 8 business models, scaling milestones"
+cover: https://rustman.org/covers/solopreneur-patterns-summary.webp
 ---
 
 ## Key Takeaways

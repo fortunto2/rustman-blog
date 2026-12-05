@@ -10,6 +10,7 @@ course_order: 6
 publish: true
 source_path: "1-methodology/agent-sandboxing.md"
 index_line: "Safe LLM agent execution via lightweight VMs. Lima on macOS, project-scoped mounts"
+cover: https://rustman.org/covers/agent-sandboxing.webp
 ---
 
 ## Key Takeaways

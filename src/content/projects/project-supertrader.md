@@ -8,6 +8,7 @@ tags: [project, trading, crypto, evolution, shinka, nautilus-trader, backtesting
 project_type: experiment
 publish: true
 index_line: "SuperTrader (Nov 2025 – Mar 2026, private repos ShinkaEvolve-Private-Repo@feature/crypto-portfolio-3x + supertrader-evolution): Shinka evolves a BTC/ETH/SOL 1h perp portfolio (3x). Run 2025.11.02: Calmar 3.27 → 16.55 in 91 gens (63/84 valid). Nautilus runs: 'v4_split' best 79.58 = 7 trades, 100% win, Sharpe 1100, short-only → overfit. gen58 champion (69.42, 10 fills) on Mar 2026 data: fitness 44.7, turnover 5058%, DD -3.4%. Then: walk-forward (45d windows), live reflection, dual gate 60/40; OKX demo via Docker. No live PnL recorded"
+cover: https://rustman.org/covers/project-supertrader.webp
 ---
 
 # SuperTrader

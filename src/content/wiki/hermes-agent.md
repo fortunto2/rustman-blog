@@ -8,6 +8,7 @@ tags: [agents, tools, memory, skills, open-source]
 publish: true
 source_url: "https://github.com/NousResearch/hermes-agent"
 index_line: "Hermes Agent (Nous Research): self-improving agent with learning loop, **263k stars (Nov 2026; 163k in May, 76k in Apr)**. Auto-creates skills, cross-session memory, 7 backends (incl. Vercel Sandbox), multi-platform, native Windows beta"
+cover: https://rustman.org/covers/hermes-agent.webp
 ---
 
 # Hermes Agent

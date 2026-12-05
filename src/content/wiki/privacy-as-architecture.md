@@ -9,6 +9,7 @@ course_order: 5
 publish: true
 source_path: "0-principles/manifest.md"
 index_line: "Privacy as architecture, not a feature. On-device, no accounts, zero data = zero risk"
+cover: https://rustman.org/covers/privacy-as-architecture.webp
 ---
 
 Key distinction from the manifesto: privacy is not a settings checkbox but an **architectural decision** made before the first line of code.

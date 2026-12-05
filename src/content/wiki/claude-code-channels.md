@@ -9,6 +9,7 @@ feed: true
 github: fortunto2/solo-factory
 learned_from: "Session b87c8035 of 18 Nov 2026: the voice channel (solo-factory talk 1.1-1.2), the Telegram live-session bridge in my control bot (worker slot 'live', tg-channel, live-session), the day-one meta bug, and code.claude.com/docs/en/channels"
 index_line: "Post, 3 mermaid + glossary: Claude Code channels (research preview, 2.1.80+): an MCP server that pushes notifications/claude/channel {content, meta} into an open interactive session; replies via its tools; --channels plugin:… (allowlist, Bun plugins Telegram/Discord/iMessage/fakechat, pairing + allowlist) or --dangerously-load-development-channels server:<name> (confirmation screen every start, ignored with -p, hidden from --help). Own Telegram bot with a webhook: one consumer per bot (getUpdates 409), so a custom channel + a 'live' queue slot: only owner plain text of that session, proof of life every ≤20 s, runner takes over after 60 s, cards stay in the restricted workflow; permission relay as 'yes <id>'. Day one: numeric meta values made Claude Code drop the connection and the process kept acking: 2 messages lost; meta must be strings. Channel only at start: attach mode via Monitor for voice. 40-line Python channel skeleton. SuperVox as the next channel"
+cover: https://rustman.org/covers/claude-code-channels.webp
 ---
 
 # Claude Code channels: my Telegram bot, a voice, and your own product pushed into a live session

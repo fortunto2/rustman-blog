@@ -7,6 +7,7 @@ tags: [design, ui, landing-pages, ios, inspiration, components, mcp, tools]
 publish: true
 source_url: "Telegram repost, 'resources for designing with AI' (17 links)"
 index_line: "17-link 'AI design resources' list checked 02.12.2026: keep mobbin (600k app screens), 60fps.design (iOS motion, MCP $29/mo), beui.dev (MIT animated React/RN components via shadcn CLI, 2k stars), posts.design (5k brand posts), iconly (2.6k app icons); skip modulify/motionin (one vendor's ads), landddding.com dead"
+cover: https://rustman.org/covers/design-inspiration-sources.webp
 ---
 
 # Design references for agent-built UI

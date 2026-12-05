@@ -9,6 +9,7 @@ source_url: "https://github.com/fortunto2/starlapse"
 app_store_id: "6801191027"
 index_line: "Starlapse: iPhone astro camera — locked manual control, stacking, star alignment, meteor detector; built in one night of Perseids"
 publish: true
+cover: https://rustman.org/covers/project-starlapse.webp
 ---
 
 # Starlapse

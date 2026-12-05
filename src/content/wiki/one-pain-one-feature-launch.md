@@ -10,6 +10,7 @@ course_order: 2
 publish: true
 source_path: "0-principles/manifest.md"
 index_line: "One pain → one feature → ship in days. Not platforms, not roadmaps"
+cover: https://rustman.org/covers/one-pain-one-feature-launch.webp
 ---
 
 The antidote to "platform thinking": don't build a platform, don't draw a 50-feature roadmap. One pain, one solution, shipped in days.

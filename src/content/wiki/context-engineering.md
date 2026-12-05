@@ -8,6 +8,7 @@ tags: [context, agents, claude-md, progressive-disclosure, harness]
 publish: true
 source_path: "1-methodology/harness-engineering.md"
 index_line: "Context as code: CLAUDE.md as TOC (~100 lines), progressive disclosure, dynamic context via CDP"
+cover: https://rustman.org/covers/context-engineering.webp
 ---
 
 One of three harness engineering components. The idea: agent context is not chat history — it's a **continuously improved knowledge base in the repository**.

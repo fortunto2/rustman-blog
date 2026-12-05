@@ -9,6 +9,7 @@ publish: true
 tools: [solo-video-edit, solo-stem-split, sdsp-skills, superduper-dsp]
 index_line: "Travel film sound: score built from the edit plan (chords change on cuts), mood = scale degrees not tempo, silence holes vs ducking, Content ID radio scrub with Demucs drums+bass, keep the vocal stem whole"
 audience: creative
+cover: https://rustman.org/covers/creative-video-sound.webp
 ---
 
 # Sound for travel films

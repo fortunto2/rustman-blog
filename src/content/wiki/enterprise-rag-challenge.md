@@ -7,6 +7,7 @@ tags: [rag, agents, structured-output, sgr, competition, patterns]
 publish: true
 source_url: "https://abdullin.com/erc/"
 index_line: "ERC results: structured outputs beat vector search, top-3 no embeddings, router+SO+CoT patterns win"
+cover: https://rustman.org/covers/enterprise-rag-challenge.webp
 ---
 
 Rinat Abdullin's Enterprise RAG Challenge: teams build AI systems to answer 100 questions about 100 annual reports (largest PDF: 1047 pages). Real production RAG, not toy demos.

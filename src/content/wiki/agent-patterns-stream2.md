@@ -7,6 +7,7 @@ tags: [agents, skills, memory, context-engineering, methodology]
 publish: true
 source_url: "https://youtu.be/nUT1YRvjG98"
 index_line: "Skills lazy-load vs MCPs eager-load, dream mode (autonomous memory GC), self-evolution fixed/mutable split, teaching→skill extraction"
+cover: https://rustman.org/covers/agent-patterns-stream2.webp
 ---
 
 # Agent Patterns from Practice

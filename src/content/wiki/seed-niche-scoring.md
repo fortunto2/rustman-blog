@@ -9,6 +9,7 @@ course_order: 1
 publish: true
 source_path: "1-methodology/launch-playbook.md"
 index_line: "S.E.E.D.: Searchability, Evidence, Ease, Demand. Niche scoring in 10 minutes"
+cover: https://rustman.org/covers/seed-niche-scoring.webp
 ---
 
 Quick filter for niche ideas before writing code. 4 dimensions:

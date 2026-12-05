@@ -10,6 +10,7 @@ publish: true
 source_url: "https://you2idea.com"
 github: fortunto2/you2idea
 index_line: "You2Idea: AI startup idea search from 700+ YouTube videos, terminal hacker UI, semantic + fulltext"
+cover: https://rustman.org/covers/project-you2idea.webp
 ---
 
 # You2Idea

@@ -7,6 +7,7 @@ tags: [launch, validation, niche, seed, metrics, playbook]
 publish: true
 source_path: "1-methodology/launch-playbook.md"
 index_line: "Launch Playbook (1-methodology/launch-playbook.md). 5D Contour, S.E.E.D., Fake-Door, Kill/Iterate/Scale"
+cover: https://rustman.org/covers/launch-playbook-summary.webp
 ---
 
 ## Key Claims

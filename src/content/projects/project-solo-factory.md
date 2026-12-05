@@ -11,6 +11,7 @@ publish: true
 source_url: "https://github.com/fortunto2/solo-factory"
 github: fortunto2/solo-factory
 index_line: "solo-factory: Claude Code plugin, 60+ skills, 2 agents, startup pipeline"
+cover: https://rustman.org/covers/project-solo-factory.webp
 ---
 
 # Solo Factory

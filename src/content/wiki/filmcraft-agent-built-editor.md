@@ -10,6 +10,7 @@ publish: true
 learned_from: "https://github.com/storytold/filmcraft (v0.13.0, README, ROADMAP.md, docs/agents.md, docs/gaps.md, docs/codec-parity.md, crates/hevc, crates/media), read 26 Oct 2026 after a Threads post"
 index_line: "FilmCraft (storytold, Apache/MIT): pure-Rust NLE, own H.264/HEVC Main10/ProRes/AV1 decoders bit-exact on conformance, 343k lines, 2,424 commits since 30 Sep 2026, ~61% co-authored by Claude, alpha (~56% ready per own roadmap). 650 low-level CLI/MCP commands vs Life2Film's judgment-level tools. Take: isobmff mux (one stsd per track, hev1 needed for camera seams), interchange OTIO to FCPXML/AAF, never-crash and honest-progress agent rules. Risks: Premiere trade dress, codec patents, no real-camera corpus"
 audience: creative
+cover: https://rustman.org/covers/filmcraft-agent-built-editor.webp
 ---
 
 # FilmCraft: an editor written by agents

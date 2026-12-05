@@ -8,6 +8,7 @@ tags: [project, ml, time-series, forecasting, competition, trading, tsmixer, age
 project_type: experiment
 publish: true
 index_line: "Wunder Challenge 2025 (wundernn.io, HFT firm Wunder Fund, $13.6k pool, deadline 01.12.2025): 32-dim market state, next-step R². 27 subs; best test R² 0.3689 = 4×TSMixer (window 15, ff 256, 56,512 params each, 0.86 MB, median) vs leader 0.388; v007 MLP random-window holdout 0.430 → test 0.33 (leak), seq_ix k-fold 0.377 → test 0.369 (honest). Shinka evolution scaffolded in ShinkaEvolve/examples/wundernn, never run. Code: private fortunto2/wunder_challenge. Champions not selected → no final rank"
+cover: https://rustman.org/covers/project-wunder-challenge.webp
 ---
 
 # Wunder Challenge 2025

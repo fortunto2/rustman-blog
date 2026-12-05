@@ -15,6 +15,7 @@ related:
   - 0-principles/stream-framework.md
   - 1-methodology/dev-principles.md
 feed: true
+cover: https://rustman.org/covers/launch-playbook.webp
 ---
 
 # Launch Playbook

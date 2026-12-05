@@ -6,6 +6,7 @@ created: 2026-11-12
 tags: [hub, music, audio, generation, midi, stems, ace-step]
 publish: true
 index_line: "Hub: music AI. Generation (ACE Music v1 closed #1 on AA vocal board; ACE-Step 1.5 open MIT; Suno v6; none run by us yet), audio-to-MIDI locally (MuScriptor, Basic Pitch, SwiftF0 190x RT), Demucs stems on Apple GPU, beat tracking, our plugins. Open questions"
+cover: https://rustman.org/covers/music-ai.webp
 ---
 
 # Music AI

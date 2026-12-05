@@ -11,6 +11,7 @@ publish: true
 feed: true
 github: fortunto2/searxng-docker-tavily-adapter
 index_line: "Post, 3 mermaid diagrams + glossary: self-hosted web search for agents. Stack SearXNG + tavily-adapter (/search, /extract, /transcript) + Valkey + optional MCP (stdio or MCP_TRANSPORT=http). Setup: clone, cp config.example.yaml, secret_key, docker compose up -d redis searxng tavily-adapter, adapter on :8013, SearXNG :8999. Claude Code: claude mcp add with uv run searxng-mcp. Numbers: residential IP, not datacenter (captchas on first queries); engine shares google cse 45/google 23/bing 23/brave 9 (12 Sep 2026); yahoo+yandex lifted doc queries 7/10 to 10/10 in top 3; 80-query burst got an engine suspended for hours; suspended_times 1-15 days cut to 2-10 min; bing needs HTTP/2 off (0.9s to 1.6s if global); duckduckgo dropped TCP after hammering; markdown negotiation 8.3k chars vs 51 KB html. Optional: Cloudflare Tunnel + Access + service tokens, TUNNEL_RPM=30, multi-machine cluster with guard.py (1.5s x3 checks); a node joins with git clone + token piped into node-up.sh (renders its own config, needs only Docker; ARM board ~313 MB RAM); Access managed OAuth lets claude mcp add + browser login replace service tokens (traps: WARP identity skips the OAuth return, Python-urllib UA gets error 1010)"
+cover: https://rustman.org/covers/own-searxng-for-agents.webp
 ---
 
 # Your own SearXNG as web search for AI agents

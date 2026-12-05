@@ -11,6 +11,7 @@ github: fortunto2/swarm
 source_url: "https://github.com/fortunto2/swarm"
 learned_from: "swarm repo docs (progress.md, hardening.md, DEVIATIONS.md, nodes.md), the private PRD and unification notes in harness/swarm/docs, task lists of both profiles on 18.11.2026, session 20221b3e (17-18.11.2026)"
 index_line: "swarm (fortunto2/swarm, MIT, Go, built 15-17 Nov 2026: 92 commits, ~16.5k lines, 171 tests): deterministic dispatcher, no model in the loop; a task in its own git worktree goes ready → running → verifying → merging → merged; the gate (claimed files only, no deleted/skipped tests, the repo's own tests, optional review by another account) decides, not the worker; ff merge or a delivery branch, never pushes. Official CLIs only (Claude Code, Codex), provider registry with daily budget and cooling on a limit hit. One SQLite coordinator on the always-on box, laptops dial in over ssh as nodes (not Postgres). Findings: Claude read outside its worktree with no prompt; deny rules bind Claude's tools but not the go test it runs → OS sandbox (strict mode); mutation testing caught 49 of 107 planted bugs → tests added. Numbers 18.11: 14 tasks on two profiles, 12 merged, 8 in 1-2 attempts (67%, PRD aimed 70%); selftest $3.76 list, one function $0.19; same quota, so swarm only for test-gated batches. Wired to the registry by topic (on_status hook + hourly reconcile). Why Go: a process supervisor"
+cover: https://rustman.org/covers/project-swarm.webp
 ---
 
 # swarm: coding agents on my own subscriptions, and a gate that decides what is done

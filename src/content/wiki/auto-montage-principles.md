@@ -7,6 +7,7 @@ tags: [guide, video, montage, audio, beat-tracking, agents, mcp, life2film, prin
 publish: true
 feed: true
 index_line: "Guide, no code: the five jobs of any auto-montage engine (hear the beat, sort usable footage, choose moments to fill a length, cut on the music, leave it editable), six principles learned building Life2Film's engine, and how an agent calls that engine through Life2Film Studio's MCP door + skill (12 tools, propose/accept). Replaces the unpublished build-your-own tutorial: principles public, internals not."
+cover: https://rustman.org/covers/auto-montage-principles.webp
 ---
 
 # How a machine cuts a film on the beat

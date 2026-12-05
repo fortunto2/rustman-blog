@@ -8,7 +8,7 @@ tags: [creative, music, reaper, transcription, mixing]
 publish: true
 index_line: "Case study: 2015 guitar → decoded picking (3-bar circle) → base under a Suno demo on its real 68 BPM grid → own drums, kubyz, the original take as intro → a measured basic mix; with A/B audio and the recipe for next time"
 tools: [superduper-dsp, sdsp-skills, solo-stem-split]
-cover: /media/creative/guitar-2015-to-song/intro-2015.png
+cover: https://rustman.org/covers/creative-guitar-2015-to-song.webp
 media:
   - suno-demo=~/Music/1music/vyshe-i-dalshe/article/publish/suno-demo.wav
   - first-try=~/Music/1music/vyshe-i-dalshe/article/publish/first-try.wav

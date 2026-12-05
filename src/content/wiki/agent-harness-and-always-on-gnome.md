@@ -9,6 +9,7 @@ github: fortunto2/solo-factory
 learned_from: "Sessions of 30-31 Oct 2026: VPS and agent-host price research (OVH, Hetzner, DigitalOcean, Lightsail, Oracle, Cloudflare Containers, exe.dev, Sprites and 15 others), cloud scheduled tasks docs, the box bootstrap in harness/box/, and a usage scan of ~45k Claude Code turns from local transcripts"
 index_line: "Post, 4 mermaid diagrams + glossary: my harness (feedforward rules/skills, sensors on edit/end of turn/commit, registry + standup) and the Gnome, a tmux+systemd supervisor Claude session with cron ticks (claude -p --resume) and a 15-min watchdog on a VPS. Hosts Oct 2026: OVH VPS-1 $4.54/mo (12 mo) 2vCPU/4GB, Hetzner CX unorderable + CPX22 EUR19.49, DO/Lightsail $24, exe.dev $15, Sprites/Blaxel sleep (kills tmux), CF Containers ~$34.50 ephemeral disk, routines hourly no local state. Usage scan: ~$1,830 API-equiv in 2.6 days; subagents 56% (forks $314), cache reads 52%; fixes CLAUDE_CODE_SUBAGENT_MODEL=sonnet + autoCompactWindow 400k. Starter rules: CLAUDE.md (9 of 10 chats, <500 lines) vs skill (weekly, a folder), new task = new chat, heartbeat + iteration brakes, skip-permissions only in a sandbox + PreToolUse hook, Cursor marketplace trojaned Claude Code extension 29 Oct (~11 h, SSH key)"
 feed: true
+cover: https://rustman.org/covers/agent-harness-and-always-on-gnome.webp
 ---
 
 # My agent harness, and a Gnome that never sleeps

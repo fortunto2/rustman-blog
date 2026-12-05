@@ -9,6 +9,7 @@ app_store_id: "6794324877"
 publish: true
 source_url: "https://carettafriends.com"
 index_line: "Caretta Friends: sea turtle nest patrols in Gazipaşa. iOS + Android app for volunteers, plus a three-language site on what to do if you find a turtle"
+cover: https://rustman.org/covers/project-carettafriends.webp
 ---
 
 # Caretta Friends

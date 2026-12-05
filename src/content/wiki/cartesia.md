@@ -8,6 +8,7 @@ publish: true
 feed: true
 learned_from: "Cartesia Startups Grant welcome email to info@superduperai.co, 4 Nov 2026; Cartesia 'Voice AI' fireside in San Francisco, ~28 Oct 2026; https://cartesia.ai/pricing ; https://cartesia.ai/startups ; https://docs.cartesia.ai ; https://github.com/cartesia-ai ; https://techcrunch.com/2024/12/12/cartesia-claims-its-ai-is-efficient-enough-to-run-pretty-much-anywhere/ ; https://elevenlabs.io/pricing/api ; https://deepgram.com/pricing"
 index_line: "Cartesia (SF, 2023; Goel, Gu, Desai, Yang, Ré; Stanford SSM lineage S4/Mamba). Sonic-3.6 TTS 44 langs incl. ru/tr, no Tatar/Bashkir, ~90 ms to first byte (their claim); Ink-2 STT only en/fr/hi/ja/es; Managed Agents $0.03/min; MCP server; python/js SDKs. Scale $299 = 8M credits (~10,667 min TTS). Grant 4 Nov 2026: 12 months Scale, logo on site required. Plan: voice for SuperVox, agents through Meta glasses, voiceover for generated video, client projects; STT for ru stays local; 4 audio samples (ru x2, en, tr) in the post"
+cover: https://rustman.org/covers/cartesia.webp
 ---
 
 # Cartesia

@@ -12,6 +12,7 @@ source_url: "https://github.com/fortunto2/rust-code"
 crate: sgr-agent
 github: fortunto2/rust-code
 index_line: "rust-code: AI terminal agent in Rust, structured loop, TUI, MCP support"
+cover: https://rustman.org/covers/project-rust-code.webp
 ---
 
 # rust-code
