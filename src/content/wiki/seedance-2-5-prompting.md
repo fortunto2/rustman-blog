@@ -83,3 +83,8 @@ Lint it mechanically:
 In superduperai-studio, `media-route prompt '<shot>'` does this.
 
 What the API takes as fields versus words, across Seedance, Higgsfield, Kling and Veo: [[seedance-parameters]].
+
+## Read next
+
+- [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026): what 4,446 open prompts behind the most watched AI films do with Seedance (superduperai.co).
+- [Seedance AI: From 1.0 to 2.5, Prompts and Pricing (2026)](https://superduperai.co/blog/seedance-ai): the model from 1.0 to 2.5, prompts and pricing (superduperai.co).

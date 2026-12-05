@@ -4,62 +4,302 @@
     "description": "We read the open prompts behind 36 of the most watched AI films on Higgsfield (Sep-Dec 2026): Seedance 2.5 prompts run a median 984 words, references do the heavy lifting, and the platform's own presets stay at default.",
     "date": "2026-12-05",
     "url": "https://superduperai.co/blog/higgsfield-seedance-prompts-2026",
-    "site": "superduperai.co"
+    "site": "superduperai.co",
+    "tags": [
+      "seedance",
+      "higgsfield",
+      "prompts",
+      "ai-video",
+      "superduperai"
+    ]
   },
   {
     "title": "After the RSA panic: the 1024-bit keys that still sign your email",
     "description": "How many domains still sign email with 1024-bit or weaker RSA DKIM keys, who shares one key across thousands of domains, and how to check yours. A census of DKIM keys after the December 2026 RSA scare.",
     "date": "2026-12-04",
     "url": "https://superduperai.co/blog/dkim-census-2026/",
-    "site": "superduperai.co"
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "email-security",
+      "dkim"
+    ]
   },
   {
     "title": "Edit video with an AI assistant: Claude Code, ChatGPT and Codex",
     "description": "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. No upload, no timeline.",
     "date": "2026-11-05",
     "url": "https://life2film.com/guides/edit-video-with-ai-agents/",
-    "site": "life2film.com"
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "ai-agents"
+    ]
+  },
+  {
+    "title": "Can ChatGPT edit video? Yes, with Codex on your computer",
+    "description": "ChatGPT in the browser cannot cut your clips. The ChatGPT desktop app in Codex mode can. Here is how to set it up and what to say, step by step.",
+    "date": "2026-11-05",
+    "url": "https://life2film.com/guides/edit-video-with-chatgpt-codex/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "ai-agents"
+    ]
+  },
+  {
+    "title": "How to edit video with Claude Code, step by step",
+    "description": "Install Claude Code, add the video editing skills and cut a film from a folder of clips by chatting. Written for people who never used a terminal.",
+    "date": "2026-11-05",
+    "url": "https://life2film.com/guides/edit-video-with-claude-code/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "ai-agents"
+    ]
   },
   {
     "title": "Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music",
     "description": "What auto beat sync actually detects, how to use it in CapCut and Filmora, why the markers still need fixing by hand, and which apps do the whole cut for you.",
     "date": "2026-10-17",
     "url": "https://life2film.com/blog/auto-beat-sync-apps/",
-    "site": "life2film.com"
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Baby's first year video montage: how to make one from the clips you already have",
+    "description": "A first-year video is three hundred clips and no time. How to shape it, which clips to keep, how to keep the dates visible, and how to make it on the phone without uploading a year of your child.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/baby-first-year-video-montage/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Birthday video montage from the clips on your phone: ideas, structure, and the one-tap version",
+    "description": "How to turn a day of birthday clips into a two-minute film people actually watch: what to keep, how to order it, where the music goes, and how Life2Film's Happy birthday preset does it in one tap.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/birthday-video-montage-from-your-phone/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Christmas video montage from your phone: three ways, from one tap to a full edit",
+    "description": "Christmas Day fills a phone with clips in a few hours. How to turn them into a short film the same evening: what to shoot, what to keep, and the one-tap version that keeps the footage on the phone.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/christmas-video-montage/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Google Photos highlight video stuck processing? Make one, change the music, fix it",
+    "description": "The steps to create a highlight video in Google Photos on the web and in the app, how to change the music and the clips, why it says still processing or will not save, and what to use when you want control.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/google-photos-highlight-video/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "GoPro Quik alternatives for iPhone: what each one actually does",
+    "description": "Quik makes a decent automatic edit but lives inside a subscription built for GoPro owners. Four alternatives for phone footage, including two already on your iPhone, and what each one gives up.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/gopro-quik-alternative-iphone/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "What each Life2Film preset does: Just a film, Summary, Reels, Travel, Chronicle, Birthday, New Year, Vlog",
+    "description": "The Make sheet offers a period and a list of presets. Each one changes the length, the shape, whether music is asked for and what the title says. Here is the whole list, with the numbers.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/life2film-presets/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "How to make your own Memories video on iPhone, and what Photos will not let you change",
+    "description": "Where the Memories button went in Photos, how to pick the music and the length, why the song choice depends on an Apple Music subscription, and what to use when you want to direct the cut.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/make-your-own-memories-video-iphone/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Travel recap video: how to make one from a week of phone clips, with the days in order",
+    "description": "A trip leaves a hundred clips and the recap never gets made. What a travel recap needs that a party montage does not, how to keep the days readable, and the preset that does it in one tap, with DJI Osmo Pocket import.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/travel-recap-video-app/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "How to make a year in review video on iPhone: the recap, the chronicle, and the one for Instagram",
+    "description": "Three shapes of a year recap video and how to make each from the clips already on your phone: a two-minute best-of to music, a ten-minute chronicle in order, and a fifteen-second vertical for Instagram.",
+    "date": "2026-10-17",
+    "url": "https://life2film.com/blog/year-in-review-video-iphone/",
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
   },
   {
     "title": "The automatic montage tools that came and went",
     "description": "Magisto, GoPro Quik, Google Photos and the idea that software should pick your clips for you — what worked, what closed, and why the problem is still open.",
     "date": "2026-07-31",
     "url": "https://life2film.com/blog/automatic-montage-tools/",
-    "site": "life2film.com"
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
   },
   {
     "title": "Cut video to the beat automatically, free in the browser (or by hand)",
     "description": "Which tools cut video to the beat for you, with links: a free browser auto-montage that needs no upload, CapCut, Filmora, GoPro Quik. Plus how to place cuts on downbeats by hand.",
     "date": "2026-07-31",
     "url": "https://life2film.com/blog/cut-video-to-the-beat/",
-    "site": "life2film.com"
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
   },
   {
     "title": "Where your footage actually goes when you edit on your phone",
     "description": "Most video editors upload your clips before they touch them. Here is which ones do it, what it means in practice, and how to tell without reading a privacy policy.",
     "date": "2026-07-31",
     "url": "https://life2film.com/blog/where-your-footage-goes/",
-    "site": "life2film.com"
+    "site": "life2film.com",
+    "tags": [
+      "life2film",
+      "video",
+      "montage"
+    ]
+  },
+  {
+    "title": "Hailuo AI in 2026: MiniMax H3, Hailuo 02 and 2.3 Guide",
+    "description": "MiniMax's video lineup now: H3 (15 s, 2K, sound), Hailuo 2.3 and 02 (legacy). The 15 camera commands, copy-ready prompts, API prices per second and per clip.",
+    "date": "2025-07-07",
+    "url": "https://superduperai.co/blog/hailuo-ai",
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
   },
   {
     "title": "Seedance AI: From 1.0 to 2.5, Prompts and Pricing (2026)",
     "description": "ByteDance's Seedance went from silent 1.0 (June 2025) to 2.5 with sound and 30 s clips. Versions, where to use it, BytePlus prices per second, shot-list prompts to copy.",
     "date": "2025-07-07",
     "url": "https://superduperai.co/blog/seedance-ai",
-    "site": "superduperai.co"
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models",
+      "seedance"
+    ]
   },
   {
     "title": "Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)",
     "description": "Google's own Veo 3.1 prompt formula, 10 copy-ready prompts with dialogue and sound, max length, languages, prices and where Veo runs now that Gemini uses Omni.",
     "date": "2025-06-20",
     "url": "https://superduperai.co/blog/veo3",
-    "site": "superduperai.co"
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
+  },
+  {
+    "title": "Google Imagen 4 vs Nano Banana: Specs and What Replaced It",
+    "description": "Imagen 4 was shut down in August 2026; Google maps every Imagen model to Nano Banana 2.1. Imagen 4's resolutions and 5 aspect ratios, prices, and prompts that carry over.",
+    "date": "2025-05-20",
+    "url": "https://superduperai.co/blog/google-imagen-4",
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
+  },
+  {
+    "title": "GPT Image 1 Is Retired: GPT Image 2 and 2.5 Guide (2026)",
+    "description": "OpenAI shut down gpt-image-1 on 23 Oct 2026. What GPT Image 2 and 2.5 do (editing, up to 3840 px, transparency), per-image API prices, free use in ChatGPT, 7 prompts.",
+    "date": "2025-05-20",
+    "url": "https://superduperai.co/blog/gpt-image-1",
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
+  },
+  {
+    "title": "Kling 2.1 in 2026: Length, Audio, Price, and What Replaced It",
+    "description": "Kling 2.1 makes 10 s silent clips at 1080p. Kling now has sound (2.6), 15 s multi-shot (3.0) and 30 s clips (4.0). Versions, plans from $6.99, API prices and prompts.",
+    "date": "2025-05-20",
+    "url": "https://superduperai.co/blog/kling-2-1",
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
+  },
+  {
+    "title": "Midjourney Video Prompts (2026): V1 Guide, Length, Cost",
+    "description": "Midjourney V1 video turns an image into a 5 s clip you can extend to 21 s, in 480p or 720p, without sound. Motion prompts that work, camera moves, --loop and --end, GPU cost per plan.",
+    "date": "2025-01-15",
+    "url": "https://superduperai.co/blog/midjourney-v1-video",
+    "site": "superduperai.co",
+    "tags": [
+      "superduperai",
+      "ai-video",
+      "models"
+    ]
   }
 ]
