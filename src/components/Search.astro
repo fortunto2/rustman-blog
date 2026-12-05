@@ -157,7 +157,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
   .search-input {
     flex: 1;
     padding: 0.75rem 1rem;
-    font-size: 1rem;
+    font-size: var(--text-base);
     font-family: 'JetBrains Mono', monospace;
     background: transparent;
     color: var(--color-fg);
@@ -168,7 +168,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
 
   .search-close {
     padding: 0.75rem 1rem;
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     color: var(--color-fg-muted);
     background: none;
     border: none;
@@ -197,11 +197,11 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     align-items: baseline;
     gap: 0.75rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
 
   .search-result-section {
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     text-transform: uppercase;
     color: var(--color-fg-muted);
     flex-shrink: 0;
@@ -216,7 +216,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
   }
 
   .search-result-excerpt {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--color-fg-muted);
     margin-top: 0.2rem;
     line-height: 1.4;
@@ -233,7 +233,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
 
   .search-empty {
     padding: 1.5rem 1rem;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--color-fg-muted);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
@@ -243,7 +243,7 @@ const placeholder = section ? `Search ${section}...` : 'Search...';
     display: flex;
     justify-content: space-between;
     padding: 0.4rem 1rem;
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     color: var(--color-fg-muted);
     font-family: 'JetBrains Mono', monospace;
     border-top: 1px solid var(--color-line);

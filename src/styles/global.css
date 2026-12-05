@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" theme(static);   /* component <style> blocks read --text-*, --radius-* */
 @import "./fonts.css";
 /* The shared base of every SuperDuperAI-family site: semantic colours (dark swaps the variables),
    fonts, easing, utilities. This file sets the rustman brand on it. Rules: DESIGN.md. */
