@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/mcp",
+    "/wiki/*",
+    "/posts/*",
+    "/projects/*",
+    "/creative/*",
+    "/stacks/*",
+    "/skills/*"
+  ],
+  "exclude": []
+}
