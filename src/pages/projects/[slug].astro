@@ -9,7 +9,8 @@ import CrateBadges from '../../components/CrateBadges.astro';
 import RelatedByTags from '../../components/RelatedByTags.astro';
 import { getCollection } from '../../lib/content';
 import { renderMarkdown } from '../../lib/md';
-import { ogCard } from '../../lib/og';
+import { cover } from '../../lib/og';
+import Cover from '../../components/Cover.astro';
 import { softwareApplicationLd } from '../../lib/software-ld';
 import ProductFacts from '../../components/ProductFacts.astro';
 import { productFor, projectLd } from '../../lib/registry';
@@ -23,6 +24,7 @@ export function getStaticPaths() {
 
 const { entry } = Astro.props;
 const post = renderMarkdown(entry.raw);
+const pic = cover('projects', entry.slug);
 const fm = post.frontmatter;
 const appStoreId = fm.app_store_id;
 const appStoreScreenshots = fm.app_store_screenshots;
@@ -34,7 +36,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const softwareLd = product ? projectLd(product, pageUrl, String(fm.title)) : await softwareApplicationLd(fm, pageUrl);
 ---
 
-<BaseLayout title={post.frontmatter.title} description={post.frontmatter.description} ogImage={ogCard('projects', entry.slug)} article={{ date: post.frontmatter.created || post.frontmatter.date, updated: post.frontmatter.updated, tags: post.frontmatter.tags as string[] }} jsonLd={softwareLd ? [softwareLd] : []}>
+<BaseLayout title={post.frontmatter.title} description={post.frontmatter.description} ogImage={pic?.og} article={{ date: post.frontmatter.created || post.frontmatter.date, updated: post.frontmatter.updated, tags: post.frontmatter.tags as string[] }} jsonLd={softwareLd ? [softwareLd] : []}>
   <BackLink href="/projects/" label="Projects" />
 
   {product && <ProductFacts product={product} />}
@@ -52,6 +54,7 @@ const softwareLd = product ? projectLd(product, pageUrl, String(fm.title)) : awa
   )}
 
   <article class="prose dark:prose-invert max-w-none" data-pagefind-body data-pagefind-filter="section:projects">
+    {pic && <Cover src={pic.src} />}
     {post.frontmatter.title && !post.hasH1 && (
       <h1>{post.frontmatter.title}</h1>
     )}

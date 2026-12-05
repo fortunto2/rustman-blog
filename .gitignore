@@ -9,3 +9,7 @@ dist
 
 # social cards, drawn by scripts/og-images.ts
 public/og/
+
+# article covers, drawn by scripts/wiki_covers.py (SuperDuperAI Studio `studio still`), ~38 MB, redrawn in ~100 s
+public/covers/
+src/data/covers.json

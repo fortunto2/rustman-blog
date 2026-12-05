@@ -11,7 +11,8 @@ import ToolCards from '../../components/ToolCards.astro';
 import { toolsFor } from '../../lib/tools';
 import { getCollection } from '../../lib/content';
 import { renderMarkdown } from '../../lib/md';
-import { ogCard } from '../../lib/og';
+import { cover } from '../../lib/og';
+import Cover from '../../components/Cover.astro';
 
 export function getStaticPaths() {
   return getCollection('wiki').map(entry => ({
@@ -23,10 +24,13 @@ export function getStaticPaths() {
 const { entry } = Astro.props;
 const SITE_URL = 'https://rustman.org';
 const post = renderMarkdown(entry.raw);
+const pic = cover('wiki', entry.slug);
 const creative = post.frontmatter.audience === 'creative';
+// a page that opens with its video has its picture already; the cover stays its og:image
+const hasVideo = !!post.frontmatter.source_url && String(post.frontmatter.source_url).includes('youtu');
 ---
 
-<BaseLayout title={post.frontmatter.title} description={post.frontmatter.description} ogImage={ogCard('wiki', entry.slug)} article={{ date: post.frontmatter.created || post.frontmatter.date, updated: post.frontmatter.updated, tags: post.frontmatter.tags as string[] }}>
+<BaseLayout title={post.frontmatter.title} description={post.frontmatter.description} ogImage={pic?.og} article={{ date: post.frontmatter.created || post.frontmatter.date, updated: post.frontmatter.updated, tags: post.frontmatter.tags as string[] }}>
   <BackLink href={creative ? '/creative/' : '/wiki/'} label={creative ? 'Creative' : 'Wiki'} />
 
   {post.frontmatter.source_url && post.frontmatter.source_url.includes('youtu') && (
@@ -34,6 +38,7 @@ const creative = post.frontmatter.audience === 'creative';
   )}
 
   <article class="prose dark:prose-invert max-w-none" data-pagefind-body data-pagefind-filter="section:wiki">
+    {pic && !hasVideo && <Cover src={pic.src} />}
     {post.frontmatter.title && !post.hasH1 && (
       <h1>{post.frontmatter.title}</h1>
     )}
