@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../lib/config';
-import { getCollection } from '../lib/content';
+import { getCollection, getElsewhere } from '../lib/content';
 import { llmsTxt } from 'superduper-site-kit/agent';
 
 const LIVE_SERVICES = `
@@ -47,6 +47,7 @@ export const GET: APIRoute = () => {
       { heading: 'Live services', body: LIVE_SERVICES },
       { heading: 'Wiki (Knowledge Base)', body: format(reference, 'wiki') },
       { heading: 'Writing (dated write-ups: events, retros, builds)', body: format(writing, 'wiki') },
+      { heading: 'On my other sites (full text and canonical URL there)', body: getElsewhere().map(e => `- [${e.frontmatter.title}](${e.href}): ${e.frontmatter.description || ''}`).join('\n') },
       { heading: 'Projects', body: format(projects, 'projects') },
       { heading: 'Stacks (Templates)', body: format(stacks, 'stacks') },
       { heading: 'Creative (music, video)', body: format(creative, 'wiki') },
