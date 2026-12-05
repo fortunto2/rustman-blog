@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentList from '../../components/ContentList.astro';
 import { getCollection, getTagPages } from '../../lib/content';
+import elsewhere from '../../data/elsewhere.json';
 
 // Every article lives here. The groups are views over frontmatter, not separate kinds of page:
 // `feed: true` is a dated write-up, `audience: creative` is listed on /creative/ instead.
@@ -43,6 +44,21 @@ const topTags = [...getTagPages()]
           <a href="/tags/" class="link-muted px-2 py-0.5">all tags &rarr;</a>
         </div>
       )}
+    </section>
+  )}
+
+  {elsewhere.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold mb-3 prompt">On my other sites</h2>
+      <ul class="space-y-2">
+        {elsewhere.map(c => (
+          <li>
+            <a href={c.url} class="hover:underline">{c.title}</a>
+            <span class="text-xs font-mono text-[var(--color-muted)]"> &middot; {c.site}{c.date ? ` · ${c.date}` : ''}</span>
+            {c.description && <p class="text-sm text-[var(--color-muted)]">{c.description}</p>}
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 

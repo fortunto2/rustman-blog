@@ -77,6 +77,19 @@ function violations(fm: Record<string, unknown>, raw: string): string[] {
 
 type Page = { file: string; from: string; raw: string; section: string };
 
+// Which site a page lives on, and where (wiki/_sites.json, shared with scripts/wiki_posts_export.py).
+const SITES = JSON.parse(readFileSync(join(WIKI_DIR, '_sites.json'), 'utf-8')) as {
+  default: string;
+  sites: Record<string, { name: string; url: string }>;
+};
+type Card = { title: string; description: string; date: string; url: string; site: string };
+function card(fm: Record<string, unknown>, file: string, home: string): Card {
+  const site = SITES.sites[home];
+  if (!site) throw new Error(`${file}: home ${home} is not in wiki/_sites.json`);
+  const slug = file.replace(/\.md$/, '');
+  return { title: String(fm.title ?? slug), description: String(fm.description ?? ''), date: String(fm.created ?? ''), url: site.url.replace('{slug}', slug), site: site.name };
+}
+
 function main() {
   if (!existsSync(WIKI_DIR)) {
     console.error(`Wiki directory not found: ${WIKI_DIR}`);
@@ -88,6 +101,7 @@ function main() {
   // and `pnpm build` then shipped that half with exit 0 (2026-11-01).
   const pages: Page[] = [];
   const errors: string[] = [];
+  const elsewhere: Card[] = [];
   let skipped = 0;
   let total = 0;
   const sources: { dir: string; label: string; files: string[] }[] = [
@@ -106,6 +120,15 @@ function main() {
         continue;
       }
       for (const e of violations(fm, raw)) errors.push(`${label}/${file}: ${e}`);
+      // One home per page (wiki/_sites.json): a page whose home is another site is not copied
+      // here; if it is listed on rustman it becomes a card linking to its home.
+      const home = String(fm.home ?? SITES.default);
+      if (home !== 'rustman') {
+        const listed = Array.isArray(fm.listed_on) ? fm.listed_on : fm.listed_on ? [String(fm.listed_on)] : [];
+        if (listed.includes('rustman')) elsewhere.push(card(fm, file, home));
+        skipped++;
+        continue;
+      }
       pages.push({ file, from: label, raw, section: fm.type === 'project' ? 'projects' : 'wiki' });
     }
   }
@@ -129,6 +152,10 @@ function main() {
     writeFileSync(join(CONTENT_DIR, section, file), clean);
     console.log(`  ${section}/${file}${from === 'wiki' ? '' : ` (from ${from}/)`}`);
   }
+  mkdirSync(join(import.meta.dirname, '..', 'src', 'data'), { recursive: true });
+  elsewhere.sort((a, b) => b.date.localeCompare(a.date));
+  writeFileSync(join(import.meta.dirname, '..', 'src', 'data', 'elsewhere.json'), JSON.stringify(elsewhere, null, 2) + '\n');
+  if (elsewhere.length) console.log(`  elsewhere: ${elsewhere.length} card(s) linking to other sites`);
   console.log(`\nCollected: ${pages.length} | Skipped: ${skipped} | Total: ${total}`);
 }
 
