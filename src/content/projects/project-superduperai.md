@@ -63,7 +63,7 @@ journal, was rejected in review in October 2026. The full list: [projects](/proj
 
 ## Revenue Model
 
-**Consulting:** Epiphan Video (Canada) -- video capture, streaming, computer vision. Consulting funds product experiments.
+**Consulting:** video capture, streaming and computer vision work for a hardware company. Consulting funds product experiments.
 
 **Barbell strategy:** 90% safe income (consulting) + 10% product bets. Each product is an experiment. Revenue is feedback, not the goal.
 
@@ -72,13 +72,12 @@ journal, was rejected in review in October 2026. The full list: [projects](/proj
 **Turkey (SuperDuper AI Teknoloji):**
 - Tech park residency (Antalya Teknokent)
 - R&D tax benefits (0% KDV for software export)
-- Tech Visa
 
 **USA (SuperDuperAI Corp):**
 - Delaware C-Corp
 - For US market products and investor optionality
 
-**Location:** Antalya, Turkey. Exploring: Cyprus, Portugal for residency optionality.
+**Location:** Turkey.
 
 ## Philosophy
 

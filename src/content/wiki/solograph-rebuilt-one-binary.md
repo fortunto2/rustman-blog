@@ -7,7 +7,7 @@ tags: [solograph, mcp, agent-memory, sqlite, fts5, rust, tree-sitter, claude-cod
 publish: true
 github: fortunto2/solograph
 learned_from: "This session, 27-28 Oct 2026: the solograph review, rewrite and measurements (solograph commits 88433d7..a9c8dbe, solopreneur scripts/kb_eval.py and the held-out Russian set), the codegraph benchmark in [[code-graph-mcp-landscape]], the earlier history in [[project-solograph]]; fresh install checked from GitHub with a clean HOME on 28 Oct."
-index_line: "Post, 4 mermaid diagrams + glossary: solograph 0.10 as one Rust binary over SQLite FTS5 (MCP, CLI, hook, nightly scan). Cut: vectors (0/39 sessions found, 14 s cold KB), FalkorDB call graph (0 structural questions in 4 months; codegraph vs grep same accuracy 8/8, -16% cost on one question), the Python duplicate (drift kept session_search broken 7 weeks). Borrowed: codebase-memory-mcp tokenizer, codegraph benchmark method, Trail-Code per-query sync, Graphify hook nudge, Epiphan agent field weights + aliases + per-layer eval, Karpathy llm-wiki. KB: 12 ms search, RU->EN 0->21/22 in wiki scope (held-out 19/22), hook 74->19-35 ms, .solograph.yaml config. Setup: release binary or cargo install --git, claude mcp add, scan, kb, hook. Open: RU over whole KB 7/22, hand-kept aliases, wiki-shaped evals."
+index_line: "Post, 4 mermaid diagrams + glossary: solograph 0.10 as one Rust binary over SQLite FTS5 (MCP, CLI, hook, nightly scan). Cut: vectors (0/39 sessions found, 14 s cold KB), FalkorDB call graph (0 structural questions in 4 months; codegraph vs grep same accuracy 8/8, -16% cost on one question), the Python duplicate (drift kept session_search broken 7 weeks). Borrowed: codebase-memory-mcp tokenizer, codegraph benchmark method, Trail-Code per-query sync, Graphify hook nudge, an earlier agent's field weights + aliases + per-layer eval, Karpathy llm-wiki. KB: 12 ms search, RU->EN 0->21/22 in wiki scope (held-out 19/22), hook 74->19-35 ms, .solograph.yaml config. Setup: release binary or cargo install --git, claude mcp add, scan, kb, hook. Open: RU over whole KB 7/22, hand-kept aliases, wiki-shaped evals."
 feed: true
 cover: https://rustman.org/covers/solograph-rebuilt-one-binary.webp
 ---
@@ -144,7 +144,7 @@ Every layer stayed only if it moved a known-answer set. The sets were built from
 | + alias table, one way | 31 | 22 | 8 | 4 |
 | scoped to the wiki folder | 33 | 22 | 9 | 21 |
 
-Two things did not survive. Aliases in both directions sent English queries to Russian documents (top-1 on the English set fell from 31 to 24), so they expand one way only: from the other spellings to the term the wiki writes. And the weights the knowledge agent I built at Epiphan used, 5-3-1, lost to 2-2-1, as did every title weight from 1 to 12. To check that the Russian result was not tuned to its own test, I wrote 22 new Russian questions afterwards and ran them once: 19 of 22 in the top 5.
+Two things did not survive. Aliases in both directions sent English queries to Russian documents (top-1 on the English set fell from 31 to 24), so they expand one way only: from the other spellings to the term the wiki writes. And the weights an earlier knowledge agent of mine used, 5-3-1, lost to 2-2-1, as did every title weight from 1 to 12. To check that the Russian result was not tuned to its own test, I wrote 22 new Russian questions afterwards and ran them once: 19 of 22 in the top 5.
 
 The engine no longer knows anything about my folder layout. A knowledge base states it in `.solograph.yaml`: where the wiki is, where stack templates live, what to skip. Skipping one gitignored client checkout, which was 949 of the 1,187 directories every search walked, took search from 60 ms to 12.
 
@@ -159,7 +159,7 @@ Almost everything here exists elsewhere in some form. The field converged on tre
 | [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | Every query tops the index up first. That is the sync-before-read above, and why there is no reindex command to forget. |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Put the reminder in a hook, not in a rule: Graphify intercepts file reads to suggest its graph. My version is the prompt hook pointing at the wiki. The broader principle is [[agent-mistake-fix-harness]]. |
 | [probelabs/probe](https://github.com/probelabs/probe) | "Agents don't need embedding search": BM25 over the right fields is enough for code and notes. |
-| The knowledge agent I built at Epiphan | Field-weighted BM25, a term-alias table instead of embeddings, linked pages capped at 3, and the rule that each layer ships only with its measured delta. |
+| An earlier knowledge agent I built for a client | Field-weighted BM25, a term-alias table instead of embeddings, linked pages capped at 3, and the rule that each layer ships only with its measured delta. |
 | [Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | The shape of the knowledge base being searched. |
 | [oraios/serena](https://github.com/oraios/serena) | Not taken, on purpose: exact references through language servers are a complement for deep work in one repository, not a replacement for a portfolio index. |
 

@@ -111,7 +111,7 @@ palette can drive both terminals), and the ambient-light switcher.
 
 If the strain survives all of it, that is an optometrist question rather than a config one.
 Uncorrected astigmatism and presbyopia produce exactly this picture, and they surface when
-the work shifts from writing to reading — which is precisely what happened.
+the work shifts from writing to reading.
 
 ## Orca: theming a terminal app from outside
 

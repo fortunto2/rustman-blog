@@ -18,7 +18,7 @@ A decade later, AI matured. SuperDuperAI isn't a new beginning — it's the seco
 
 David Brooks' "second mountain": first mountain is success, achievement, money. Second mountain is meaning, contribution, legacy. I see the second one now.
 
-**Roots:** teacher by education (computer science), activist by experience (environmental work in Bashkortostan), nomad by choice (borders are lines on maps), father and builder (products start at home: FaceAlarm from wife's face massage business, QuestSchool from homeschooling kids).
+**Roots:** teacher by education (computer science), activist by experience (environmental work in Bashkortostan), nomad by choice (borders are lines on maps), father and builder (products start at home: FaceAlarm from wife's face massage business, QuestSchool from learning at home).
 
 **Where I'm going:** the ability to go from zero to one. Each product is an experiment. "If in 10 years someone describes my contribution, I want them to say: he made things that didn't exist before, and they made a difference."
 

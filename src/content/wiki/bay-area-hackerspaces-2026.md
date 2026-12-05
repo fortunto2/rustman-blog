@@ -92,7 +92,7 @@ flowchart TD
 
 HF0 runs batches for repeat founders (next start 4 Jan per its site). The same directory says its "Hacker House & Space Map" is still to come. [Directory](https://www.eomag.io/article/hacker-houses-san-francisco).
 
-**Palo Alto.** [Startup House](https://startuphouse.co/) runs three co-living houses: the AI House on Moreno Ave (Palo Alto), a Menlo Park "Robo House" on Middlefield, and an SF house on Bush St. 4.9 on Google Maps with 100+ reviews; it lists short stays, workshops and mentor sessions, but no public prices (ask). It is the nearest thing to what you already live in; the useful move is to ask for demo nights and open dinners rather than a second bed. I did not find a second Palo Alto AI house with current evidence.
+**Palo Alto.** [Startup House](https://startuphouse.co/) runs three co-living houses: the AI House on Moreno Ave (Palo Alto), a Menlo Park "Robo House" on Middlefield, and an SF house on Bush St. 4.9 on Google Maps with 100+ reviews; it lists short stays, workshops and mentor sessions, but no public prices (ask). The useful move is to ask for demo nights and open dinners rather than a second bed. I did not find a second Palo Alto AI house with current evidence.
 
 **Vibe House SF.** A $4M West Portal house for exited, older founders ([SF Standard, 4 Oct 2026](https://sfstandard.com/2026/10/04/midlife-hacker-house/)). Not for a solo founder on a budget; its monthly demos are the only open part.
 

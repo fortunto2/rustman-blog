@@ -136,7 +136,7 @@ The engine knows no KB's layout: a KB states it in `.solograph.yaml` (`kb: pages
 | MCP `kb_search` | 48 ms | 15 ms |
 | prompt hook, end to end | 74 ms (a Python wrapper, then the binary) | 19-35 ms (the binary, syncing only `wiki/`) |
 
-Each layer was kept only with its measured delta, as the Epiphan knowledge agent did, on a known-answer set (`scripts/kb_eval.py`):
+Each layer was kept only with its measured delta, as an earlier knowledge agent of mine did, on a known-answer set (`scripts/kb_eval.py`):
 
 | Layer | body words, top-1 /40 | summary words, top-1 /25 | real agent queries, top-1 /10 | Russian → English page, top-5 /22 |
 |---|---|---|---|---|
