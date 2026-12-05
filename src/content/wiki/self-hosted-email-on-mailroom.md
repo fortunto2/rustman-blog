@@ -5,6 +5,7 @@ description: "How a one-person company runs newsletters, transactional mail, web
 created: 2026-12-06
 tags: [email, mailroom, ses, cloudflare, zero-trust, warp, forms, analytics, agents]
 related: [mail-domains-for-a-product, forms-into-shared-inbox]
+source_url: "https://github.com/RVP97/mailroom"
 index_line: "Our email stack: Mailroom (open-source, Resend-style) on Cloudflare Workers + D1, sending through SES; one organization, a brand per product; dashboard behind Zero Trust (WARP-enrolled devices), only machine doors with their own auth outside it; scoped keys per job; agent sends behind a Touch ID approval; forms and sign-ups land in the same inbox; events reach analytics without addresses; SES's own reputation numbers decide, not the app's counters."
 publish: true
 ---
@@ -17,9 +18,10 @@ for: Cloudflare Workers and Amazon SES, at SES prices (cents per thousand emails
 
 ## The parts
 
-- **Mailroom**, an open-source, Resend-compatible email app (API, dashboard, inbox, automations,
-  newsletters, sign-up forms), on Cloudflare Workers with D1. Mail goes out and comes in through
-  Amazon SES. We run a thin fork: our own changes are few, marked in code, and offered upstream as
+- **[Mailroom](https://github.com/RVP97/mailroom)** by RVP97 (MIT), an open-source, Resend-compatible
+  email app (API, dashboard, inbox, automations, newsletters, sign-up forms), on Cloudflare Workers
+  with D1. Mail goes out and comes in through Amazon SES. We run a thin
+  [fork](https://github.com/fortunto2/mailroom): our own changes are few, marked in code, and offered upstream as
   pull requests; a weekly job test-merges upstream in a throwaway worktree and reports green, red or
   conflicts before anything touches the real branch.
 - **One organization, a brand per product.** A brand has its own SES tenant, reputation, domains,
@@ -74,6 +76,12 @@ for: Cloudflare Workers and Amazon SES, at SES prices (cents per thousand emails
   SES mailbox simulator once inflated the app's bounce and complaint rates tenfold.
 - A daily loop reads per-brand totals and raises an alert past a bounce or complaint threshold; DNS
   is checked with our own mail-auth checker, given the selectors the provider really signs with.
+
+## Credits
+
+Mailroom is [RVP97/mailroom](https://github.com/RVP97/mailroom); everything above that is about the
+app itself is theirs. Our fork and the pull requests we sent back are at
+[fortunto2/mailroom](https://github.com/fortunto2/mailroom).
 
 ## What we keep out of pages like this
 
