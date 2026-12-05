@@ -3,6 +3,7 @@ type: concept
 title: "Mail domains for a product: send, receive, authenticate"
 description: "How to set up the mail subdomains of a product (newsletters, replies, an inbox) so mail is delivered, replies work and nobody can send as you; checked end to end with a DNS checker that knows the provider's selectors."
 created: 2026-12-06
+related: [self-hosted-email-on-mailroom, project-solomail, forms-into-shared-inbox]
 tags: [email, dmarc, dkim, spf, ses, mailroom, deliverability]
 index_line: "Mail domains for a product: news.<d> sends, reply.<d> receives AND sends (a reply leaves from the address the mail came to), MAIL FROM on bounce.<sub>, `v=spf1 -all` on names that are never an envelope, DMARC quarantine from day one on fresh subdomains, apex to quarantine only after listing every sender; check with selectors the provider really uses."
 publish: true
@@ -13,6 +14,26 @@ publish: true
 A product's mail has three jobs: send (newsletters, receipts), receive (replies, forms, support) and
 answer from the inbox. Each is a subdomain, so the apex keeps its own mailbox provider and a bad
 campaign never touches it.
+
+## Why we did it this way
+
+We moved our products' mail onto one self-hosted app, [Mailroom](https://github.com/RVP97/mailroom)
+on Amazon SES ([[self-hosted-email-on-mailroom]]): newsletters, replies and website forms
+([[forms-into-shared-inbox]]) all land in one inbox per product. That only works if every piece
+agrees on the domains: the site sends from `news.`, people answer to `reply.`, the inbox answers back
+from `reply.`, and SES signs all of it. One domain set up for receiving but not for sending, and the
+whole loop breaks at the first reply, which is how we found rule 1 below. Checking it all by hand
+across a dozen domains is where the checker came in.
+
+## How we check: solomail
+
+[solomail](https://github.com/fortunto2/solomail) ([[project-solomail]]) is our local Gmail index,
+and `solomail auth <domains>` checks a domain's SPF, DKIM, DMARC and MX the way a receiving server
+reads them, with one line per finding and a fix. Two flags exist because of SES:
+`--selectors a,b` for the provider's random DKIM selectors, and `--headers <file>` to take the
+selector straight from the `DKIM-Signature` of a mail you received. One run over all our domains
+found apexes at `p=none`, subdomains without SPF and an old provider's 1024-bit key; the rules
+below are what we fixed.
 
 ## The rules
 
@@ -46,6 +67,6 @@ campaign never touches it.
 
 ## Checklist
 
-- `solomail auth <d> --selectors <tokens>` → "ok" for apex, news, reply.
+- `solomail auth <d> --selectors <tokens>` ([solomail](https://github.com/fortunto2/solomail)) → "ok" for apex, news, reply.
 - Sandbox send from the reply address answers `would_send: true`.
 - One real message to your own inbox lands as a conversation with Reply-To intact.
