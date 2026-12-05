@@ -15,6 +15,9 @@ interface Item {
   slug: string;
   section?: string;
   frontmatter: Record<string, any>;
+  /** An entry whose home is another site: links there and shows the site's name. */
+  href?: string;
+  site?: string;
 }
 
 interface Props {
@@ -41,7 +44,9 @@ const list = limit ? items.slice(0, limit) : items;
 <div class="space-y-0 font-mono text-sm">
   {list.map(entry => {
     // With the trailing slash pages are served at; without it every click is a 308 first.
-    const href = basePath
+    const href = entry.href
+      ? entry.href
+      : basePath
       ? `${basePath}/${entry.slug}/`
       : entry.section
         ? `/${entry.section}/${entry.slug}/`
@@ -58,6 +63,9 @@ const list = limit ? items.slice(0, limit) : items;
           <span class="text-xs uppercase text-fg-muted shrink-0 w-16">{entry.section}</span>
         )}
         <span class="truncate group-hover:text-accent">{entry.frontmatter.title || entry.slug}</span>
+        {entry.site && (
+          <span class="text-xs text-fg-muted shrink-0">&#8599; {entry.site}</span>
+        )}
         {hasTags && (
           <span class="hidden sm:inline-flex gap-2 shrink-0 ml-auto">
             {tags.filter((t: string) => t !== 'project' && t !== 'open-source').slice(0, 3).map((tag: string) => (

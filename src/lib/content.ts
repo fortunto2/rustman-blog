@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
+import elsewhere from '../data/elsewhere.json';
 import { parseFrontmatter, listDate, type Frontmatter } from './md';
 
 export type Section = 'wiki' | 'projects' | 'stacks' | 'skills';
@@ -45,10 +46,26 @@ export function getCreative(): ContentEntry[] {
   return getCollection('wiki').filter(e => e.frontmatter.audience === 'creative');
 }
 
+/**
+ * Pages whose home is another site (wiki/_sites.json), as list entries that link out: they sit in
+ * the wiki list and on tag pages next to ours, marked with their site, like a link post.
+ */
+export type AwayEntry = ContentEntry & { section: Section; href: string; site: string };
+export function getElsewhere(): AwayEntry[] {
+  return elsewhere.map(c => ({
+    slug: c.url,
+    raw: '',
+    section: 'wiki' as Section,
+    href: c.url,
+    site: c.site,
+    frontmatter: { title: c.title, description: c.description, created: c.date, tags: c.tags ?? [] } as Frontmatter,
+  }));
+}
+
 export function getAllTags(): Map<string, (ContentEntry & { section: Section })[]> {
   const stacks = getCollection('stacks').map(e => ({ ...e, section: 'stacks' as Section }));
   const skills = getCollection('skills').map(e => ({ ...e, section: 'skills' as Section }));
-  const all = [...getAllContent(), ...stacks, ...skills];
+  const all = [...getAllContent(), ...getElsewhere(), ...stacks, ...skills];
   const tags = new Map<string, (ContentEntry & { section: Section })[]>();
   for (const entry of all) {
     const t = entry.frontmatter.tags;

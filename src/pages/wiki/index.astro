@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentList from '../../components/ContentList.astro';
-import { getCollection, getTagPages } from '../../lib/content';
-import elsewhere from '../../data/elsewhere.json';
+import { getCollection, getElsewhere, getTagPages } from '../../lib/content';
+import { listDate } from '../../lib/md';
 
 // Every article lives here. The groups are views over frontmatter, not separate kinds of page:
 // `feed: true` is a dated write-up, `audience: creative` is listed on /creative/ instead.
@@ -10,7 +10,11 @@ const pages = getCollection('wiki');
 const creative = pages.filter(p => p.frontmatter.audience === 'creative');
 const rest = pages.filter(p => p.frontmatter.audience !== 'creative');
 const hubs = rest.filter(p => p.frontmatter.type === 'hub');
-const writing = rest.filter(p => p.frontmatter.feed === true && p.frontmatter.type !== 'hub');
+// Write-ups whose home is another site sit in the same list, marked with their site.
+const writing = [
+  ...rest.filter(p => p.frontmatter.feed === true && p.frontmatter.type !== 'hub'),
+  ...getElsewhere(),
+].sort((a, b) => listDate(b.frontmatter).localeCompare(listDate(a.frontmatter)));
 const summaries = rest.filter(p => p.frontmatter.type === 'summary' && p.frontmatter.feed !== true);
 const listed = new Set([...hubs, ...writing, ...summaries]);
 const concepts = rest.filter(p => !listed.has(p));
@@ -47,20 +51,6 @@ const topTags = [...getTagPages()]
     </section>
   )}
 
-  {elsewhere.length > 0 && (
-    <section class="mb-8">
-      <h2 class="text-lg font-semibold mb-3 prompt">On my other sites</h2>
-      <ul class="space-y-2">
-        {elsewhere.map(c => (
-          <li>
-            <a href={c.url} class="hover:underline">{c.title}</a>
-            <span class="text-xs font-mono text-fg-muted"> &middot; {c.site}{c.date ? ` · ${c.date}` : ''}</span>
-            {c.description && <p class="text-sm text-fg-muted">{c.description}</p>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 
   {writing.length > 0 && (
     <section class="mb-8" id="writing">

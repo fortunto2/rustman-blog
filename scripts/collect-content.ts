@@ -83,13 +83,14 @@ const SITES = JSON.parse(readFileSync(join(WIKI_DIR, '_sites.json'), 'utf-8')) a
   default: string;
   sites: Record<string, { name: string; sections: Record<string, { url: string }> }>;
 };
-type Card = { title: string; description: string; date: string; url: string; site: string };
+type Card = { title: string; description: string; date: string; url: string; site: string; tags: string[] };
 function card(fm: Record<string, unknown>, file: string, home: string): Card {
   const site = SITES.sites[home];
   const section = site?.sections[String(fm.section ?? 'blog')];
   if (!site || !section) throw new Error(`${file}: home ${home}/${fm.section ?? 'blog'} is not in wiki/_sites.json`);
   const slug = file.replace(/\.md$/, '');
-  return { title: String(fm.title ?? slug), description: String(fm.description ?? ''), date: String(fm.created ?? ''), url: section.url.replace('{slug}', slug), site: site.name };
+  const tags = Array.isArray(fm.tags) ? fm.tags.map(String) : [];
+  return { title: String(fm.title ?? slug), description: String(fm.description ?? ''), date: String(fm.created ?? ''), url: section.url.replace('{slug}', slug), site: site.name, tags };
 }
 
 function main() {
@@ -125,11 +126,13 @@ function main() {
       }
       for (const e of violations(fm, raw)) errors.push(`${label}/${file}: ${e}`);
       // One home per page (wiki/_sites.json): a page whose home is another site is not copied
-      // here; if it is listed on rustman it becomes a card linking to its home.
+      // here; on rustman it becomes a card linking to its home.
       const home = String(fm.home ?? SITES.default);
       if (home !== 'rustman') {
-        const listed = Array.isArray(fm.listed_on) ? fm.listed_on : fm.listed_on ? [String(fm.listed_on)] : [];
-        if (listed.includes('rustman')) elsewhere.push(card(fm, file, home));
+        // Listed here by default, as a link to its home (like a link post): a page leaves the
+        // rustman list only when `listed_on` names sites and rustman is not one of them.
+        const listed = Array.isArray(fm.listed_on) ? fm.listed_on.map(String) : fm.listed_on ? [String(fm.listed_on)] : null;
+        if (!listed || listed.includes('rustman')) elsewhere.push(card(fm, file, home));
         away.set(file.replace(/\.md$/, ''), { url: card(fm, file, home).url, title: String(fm.title ?? file) });
         skipped++;
         continue;
