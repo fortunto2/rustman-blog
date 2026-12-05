@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync, realpathSync } from 'fs';
 import { join } from 'path';
+import { WIKILINK, mapOutsideCode } from '../src/lib/md.ts';
 
 const ROOT_DIR = join(import.meta.dirname, '..', '..');
 const WIKI_DIR = join(ROOT_DIR, 'wiki');
@@ -80,14 +81,15 @@ type Page = { file: string; from: string; raw: string; section: string };
 // Which site a page lives on, and where (wiki/_sites.json, shared with scripts/wiki_posts_export.py).
 const SITES = JSON.parse(readFileSync(join(WIKI_DIR, '_sites.json'), 'utf-8')) as {
   default: string;
-  sites: Record<string, { name: string; url: string }>;
+  sites: Record<string, { name: string; sections: Record<string, { url: string }> }>;
 };
 type Card = { title: string; description: string; date: string; url: string; site: string };
 function card(fm: Record<string, unknown>, file: string, home: string): Card {
   const site = SITES.sites[home];
-  if (!site) throw new Error(`${file}: home ${home} is not in wiki/_sites.json`);
+  const section = site?.sections[String(fm.section ?? 'blog')];
+  if (!site || !section) throw new Error(`${file}: home ${home}/${fm.section ?? 'blog'} is not in wiki/_sites.json`);
   const slug = file.replace(/\.md$/, '');
-  return { title: String(fm.title ?? slug), description: String(fm.description ?? ''), date: String(fm.created ?? ''), url: site.url.replace('{slug}', slug), site: site.name };
+  return { title: String(fm.title ?? slug), description: String(fm.description ?? ''), date: String(fm.created ?? ''), url: section.url.replace('{slug}', slug), site: site.name };
 }
 
 function main() {
@@ -102,6 +104,8 @@ function main() {
   const pages: Page[] = [];
   const errors: string[] = [];
   const elsewhere: Card[] = [];
+  // Pages that live on another site: a [[link]] to one becomes a link to its home.
+  const away = new Map<string, { url: string; title: string }>();
   let skipped = 0;
   let total = 0;
   const sources: { dir: string; label: string; files: string[] }[] = [
@@ -126,6 +130,7 @@ function main() {
       if (home !== 'rustman') {
         const listed = Array.isArray(fm.listed_on) ? fm.listed_on : fm.listed_on ? [String(fm.listed_on)] : [];
         if (listed.includes('rustman')) elsewhere.push(card(fm, file, home));
+        away.set(file.replace(/\.md$/, ''), { url: card(fm, file, home).url, title: String(fm.title ?? file) });
         skipped++;
         continue;
       }
@@ -148,7 +153,11 @@ function main() {
   for (const { file, from, raw, section } of pages) {
     // wiki/_facts.yaml markers keep a number tied to its source in the wiki; a reader
     // of the site (HTML, markdown negotiation, llms-full.txt) gets the bare number
-    const clean = raw.replace(/<!--\/?fact(:[a-z0-9_.]+)?-->/g, '');
+    const clean = mapOutsideCode(raw.replace(/<!--\/?fact(:[a-z0-9_.]+)?-->/g, ''), text =>
+      text.replace(WIKILINK, (m, target: string, label?: string) => {
+        const a = away.get(target.trim());
+        return a ? `[${(label ?? a.title).trim()}](${a.url})` : m;
+      }));
     writeFileSync(join(CONTENT_DIR, section, file), clean);
     console.log(`  ${section}/${file}${from === 'wiki' ? '' : ` (from ${from}/)`}`);
   }
