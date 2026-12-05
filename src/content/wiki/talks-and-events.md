@@ -23,6 +23,7 @@ the numbers people actually said and ends on what it means for one person buildi
 
 - [[la-tech-week-video-agents-live-worlds-2026]]: a one-line brief becomes a finished ad; worlds rendered live
 - [[neu-wave-ai-film-festival-2026]]: a talking dog redone for under $100, and micro-dramas as the money
+- [[ai-film-cost-higgsfield-2026]]: 158 public AI films measured, ~6,200 credits and ~1 take per second for 5 minutes
 
 ## Ideas and numbers
 
