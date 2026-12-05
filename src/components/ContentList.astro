@@ -55,7 +55,7 @@ const list = limit ? items.slice(0, limit) : items;
     const tags = entry.frontmatter.tags;
     const hasTags = showTags && tags && typeof tags !== 'string';
     return (
-      <a href={href} class="group flex items-baseline gap-3 py-1 hover:text-accent transition-colors">
+      <a href={href} rel={entry.href ? 'noopener' : undefined} class="group flex items-baseline gap-3 py-1 hover:text-accent transition-colors">
         {showDate && date && (
           <span class="text-xs text-fg-muted shrink-0 w-20">{date}</span>
         )}
@@ -64,7 +64,10 @@ const list = limit ? items.slice(0, limit) : items;
         )}
         <span class="truncate group-hover:text-accent">{entry.frontmatter.title || entry.slug}</span>
         {entry.site && (
-          <span class="text-xs text-fg-muted shrink-0">&#8599; {entry.site}</span>
+          <span class="inline-flex items-center gap-1 text-xs text-accent border border-line px-2 shrink-0 self-center" title={`On ${entry.site}: opens that site`}>
+            <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+            <span class="hidden sm:inline">{entry.site}</span>
+          </span>
         )}
         {hasTags && (
           <span class="hidden sm:inline-flex gap-2 shrink-0 ml-auto">

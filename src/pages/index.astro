@@ -4,16 +4,19 @@ import EmailLink from '../components/EmailLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentList from '../components/ContentList.astro';
 import { SITE, HERO_CARDS, PROJECT_PRIORITY } from '../lib/config';
-import { getCollection, getFeed } from '../lib/content';
+import { getCollection, getElsewhere, getFeed } from '../lib/content';
+import { listDate } from '../lib/md';
 import { listDate, modifiedDate } from '../lib/md';
 
 const posts = getFeed();
 const projects = getCollection('projects');
-// Writing already lists the dated write-ups and the cards list projects; what is left is the
-// knowledge base, which otherwise never reaches the homepage.
-const recent = getCollection('wiki')
-  .filter(e => e.frontmatter.feed !== true && e.frontmatter.audience !== 'creative')
-  .slice(0, 10);
+// One list of articles, newest first: ours and the ones whose home is another site (marked with
+// that site), so a reader meets everything in one place instead of two half-lists.
+const articles = [
+  ...getCollection('wiki').filter(e => e.frontmatter.audience !== 'creative' && e.frontmatter.type !== 'hub'),
+  ...getElsewhere(),
+].sort((a, b) => listDate(b.frontmatter).localeCompare(listDate(a.frontmatter)));
+const recent = articles.slice(0, 25);
 
 const openSource = projects.filter(p => p.frontmatter.tags?.includes('open-source'));
 const products = projects.filter(p => !p.frontmatter.tags?.includes('open-source'));
@@ -76,10 +79,11 @@ const blogLd = {
     </div>
   </section>
 
-  {posts.length > 0 && (
+  {recent.length > 0 && (
     <section class="mb-12">
       <h2 class="text-xl font-semibold mb-4 prompt">Writing</h2>
-      <ContentList items={posts} basePath="/wiki" showDate={true} showTags={false} />
+      <ContentList items={recent} basePath="/wiki" showDate={true} />
+      <p class="text-sm font-mono mt-3"><a href="/wiki/" class="link-muted">All {articles.length} articles &rarr;</a></p>
     </section>
   )}
 
@@ -97,11 +101,6 @@ const blogLd = {
     </section>
   )}
 
-  <section>
-    <h2 class="text-xl font-semibold mb-4 prompt">New in the wiki</h2>
-    <ContentList items={recent} basePath="/wiki" showDate={true} />
-    <p class="text-sm font-mono mt-3"><a href="/wiki/" class="link-muted">All {getCollection('wiki').length} pages &rarr;</a></p>
-  </section>
 
   {recent.length === 0 && (
     <p class="text-fg-muted">No content yet. Run <code>pnpm collect</code> to pull from wiki.</p>
