@@ -12,10 +12,13 @@
  * redirected to /wiki/foo.md.md, which looped fifty hops before anything complained.
  */
 import { markdownNegotiation } from "superduper-site-kit/agent-edge";
+import { errorReporting } from "superduper-site-kit/errors";
 import { sectionTwins } from "superduper-site-kit/agent";
 
-export const onRequest = markdownNegotiation({
+// Errors first: it wraps everything after it, so a throw in any function (or in the negotiation)
+// and every 5xx reach analytics.superduperai.co/dashboard/errors. See superduper-site-kit/errors.
+export const onRequest = [errorReporting({ source: "rustman" }), markdownNegotiation({
   mode: "redirect",
   home: "/llms.txt",
   twinPath: sectionTwins(["wiki", "posts", "projects", "creative", "stacks", "skills"]),
-});
+})];
