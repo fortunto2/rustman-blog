@@ -47,5 +47,5 @@ This is a primitive, not a workflow. Reach for it from inside other work wheneve
 
 ---
 
-Adapted from [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) by Matt Pocock (MIT, Copyright (c) 2026 Matt Pocock). See [THIRD-PARTY.md](../../THIRD-PARTY.md).
+Adapted from [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) by Matt Pocock (MIT, Copyright (c) 2026 Matt Pocock). See [THIRD-PARTY.md](https://github.com/fortunto2/solo-factory/blob/main/skills/grill/../../THIRD-PARTY.md).
 ````

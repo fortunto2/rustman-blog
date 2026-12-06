@@ -67,7 +67,7 @@ on screen as a caption. Length 6-15 s.
      VR headset flash for 0.3-0.6 s into a live ad. A map of "product spans" is not a scene map: two product shots
      back to back are two scenes, and a window across them flashes;
    - render: Blender, always through `blender-safe.sh`; front and top faces only in close-up;
-   - generated: see [references/seedance.md](references/seedance.md), one test shot, look, then the batch.
+   - generated: see [references/seedance.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/seedance.md), one test shot, look, then the batch.
 4. **Edit, then assemble.** One timeline film per hook, every cut on a beat (section 3, "Edit in a timeline");
    4:5 and 9:16 masters from the same cut; captions inside the safe zones; burn them in.
 5. **Critic loop, then gate.** Every clip a model returns, every render pass and every assembled cut goes through
@@ -78,7 +78,7 @@ on screen as a caption. Length 6-15 s.
    against what already runs, never as replacements.
 
 Recipe for a free web tool's demo (hook with the result, the live tool recorded, end card with the URL; 9:16 +
-16:9, og, thumbnail, youtube.md from one command): [references/tool-demo.md](references/tool-demo.md).
+16:9, og, thumbnail, youtube.md from one command): [references/tool-demo.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/tool-demo.md).
 
 ## 3. Directing (the cut has to read in one pass)
 
@@ -91,8 +91,8 @@ Recipe for a free web tool's demo (hook with the result, the live tool recorded,
   close-ups, then the call to action.
 - **Numbers on screen come from the spec page**, verbatim (how many inputs, outputs, channels).
 
-Details and the shot-list template: [references/directing.md](references/directing.md).
-How things move (measured defaults, slop tells, the across-the-years genre) and the scripted motion gates every render passes: [references/motion.md](references/motion.md).
+Details and the shot-list template: [references/directing.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/directing.md).
+How things move (measured defaults, slop tells, the across-the-years genre) and the scripted motion gates every render passes: [references/motion.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/motion.md).
 
 ### Edit in a timeline, on the beat, one film per hook
 
@@ -116,7 +116,7 @@ hand: the window plays it from the sources, shots are swapped and trimmed by eye
 HTML template rendered by headless Chrome at 2x: photo on top, headline on the picture or right under it, logo
 top left. The photo fades out through a CSS mask into a gradient ground with a faint accent glow and grain;
 never a hard edge or a flat fill. An image model may sharpen or relight your own frame (`enhance.py`), never
-draw the product. [references/stills.md](references/stills.md).
+draw the product. [references/stills.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/stills.md).
 
 ## 5. Quality gate
 
@@ -142,7 +142,7 @@ uv run --script $Q compare source.png edited.png        # after any image-model 
   landing and mixed directions the human did. About US$0.03 a call.
 
 Thresholds are starting points from a handful of human verdicts. Recalibrate on your own results: every live
-creative, its readings and its CTR and thumb-stop rate. [references/quality-gate.md](references/quality-gate.md)
+creative, its readings and its CTR and thumb-stop rate. [references/quality-gate.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ad-video/references/quality-gate.md)
 has the method and the research behind it.
 
 ## Scripts

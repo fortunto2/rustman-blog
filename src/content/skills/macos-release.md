@@ -38,7 +38,7 @@ Golden rules:
    (prompts for an app-specific password), or with an App Store Connect API key
    (`--key AuthKey_XXXX.p8 --key-id XXXX --issuer <uuid>`). Check:
    `xcrun notarytool history --keychain-profile example-notary`.
-3. `entitlements.plist` (start empty, see [references/entitlements.md](references/entitlements.md)) and an
+3. `entitlements.plist` (start empty, see [references/entitlements.md](https://github.com/fortunto2/solo-factory/blob/main/skills/macos-release/references/entitlements.md)) and an
    `Info.plist` with `CFBundleIdentifier` (e.g. `com.example.app`), `CFBundleShortVersionString`,
    an increasing `CFBundleVersion`, `LSMinimumSystemVersion`.
 
@@ -74,7 +74,7 @@ user. `spctl` on the build Mac passes more easily and proves less.
 
 ## Script
 
-[scripts/release-dmg.sh](scripts/release-dmg.sh) does steps 3-9 and prints the publish commands.
+[scripts/release-dmg.sh](https://github.com/fortunto2/solo-factory/blob/main/skills/macos-release/scripts/release-dmg.sh) does steps 3-9 and prints the publish commands.
 Env: `APP`, `IDENTITY`, `NOTARY_PROFILE`, `ENTITLEMENTS`, `INNER` (space-separated nested paths
 relative to the app, signed first), `DMG_NAME`, `VOLNAME`, `OUT`, `BUILD_CMD`, `REPO`, `CASK`.
 `SKIP_BUILD=1` skips `BUILD_CMD`; `SKIP_NOTARY=1` signs only (a local check).
@@ -92,7 +92,7 @@ gh release create v1.2.0 dist/Example.dmg --title "Example App 1.2.0" --notes-fi
 # tap: Casks/example-app.rb -> version "1.2.0", sha256 "<shasum above>"
 ```
 
-Cask template, bump one-liner, Sparkle: [references/release-and-cask.md](references/release-and-cask.md).
+Cask template, bump one-liner, Sparkle: [references/release-and-cask.md](https://github.com/fortunto2/solo-factory/blob/main/skills/macos-release/references/release-and-cask.md).
 
 ## Checklist
 
@@ -114,7 +114,7 @@ Cask template, bump one-liner, Sparkle: [references/release-and-cask.md](referen
 | Review | automated notary scan, minutes | human review |
 | Updates | yours (cask, Sparkle) | the store |
 
-## Traps (full list with causes: [references/traps.md](references/traps.md))
+## Traps (full list with causes: [references/traps.md](https://github.com/fortunto2/solo-factory/blob/main/skills/macos-release/references/traps.md))
 
 - **Notarized but still refused**: bundle edited after signing, a nested binary unsigned, or a library
   linked to a Homebrew path that does not exist on the user's Mac.

@@ -92,7 +92,11 @@ function main() {
 
     // Extract body after second ---
     const parts = raw.split('---');
-    const body = parts.length >= 3 ? parts.slice(2).join('---').trim() : '';
+    // A link relative to the skill's folder (references/x.md, scripts/y.py) has no page here: send it to
+    // the file in the public solo-factory repo, or the published page links to nothing.
+    const body = (parts.length >= 3 ? parts.slice(2).join('---').trim() : '')
+      .replace(/\]\((?!https?:|\/|#|mailto:)([^)\s]+)\)/g, (_m, rel: string) =>
+        `](https://github.com/fortunto2/solo-factory/blob/main/skills/${name}/${rel.replace(/^\.\//, '')})`);
 
     // Extract first paragraph as human-readable summary (before first ##)
     const firstSection = body.split(/^##/m)[0].trim();

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/design-gate.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/design-gate.mjs && astro build && site-links dist --origin https://rustman.org --ignore '^/cdn-cgi/' && site-email-off dist && pagefind --site dist",
     "preview": "astro preview",
     "deploy": "pnpm build && wrangler pages deploy dist --project-name rustman-blog",
     "collect": "tsx scripts/collect-content.ts && tsx scripts/collect-skills.ts && tsx scripts/og-images.ts",

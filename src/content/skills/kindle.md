@@ -29,7 +29,7 @@ One CLI, four verbs. `uv run scripts/kindle.py <verb>` (deps are inline; needs `
 2. Write one file per chapter: `book/01-name.md`, `02-...`, each starting with `# Chapter title`. Keep one language, one voice, and write the chapters one at a time so each stays coherent with the outline.
 3. `book/book.yaml`: `title`, `author`, `lang` (ru/en), optional `cover: cover.jpg`, `publisher`. Metadata lives here once, not per chapter.
 4. `kindle.py make book/` → read the JSON: `chapters` matches your count, `problems` is empty.
-5. Images: reference them relatively (`![caption](fig/a.png)`); they are resized to 1200x1600 and greyscaled. `--color` keeps colour.
+5. Images: reference them relatively (`![caption](https://github.com/fortunto2/solo-factory/blob/main/skills/kindle/fig/a.png)`); they are resized to 1200x1600 and greyscaled. `--color` keeps colour.
 6. Then `send`, after a `--dry-run`.
 
 ## Text somebody else wrote: `--untrusted`

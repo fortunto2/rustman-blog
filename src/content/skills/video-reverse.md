@@ -61,7 +61,7 @@ You are the vision model: open `storyboard.jpg` and each `shots/shot_NNN.jpg`, t
 `review_answers.json` (per shot: `label_probs`, `image_source`, `evidence`, `description`). After
 `apply-review` all six became live action 100%. The tool fuses your answer with its own, so overall
 confidence stays near 0.5 even when you are sure; say so in the report rather than trusting the number.
-Rules and the full answer schema: [references/review.md](references/review.md).
+Rules and the full answer schema: [references/review.md](https://github.com/fortunto2/solo-factory/blob/main/skills/video-reverse/references/review.md).
 
 ## 3. Read it in layers (do not open breakdown.json)
 
@@ -78,7 +78,7 @@ Output layout (`out/ref/`, 20 MB, 6 shots): `VIDEO.md`, `video/*.md`, `report.ht
 | `breakdown.json` | ~21k | never, unless writing code |
 
 Seen on screen and measured are plain keys; inferred ones carry `~`. Where they disagree, trust the frames.
-Details of every file: [references/output.md](references/output.md).
+Details of every file: [references/output.md](https://github.com/fortunto2/solo-factory/blob/main/skills/video-reverse/references/output.md).
 
 ## 4. What it gives for live footage
 
@@ -98,13 +98,13 @@ uv run --script ${CLAUDE_PLUGIN_ROOT}/skills/video-reverse/scripts/shotlist.py "
 prints the breakdown as an ad-video shot-list table (`# | Beats | Seconds | Source | Direction | sees |
 Caption`). Source is mapped: filmed -> `real`, 3D and code -> `render`, AI and avatar -> `generated`.
 Direction and Caption are left empty on purpose: those are our decisions. Then, per
-[references/to-ad-video.md](references/to-ad-video.md): keep the original's shot count, pacing and
+[references/to-ad-video.md](https://github.com/fortunto2/solo-factory/blob/main/skills/video-reverse/references/to-ad-video.md): keep the original's shot count, pacing and
 transitions, swap the product for ours (only from its real footage or 3D model, never generated),
 keep the caption beats, replace every real asset the breakdown lists, and run ad-video's quality gate.
 
 **Own footage in the same style -> `solo:video-edit`.** Use `video/rhythm.md` (cuts per minute, shot
 lengths, cut times in frames) and `video/look.md` as the target, not as a template to copy frame for
-frame. [references/to-video-edit.md](references/to-video-edit.md).
+frame. [references/to-video-edit.md](https://github.com/fortunto2/solo-factory/blob/main/skills/video-reverse/references/to-video-edit.md).
 
 **Remake plan, no generation.** `rea-video plan "$O"` rewrites `video/remake.md` for a named model (default
 MiniMax H3; `--model <id>`, list with `rea-video models`). It only plans. The paid generation path is
@@ -121,7 +121,7 @@ MiniMax H3; `--model <id>`, list with `rea-video models`). It only plans. The pa
 - **Shot count follows cuts the detector sees.** A hard-cut talk can come back as 6 shots with 3 jump cuts;
   check `video/rhythm.md` before planning one generation per shot.
 - **It is slow because of the audio stems**, not the downloads: 180 s first run, 162 s with models cached, for a
-  29 s clip (CPU only). Budget ~5-6x realtime. Numbers: [references/run-log.md](references/run-log.md).
+  29 s clip (CPU only). Budget ~5-6x realtime. Numbers: [references/run-log.md](https://github.com/fortunto2/solo-factory/blob/main/skills/video-reverse/references/run-log.md).
 - **Your review can be overruled.** With one reviewer the answer is limited to the tool's top-2 labels unless
   its top 3 are all under 0.4 (that is why live action was accepted here). A flip that does not stick: say so.
 

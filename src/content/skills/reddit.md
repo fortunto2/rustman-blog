@@ -186,8 +186,8 @@ If Playwright not available: copy comment to clipboard via `pbcopy`.
 Update `docs/reddit/tracking.md`:
 ```markdown
 ### {YYYY-MM-DD HH:MM} r/{subreddit}
-- **Post:** [{title}]({url})
-- **Comment:** [{permalink}]({comment_url})
+- **Post:** [{title}](https://github.com/fortunto2/solo-factory/blob/main/skills/reddit/{url})
+- **Comment:** [{permalink}](https://github.com/fortunto2/solo-factory/blob/main/skills/reddit/{comment_url})
 - **Angle:** {what value we provided}
 - **Product mentioned:** yes/no
 ```

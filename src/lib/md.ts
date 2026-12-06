@@ -57,7 +57,9 @@ export function withSlash(href: string): string {
 const defaultLinkOpen = md.renderer.rules.link_open ?? ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
 md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   const href = tokens[idx].attrGet('href');
-  if (href) tokens[idx].attrSet('href', withSlash(href));
+  // A path on the author's machine (~/…, /Users/…) is not a page: the text stays, the link goes.
+  if (href && /^(~\/|\/Users\/|file:)/.test(href)) tokens[idx].attrs = (tokens[idx].attrs ?? []).filter(([k]) => k !== 'href');
+  else if (href) tokens[idx].attrSet('href', withSlash(href));
   return defaultLinkOpen(tokens, idx, options, env, self);
 };
 

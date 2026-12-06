@@ -180,7 +180,7 @@ If MCP tools are not available, fall back to Glob + Grep + Read.
    # Implementation Plan: {Title}
 
    **Track ID:** {trackId}
-   **Spec:** [spec.md](./spec.md)
+   **Spec:** [spec.md](https://github.com/fortunto2/solo-factory/blob/main/skills/plan/spec.md)
    **Created:** {YYYY-MM-DD}
    **Status:** [ ] Not Started
 

@@ -14,9 +14,11 @@ const hasSources = urls.length > 0 || sourcePath;
       {urls.map(url => (
         <li class="flex items-start gap-2">
           <span class="text-accent mt-0.5">&#8599;</span>
-          <a href={url} target="_blank" rel="noopener" class="text-accent hover:underline break-all">
-            {url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-          </a>
+          {/^https?:\/\//.test(url) ? (
+            <a href={url} target="_blank" rel="noopener" class="text-accent hover:underline break-all">
+              {url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+            </a>
+          ) : <span class="text-fg-muted">{url}</span>}
         </li>
       ))}
       {sourcePath && (

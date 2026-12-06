@@ -138,5 +138,5 @@ Test shape and seam agreement: `${CLAUDE_PLUGIN_ROOT}/skills/build/references/td
 
 ---
 
-Adapted from [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) by Matt Pocock (MIT, Copyright (c) 2026 Matt Pocock). See [THIRD-PARTY.md](../../THIRD-PARTY.md).
+Adapted from [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) by Matt Pocock (MIT, Copyright (c) 2026 Matt Pocock). See [THIRD-PARTY.md](https://github.com/fortunto2/solo-factory/blob/main/skills/diagnose/../../THIRD-PARTY.md).
 ````

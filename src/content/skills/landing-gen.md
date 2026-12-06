@@ -164,5 +164,5 @@ Intake structure, the A-D layout taxonomy, page structure, type-scale snapping, 
 table, the nested-radius rule, motion and state rules, and the checklist shape were adapted from
 [`landing-page-design`](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design)
 by Elaya (MIT, Copyright (c) 2026 Elaya), rewritten for this skill's conventions. See
-[THIRD-PARTY.md](../../THIRD-PARTY.md).
+[THIRD-PARTY.md](https://github.com/fortunto2/solo-factory/blob/main/skills/landing-gen/../../THIRD-PARTY.md).
 ````

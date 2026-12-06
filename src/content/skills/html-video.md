@@ -66,10 +66,10 @@ render ~1 min instead of ~25 s). Presets for `--resolution`: `portrait` 1080x192
 
 ## Style and assembly: pick before the first scene
 
-- [references/styles.md](references/styles.md): ten reference visual styles (palette, type,
+- [references/styles.md](https://github.com/fortunto2/solo-factory/blob/main/skills/html-video/references/styles.md): ten reference visual styles (palette, type,
   motion vocabulary, transitions, sound, when to use) and six build styles (voice-first,
   music-first, screenshot montage, single-canvas camera, slide-to-scene, template series).
-- [references/lessons.md](references/lessons.md): what a finished 3-minute voiced explainer
+- [references/lessons.md](https://github.com/fortunto2/solo-factory/blob/main/skills/html-video/references/lessons.md): what a finished 3-minute voiced explainer
   taught: voice sets the clock (`plan.json`, `A(scene, word_time)`), captions from the script
   with whisper timing, a 5-second hook of fast real screenshots, seeded canvas particles, counters
   that lie in stills, a per-scene score ducked about 14 LU under the voice, synthesized effects on

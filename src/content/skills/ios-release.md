@@ -11,14 +11,14 @@ source_url: "https://github.com/fortunto2/solo-factory/tree/main/skills/ios-rele
 
 **Everything runs through `asc`** (App Store Connect CLI — official API, JWT-signed). The browser is
 a fallback for the handful of flows Apple never exposed publicly — see
-[references/browser.md](references/browser.md).
+[references/browser.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/browser.md).
 
 ````markdown
 # ios-release — ship iPhone via CLI
 
 **Everything runs through `asc`** (App Store Connect CLI — official API, JWT-signed). The browser is
 a fallback for the handful of flows Apple never exposed publicly — see
-[references/browser.md](references/browser.md).
+[references/browser.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/browser.md).
 
 Sibling skill: **`android-release`**. Build/signing/archive details live in **`ios-app`**.
 There is no APK-style sideload on iOS — testers install via TestFlight.
@@ -86,7 +86,7 @@ asc auth status
 The key comes from ASC → Users and Access → Integrations → **App Store Connect API** → Team Keys →
 **+** → role **App Manager** (Admin also works). The `.p8` downloads exactly once. `asc auth login`
 copies the key material into the macOS Keychain, so the file can be deleted afterwards. Env-var
-fallbacks, CI setup and per-repo profiles: [references/asc-cli.md](references/asc-cli.md).
+fallbacks, CI setup and per-repo profiles: [references/asc-cli.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/asc-cli.md).
 
 ---
 
@@ -100,12 +100,12 @@ fallbacks, CI setup and per-repo profiles: [references/asc-cli.md](references/as
 | Crashes, feedback, testers, reviews | [D. After release](#d-after-release) |
 | **App Review rejected the version** | [E. Rejection](#e-rejection--answer-and-resubmit) |
 | Where installs and money come from | [F. Analytics](#f-analytics--attribution-and-the-in-app-counter) |
-| `asc validate` reports blockers | [references/readiness.md](references/readiness.md) |
-| Description, keywords, ASO, What's New | [references/metadata-aso.md](references/metadata-aso.md) |
-| Screenshots — capture, frame, upload | [references/screenshots.md](references/screenshots.md) |
-| Archive, export, signing, CI pipeline | [references/build-upload.md](references/build-upload.md) |
-| Create the app record, App Privacy | [references/browser.md](references/browser.md) |
-| Flags, auth, IDs, command discovery | [references/asc-cli.md](references/asc-cli.md) |
+| `asc validate` reports blockers | [references/readiness.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/readiness.md) |
+| Description, keywords, ASO, What's New | [references/metadata-aso.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/metadata-aso.md) |
+| Screenshots — capture, frame, upload | [references/screenshots.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/screenshots.md) |
+| Archive, export, signing, CI pipeline | [references/build-upload.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/build-upload.md) |
+| Create the app record, App Privacy | [references/browser.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/browser.md) |
+| Flags, auth, IDs, command discovery | [references/asc-cli.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/asc-cli.md) |
 
 Open every session on an unfamiliar app with the dashboard:
 
@@ -130,7 +130,7 @@ asc publish testflight --app "APP_ID" --ipa "./App.ipa" --group "Beta" --wait --
 ```
 
 No `.ipa` yet? `asc xcode archive` + `asc xcode export` build one —
-see [references/build-upload.md](references/build-upload.md).
+see [references/build-upload.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/build-upload.md).
 
 Then:
 - **Internal testers** (≤100, must be Users on the ASC team) — no review, available in minutes.
@@ -199,10 +199,10 @@ Success = the version's `appStoreState` / `reviewSubmission.state` reads **WAITI
 Metadata lengths · required localizations · review details · primary category · attached and
 processed build · encryption declaration · content rights · **pricing schedule and territory
 availability** (a separate required item — the classic miss) · screenshot presence and sizes · age
-rating. Repair recipes for each: [references/readiness.md](references/readiness.md).
+rating. Repair recipes for each: [references/readiness.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/readiness.md).
 
 **App Privacy is not in the public API** — use `asc web privacy` or the browser. See
-[references/browser.md](references/browser.md).
+[references/browser.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/browser.md).
 
 ### What validate does NOT catch — check these by hand before submitting
 
@@ -252,7 +252,7 @@ asc validate --app "APP_ID" --version "1.1" --output table
 practices or price changed; screenshots persist unless the UI changed.
 
 Writing the release notes is a real task, not a formality — the first 170 characters are all most
-users read. Rules and examples: [references/metadata-aso.md](references/metadata-aso.md).
+users read. Rules and examples: [references/metadata-aso.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/metadata-aso.md).
 
 ---
 
@@ -267,7 +267,7 @@ asc builds test-notes create --build-id "BUILD_ID" --locale "en-US" --whats-new 
 
 Crash data lags 24–48 h — an empty list right after shipping means nothing. Tester management,
 performance diagnostics, build retention and analytics:
-[references/post-release.md](references/post-release.md).
+[references/post-release.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/post-release.md).
 
 ---
 
@@ -281,7 +281,7 @@ https://appstoreconnect.apple.com/apps/APP_ID/distribution/reviewsubmissions/det
 ```
 
 (`asc web review show --app "APP_ID"` can fetch it, but only with a live web session — see
-[references/browser.md](references/browser.md).)
+[references/browser.md](https://github.com/fortunto2/solo-factory/blob/main/skills/ios-release/references/browser.md).)
 
 **Read the guideline numbers, not the section names.** "2.1.0 Performance: App Completeness" and
 "2.3.6 Performance: Accurate Metadata" are named after guideline *section 2 — Performance*; neither
