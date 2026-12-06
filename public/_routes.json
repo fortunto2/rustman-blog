@@ -8,8 +8,7 @@
     "/projects/*",
     "/creative/*",
     "/stacks/*",
-    "/skills/*",
-    "/sda-boom"
+    "/skills/*"
   ],
   "exclude": []
 }
