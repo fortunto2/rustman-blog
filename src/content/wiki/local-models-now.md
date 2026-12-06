@@ -59,4 +59,6 @@ to Kaggle.
 - This page has its own `expires:` 3 months out: a review date. Updating it means moving
   `updated` and `expires` forward.
 
+Sibling living pages: [[cloud-models-now]] (hosted models), [[agent-stack-now]] (agent tools).
+
 Related: [[on-device-ai]]

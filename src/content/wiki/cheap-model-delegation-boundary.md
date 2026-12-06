@@ -3,6 +3,8 @@ type: concept
 title: "Where cheap-model delegation stops — reading yes, editing and reasoning no"
 description: "Spotify's Portal routes bulk file reads to Gemini Flash and reports a ~90% mean saving on those reads. The transferable part is the two boundaries it found: summaries lack the line numbers editing needs, and the worker missed a thread-safety bug a summary cannot surface."
 created: 2026-09-08
+expires: 2027-03-08
+superseded_by: cloud-models-now
 updated: 2026-10-27
 tags: [agents, tokens, context-engineering, harness, delegation, cost]
 publish: true

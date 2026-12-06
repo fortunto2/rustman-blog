@@ -3,6 +3,8 @@ type: concept
 title: "A local voice for the agent: voice cloning on a Mac, and talking to Claude Code with nothing uploaded"
 description: "Two open-source skills that run on an Apple-silicon Mac: solo:tts clones a voice from a 25-second clip and reads text in 30 languages, and solo:talk turns a Claude Code session into a voice conversation, half a second from the end of your sentence to the agent, with the measurements and the mistakes."
 created: 2026-11-18
+expires: 2027-05-18
+superseded_by: local-models-now
 tags: [voice, tts, voice-cloning, asr, mlx, on-device, claude-code, channels, skills, privacy]
 publish: true
 feed: true

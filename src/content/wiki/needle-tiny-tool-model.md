@@ -3,6 +3,8 @@ type: concept
 title: "Needle 2 — a 14MB model that only does tool calls"
 description: "Cactus Compute's 45M-parameter model ships as a single 14MB binary running in ~28MB of RAM. It does not chat: it picks tools, fills arguments, and extracts structured data, with a calibrated confidence score deciding when to escalate."
 created: 2026-08-25
+expires: 2027-02-25
+superseded_by: local-models-now
 tags: [on-device, small-models, tool-calling, ios, quantization, agents, privacy]
 publish: true
 source_url: "https://github.com/cactus-compute/needle"

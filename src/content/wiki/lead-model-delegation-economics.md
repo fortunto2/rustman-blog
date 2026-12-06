@@ -3,6 +3,8 @@ type: concept
 title: "Delegation economics: the lead model's habits cost more than its price per token"
 description: "Cognition ran 3,000 coding sessions in which Fable 5 with a cheap sidekick cost less than Opus 4.8 with the same sidekick while scoring higher, because Fable delegated early with spec-quality briefs; Factory adds that switching models mid-session throws away the prompt cache, so routing has to live in the harness."
 created: 2026-10-27
+expires: 2027-04-27
+superseded_by: cloud-models-now
 tags: [agents, delegation, subagents, cost, routing, prompt-caching, cheap-models]
 course_module: 3
 course_order: 9

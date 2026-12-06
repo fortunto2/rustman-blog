@@ -3,6 +3,8 @@ type: concept
 title: "Your own SearXNG as web search for AI agents: a free Tavily-shaped API on a home connection"
 description: "How to run SearXNG with a Tavily-compatible adapter in Docker, plug it into Claude Code as an MCP server, and what I measured about engines, captchas and bursts."
 created: 2026-11-04
+expires: 2027-05-04
+superseded_by: agent-stack-now
 updated: 2026-11-05
 tags: [searxng, web-search, mcp, claude-code, docker, self-hosting, cloudflare, agents]
 course_module: 3

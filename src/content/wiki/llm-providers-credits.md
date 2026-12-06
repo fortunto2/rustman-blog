@@ -3,6 +3,7 @@ type: catalog
 title: "LLM providers & startup credits — where to get models, free tiers, and funding"
 description: "Catalog of LLM providers with free tiers, startup credit programs, and open-source models. From $0 to scale."
 created: 2026-04-09
+expires: 2027-01-29
 updated: 2026-10-29
 tags: [llm, providers, credits, startups, infrastructure, free-tier]
 publish: true

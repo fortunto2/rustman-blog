@@ -3,6 +3,8 @@ type: concept
 title: "Bonsai — ternary-weight 500M LLM running in browser via WebGPU"
 description: "Bonsai (deepgrove): 500M ternary-weight LLM (-1/0/+1), trained on <5B tokens, competitive with Qwen 2.5 0.5B and MobileLLM 600M. Runs in browser through transformers.js + WebGPU. Zero server cost, zero data leakage."
 created: 2026-04-20
+expires: 2027-01-06
+superseded_by: local-models-now
 tags: [llm, on-device, webgpu, browser, quantization, privacy, transformers-js, open-model]
 publish: true
 index_line: "Bonsai: 500M ternary-weight LLM (-1/0/+1), <5B tokens training, competitive with Qwen 2.5 0.5B. Runs in browser via WebGPU + transformers.js. Privacy-first LLMs for web, zero server cost"

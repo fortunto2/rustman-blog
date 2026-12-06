@@ -18,6 +18,7 @@ The method behind them is [[harness-engineering-summary]].
 
 ## The harness
 
+- [[agent-stack-now]]: the tools the agents use today, one pick per job (living page)
 - [[agent-stack]]: the map of the whole system (harness, registry, solograph, brain, swarm, the box) and the reading order of the series. Start here
 - [[agent-harness-and-always-on-gnome]]: how I run my work through Claude Code, the scheduled jobs, and why they need a box that never sleeps
 - [[harness-registry]]: one file per open topic with whose move it is and the next step, a standup that orders them, one core for two profiles
