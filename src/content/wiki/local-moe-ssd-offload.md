@@ -4,6 +4,8 @@ title: "Big MoE models on a normal Mac: SSD offload engines (Magnitude, Strata) 
 description: "Engines that keep a mixture-of-experts model across GPU memory, RAM and SSD: what the published numbers say, what the news posts got wrong, and what fits a 32 GB or 64 GB Mac."
 created: 2026-12-06
 tags: [local-llm, moe, mac, on-device, qwen, inference]
+expires: 2027-06-06
+superseded_by: local-models-now
 publish: true
 index_line: "SSD-offload MoE engines Dec 2026: Magnitude (Apache-2.0, 10k stars) Qwen4 35B A3B NVFP4 44 GB: M5 Pro 48 GB 75 tok/s decode, M2 Pro 32 GB 36; Strata (Qwen3.8 Flash Next 125B) tool calls break below Q4; Atomic Chat 'uncensored' Qwen4: refusals 19→3 of 20 (not 0%), top-1 -2..3 pts (not 99.7%), 16 GB Mac can't run it"
 learned_from: "2026-12-06 session; magnitude.dev/benchmarks (v0.3.16, 03.12.2026); atomic.chat guide; 3-inbox Strata notes 19.11.2026"
