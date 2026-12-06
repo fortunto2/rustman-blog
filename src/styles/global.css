@@ -8,7 +8,7 @@
 
 /* Brand: the kit's rustman file (green on black in both schemes, square corners). Change the brand
    there, not here: the kit's gallery, Claude Design and this site read the same file. */
-@import "superduper-site-kit/design/brands/rustman.css";
+@import "superduper-site-kit/brand/rustman.css";
 /* Tailwind's dark: variant (prose-invert and the rest) always on: the site has no light scheme. */
 @custom-variant dark (&);
 
