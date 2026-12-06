@@ -6,7 +6,9 @@ Personal build-in-public blog at **rustman.org**. Astro 5 static site deployed t
 
 - **Framework:** Astro 5 (static output)
 - **Styling:** Tailwind CSS 4 + @tailwindcss/typography on the shared theme `superduper-site-kit/design/theme.css`;
-  read `DESIGN.md` before touching UI. `pnpm build` runs the design gate first.
+  any UI work follows `node_modules/superduper-site-kit/design/AGENTS.md` (read `DESIGN.md`, reuse kit pieces,
+  tokens only, a Claude Design canvas before a visible change). `pnpm build` and `.solo-verify` (the Stop
+  gate, every turn) run the design gate.
 - **Markdown:** markdown-it + highlight.js (github/github-dark themes) + [[wikilinks]]
 - **Search:** Pagefind (client-side, indexed at build)
 - **Deploy:** Cloudflare Pages (free tier)

@@ -1,0 +1,2 @@
+# The Stop gate (solo-verify) runs this every turn: the kit design gate over src/ (0.1 s).
+node scripts/design-gate.mjs

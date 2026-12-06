@@ -25,28 +25,28 @@ const { crate: crateName, npm, pypi, docs, github } = Astro.props;
   {crateName && (
     <a href={`https://crates.io/crates/${crateName}`} target="_blank" rel="noopener"
        class="inline-flex items-center gap-1 px-2 py-1 border border-line hover:border-accent transition-colors">
-      <span class="text-orange-400">crates.io</span>
+      <span class="text-orange-400">crates.io</span>{/* each registry's own colour, design-gate: allow */}
       <span>{crateName}</span>
     </a>
   )}
   {npm && (
     <a href={`https://www.npmjs.com/package/${npm}`} target="_blank" rel="noopener"
        class="inline-flex items-center gap-1 px-2 py-1 border border-line hover:border-accent transition-colors">
-      <span class="text-red-400">npm</span>
+      <span class="text-red-400">npm</span>{/* each registry's own colour, design-gate: allow */}
       <span>{npm}</span>
     </a>
   )}
   {pypi && (
     <a href={`https://pypi.org/project/${pypi}/`} target="_blank" rel="noopener"
        class="inline-flex items-center gap-1 px-2 py-1 border border-line hover:border-accent transition-colors">
-      <span class="text-blue-400">PyPI</span>
+      <span class="text-blue-400">PyPI</span>{/* each registry's own colour, design-gate: allow */}
       <span>{pypi}</span>
     </a>
   )}
   {docs && (
     <a href={docs} target="_blank" rel="noopener"
        class="inline-flex items-center gap-1 px-2 py-1 border border-line hover:border-accent transition-colors">
-      <span class="text-green-400">docs</span>
+      <span class="text-green-400">docs</span>{/* each registry's own colour, design-gate: allow */}
     </a>
   )}
   {github && (
