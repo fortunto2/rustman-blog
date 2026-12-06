@@ -6,27 +6,9 @@
 @plugin "@tailwindcss/typography";
 @import "highlight.js/styles/github-dark.css";
 
-/* Brand: a hacker's terminal, green on black in BOTH schemes (Rustam, 6 Dec 2026: the site turned white
-   in a light OS theme, and it should not). Unlayered: wins over the kit's light values and its dark @media.
-   The same values as superduper-site-kit/design/brands/rustman.css. */
-:root {
-  --color-surface: #0a0a0a;
-  --color-surface-raised: #111114;
-  --color-surface-overlay: #18181b;
-  --color-fg: #e4e4e7;
-  --color-fg-muted: #85858f;
-  --color-line: #27272a;
-  --color-accent: #00ff41;
-  --color-accent-hover: #4af472;
-  --color-accent-fg: #000000;
-  --color-warn: #fbbf24;
-  --color-warn-surface: #1c1405;
-  --color-ok: #4ade80;
-  --color-ok-surface: #052e16;
-  --color-bad: #f87171;
-  --color-glow: #00ff4120;
-  color-scheme: dark;
-}
+/* Brand: the kit's rustman file (green on black in both schemes, square corners). Change the brand
+   there, not here: the kit's gallery, Claude Design and this site read the same file. */
+@import "superduper-site-kit/design/brands/rustman.css";
 /* Tailwind's dark: variant (prose-invert and the rest) always on: the site has no light scheme. */
 @custom-variant dark (&);
 
