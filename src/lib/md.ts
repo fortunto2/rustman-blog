@@ -107,6 +107,8 @@ export interface Frontmatter {
   devpost_url?: string;
   cover?: string;
   status?: string;
+  expires?: string;            // YYYY-MM-DD: after it the page shows an 'outdated' banner
+  superseded_by?: string;      // wiki slug of the page that replaced this one
 }
 
 export interface Post {

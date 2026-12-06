@@ -28,6 +28,10 @@ const pic = cover('wiki', entry.slug);
 const creative = post.frontmatter.audience === 'creative';
 // a page that opens with its video has its picture already; the cover stays its og:image
 const hasVideo = !!post.frontmatter.source_url && String(post.frontmatter.source_url).includes('youtu');
+// fast-decaying pages (model benchmarks, versions, prices) carry `expires:`; after it the page stays, marked
+const expires = post.frontmatter.expires ? String(post.frontmatter.expires).slice(0, 10) : '';
+const expired = !!expires && expires < new Date().toISOString().slice(0, 10);
+const supersededBy = post.frontmatter.superseded_by ? String(post.frontmatter.superseded_by) : '';
 ---
 
 <BaseLayout title={post.frontmatter.title} description={post.frontmatter.description} ogImage={pic?.og} article={{ date: post.frontmatter.created || post.frontmatter.date, updated: post.frontmatter.updated, tags: post.frontmatter.tags as string[] }}>
@@ -43,6 +47,12 @@ const hasVideo = !!post.frontmatter.source_url && String(post.frontmatter.source
       <h1>{post.frontmatter.title}</h1>
     )}
     <ArticleMeta date={post.frontmatter.created || post.frontmatter.date} eventDate={post.frontmatter.event_date} type={post.frontmatter.type} tags={post.frontmatter.tags as string[]} />
+    {expired && (
+      <aside class="not-prose border border-line bg-surface-raised px-4 py-3 my-4 text-sm text-fg-muted" data-expired={expires}>
+        Outdated: this is a snapshot of {post.frontmatter.updated || post.frontmatter.created}, valid until {expires}. Kept for reference.
+        {supersededBy && <> Current version: <a class="text-accent" href={`/wiki/${supersededBy}/`}>{supersededBy}</a>.</>}
+      </aside>
+    )}
     <PostLinks github={post.frontmatter.github} demo={post.frontmatter.demo_url} video={post.frontmatter.video_url} devpost={post.frontmatter.devpost_url} />
     <Fragment set:html={post.html} />
     <RelatedElsewhere url={`${SITE_URL}/wiki/${entry.slug}/`} site={SITE_URL} />
