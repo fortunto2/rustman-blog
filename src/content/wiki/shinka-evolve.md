@@ -60,6 +60,15 @@ Connects to [[erc3-agents-competition]]: ERC3 used evolution (68→100%) on agen
 
 And to [[asi-evolve-ai-research-agents]]: both use LLMs in evolutionary loops, but ASI-Evolve targets model architectures while ShinkaEvolve targets code/prompts.
 
+## Lessons from a failed math run (Dec 2026)
+
+A 6-hour run on an open combinatorics problem plateaued at generation 9 and produced nothing. The logs gave four rules:
+
+- **Each LLM call must run its own program and the verifier before it answers.** The agent sessions had Python execution denied, so every candidate was "reviewed by eye". Blind code plateaus on any model; reject a candidate whose description carries no measured score.
+- **A rate-limit or API error aborts the loop; it is not a candidate.** 1,289 of 1,523 calls returned only "hit your limit" while the loop kept sampling.
+- **Pass history as a lab notebook, not as code.** One line per attempt (name, idea, score, why it failed per the verifier) plus a section of *checked* facts; feed the last ~30 lines and the facts into the prompt. Full code of other programs invites copying; an empty history makes every call re-derive the same insight (it happened twice here).
+- **Novelty on ideas, and a plateau stop.** Judge name+description against the notebook before paying for an evaluation; rotate strategy cards (bandit over directions, not only models); stop after ~10 generations without improvement, summarise, and switch method. A loop cannot learn that it is useless; the harness has to know it.
+
 ## Quick start
 
 ```bash

@@ -43,6 +43,7 @@ in [[infra-two-tools]]; my own open-source tools are on [/projects/](/projects/)
 ## Design references
 
 - [[design-inspiration-sources]]: a viral list of 17 AI-design sites checked one by one; mobbin, 60fps (with an MCP), beui, posts.design and iconly are worth keeping
+- [[multi-brand-design-system]]: several products on one design system without looking alike: a shared base, one brand file each read by web, app, films and the design tool, three token layers, gates on the result
 
 ## The terminal
 

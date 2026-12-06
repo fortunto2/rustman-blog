@@ -25,6 +25,7 @@ These pages are what I measured getting real features to run that way, mostly in
 - [[needle-tiny-tool-model]]: a 45M model in 14 MB that only picks tools and fills arguments
 - [[local-voice-agent-mac]]: voice cloning on the Mac (VoxCPM2, 25 s clip, 30 languages) and a voice conversation with Claude Code, 0.5 s from the end of a sentence to the session
 - [[bonsai-ternary-llm]]: a 500M ternary model running in the browser
+- [[local-moe-ssd-offload]]: big MoE models across GPU, RAM and SSD (Magnitude, Strata); Qwen4 35B A3B at 36-75 tok/s on Mac minis
 
 ## The platform around them
 

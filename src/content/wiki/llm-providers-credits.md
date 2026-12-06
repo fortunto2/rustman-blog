@@ -137,6 +137,13 @@ Prices dropped ~80% in 12 months. Format: input / output. Anthropic rows updated
 | **Anthropic** | Claude Haiku 5.5 (Oct 2026, prompts up to 100K; $0.50 / $2.50 beyond) | $0.10 | $0.50 |
 | **Google** | Gemini 2.5 Pro | ~$1.25 | ~$10 |
 
+### Google Antigravity CLI (`agy`), measured 6 Dec 2026
+
+Gemini CLI stopped serving personal accounts and Google AI Pro/Ultra on 18 June 2026; it takes API keys only now. Its successor is `agy` (`brew install --cask antigravity-cli`, 1.5.25), login = browser OAuth + paste code, then a consent screen whose data-collection box comes pre-ticked (untick it). Headless: `agy --model gemini-4-hydrogen-high --output-format json -p "..." < /dev/null` (`-p` must be last before the prompt). `agy usage` prints the weekly meter.
+
+- **Free tier, Workspace account:** models `gemini-4-hydrogen-{low,medium,high,xhigh}`; one 26k-token agent call (21k in, 4k out) took **3% of the weekly limit**, so ~30 such calls a week. Useful for a second opinion, not for an evolution loop.
+- **Prices in Turkey (one.google.com, 6 Dec 2026):** AI Plus 199,99 TL, **AI Pro 869,99 TL** (Gemini 4 Neon in Antigravity, 5 h + weekly caps), Ultra from 4.749,99 TL. Only discount shown: students (Plus free for a year). Google One plans need a personal Gmail account: a Workspace account gets "sign in with a personal account".
+
 ### Open Models — 70B class
 
 | Provider | Llama 3.3 70B | Qwen 2.5 72B | DeepSeek V3 | Speed |
