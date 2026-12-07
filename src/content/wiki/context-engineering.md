@@ -68,6 +68,12 @@ jq -s '[.[]|select(.type=="assistant" and (.isSidechain|not))|{id:.message.id,u:
 
 Then price it as `uncached + 1.25 x cache_write + 0.1 x cache_read + 5 x output` (the paper's ratios for cache read and output; the 1.25 write multiplier is my assumption from API price lists, check it). Use `solograph usage` to pick the sessions where the hint was followed versus not, and compare cache_write per request. A hint is worth keeping if cache_write per request does not rise on the turn after it and the session's total does not exceed that of comparable sessions without it. Run the comparison on at least a few dozen sessions per arm and note that sessions differ in length, so compare per request.
 
+## Compressing tool output: where the tokens actually are (Dec 2026)
+
+Headroom (`headroomlabs-ai/headroom`, Apache-2.0) compresses tool outputs before the model sees them: a JSON crusher, an AST code compressor, a small text model, and CCR (originals cached locally, a `retrieve` tool for the full text). Its own table: 21-57% fewer input tokens on four agent scenarios, 90%+ on repeated JSON arrays and log lines, little on prose. Run on real outputs of my tools with default settings, offline: an array of same-key JSON objects (code symbol search) lost 56%, search results with prose snippets 0%, a 40 KB job log 0%.
+
+Rule: the savings live in arrays of objects with repeated keys, so emit those as a header plus rows in your own tools instead of compressing them afterwards. Prose and already-dense logs give nothing back, and a proxy in front of every request is not worth it on a flat-rate plan. The reversible part (truncate, hand back a handle the agent can expand) is the idea to copy.
+
 
 ## Connections
 

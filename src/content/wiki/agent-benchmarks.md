@@ -3,6 +3,7 @@ type: catalog
 title: "Agent benchmarks — how to measure if your coding agent actually works"
 description: "Catalog of coding agent benchmarks: SWE-bench, PinchBench, PAC-1, LongMemEval. What they test, how scoring works, where we took part."
 created: 2026-04-09
+expires: 2027-01-06
 tags: [agents, benchmarks, evaluation, methodology, tools]
 course_module: 4
 course_order: 1
