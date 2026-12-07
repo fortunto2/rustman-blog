@@ -49,6 +49,7 @@ which idea, if any, I took from it. The category map is [[agent-toolkit-landscap
 - [[agent-native-builder]]: one action definition serves the UI, the agent, HTTP, MCP and CLI
 - [[clips-agent-native-video]]: a Loom alternative an agent can read and edit
 - [[agent-native-format-choice]]: video rendered from plain HTML, because agents already write HTML
+- [[code-driven-explainer-video-stack]]: which engine for which explainer shot (HTML, D2, Manim, Blender), audio first, geometry checked in code
 
 ## Research agents and safety
 
