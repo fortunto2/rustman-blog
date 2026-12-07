@@ -74,6 +74,8 @@ Headroom (`headroomlabs-ai/headroom`, Apache-2.0) compresses tool outputs before
 
 Rule: the savings live in arrays of objects with repeated keys, so emit those as a header plus rows in your own tools instead of compressing them afterwards. Prose and already-dense logs give nothing back, and a proxy in front of every request is not worth it on a flat-rate plan. The reversible part (truncate, hand back a handle the agent can expand) is the idea to copy.
 
+Caveman (`JuliusBrussee/caveman`, v5.1) does the same and more through a proxy, and its own benchmark shows why it pays: on 32 Claude Code tasks input tokens fell only 16.3%, cost fell 42.9%. The system prompt and tools sit in the cache at 0.1x either way; fresh tool output is billed as a cache write at 1.25x, and that is what shrank (cache writes -57%). So measure a context trick by cache_write per request, not by total tokens, which matches the pricing formula above. Its other numbers settle two questions: a "caveman voice" beats a plain "Answer concisely." by only 3% of output tokens (n=10), so a short style rule already gets most of it; and its "Blocks" (keep the scripts the agent writes, e.g. a test summary, 397 → 76 tokens against `| tail -20`) is the case for checked-in summary commands over ad-hoc pipes.
+
 
 ## Connections
 
