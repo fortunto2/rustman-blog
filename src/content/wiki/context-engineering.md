@@ -76,6 +76,8 @@ Rule: the savings live in arrays of objects with repeated keys, so emit those as
 
 Caveman (`JuliusBrussee/caveman`, v5.1) does the same and more through a proxy, and its own benchmark shows why it pays: on 32 Claude Code tasks input tokens fell only 16.3%, cost fell 42.9%. The system prompt and tools sit in the cache at 0.1x either way; fresh tool output is billed as a cache write at 1.25x, and that is what shrank (cache writes -57%). So measure a context trick by cache_write per request, not by total tokens, which matches the pricing formula above. Its other numbers settle two questions: a "caveman voice" beats a plain "Answer concisely." by only 3% of output tokens (n=10), so a short style rule already gets most of it; and its "Blocks" (keep the scripts the agent writes, e.g. a test summary, 397 → 76 tokens against `| tail -20`) is the case for checked-in summary commands over ad-hoc pipes.
 
+Context Mode (`mksglu/context-mode`) takes a third route: no proxy, a plugin. A PreToolUse hook denies a big Read, curl or WebFetch and names the MCP call to use instead; the command runs in its sandbox, the full output goes into a local SQLite FTS5 index, the agent gets what its script prints (median 99.4% of bytes kept out, their bench, bytes not dollars). The catch for a guarded setup: commands then run inside an MCP tool, so any guard or scope tracker hooked only on `Bash` never sees them. Before adding any tool that executes shell, check what your PreToolUse matchers cover.
+
 
 ## Connections
 
