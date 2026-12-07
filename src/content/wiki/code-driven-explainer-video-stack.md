@@ -29,7 +29,7 @@ Pick the engine by shot type, and keep one time contract (seconds from scene sta
 Two rules for agent-written scenes:
 
 1. **Audio first.** Script, then speech, then the real duration of each phrase, then visuals timed to it. Every mature pipeline converges on this; manim-voiceover does it by construction.
-2. **Check geometry in code, not with a vision model.** On TheoremExplainAgent, a vision judge gave Claude 4.6 Sonnet 95.42 for aesthetics and a symbolic metric gave 63.84 for spatial correctness: the critic does not see overlaps or objects leaving the frame. Compare bounding boxes before rendering.
+2. **Check geometry in code, not with a vision model.** On TheoremExplainAgent, a vision judge gave Claude 4.6 Sonnet 95.42 for aesthetics and a symbolic metric gave 63.84 for spatial correctness: the critic does not see overlaps or objects leaving the frame. Compare bounding boxes before rendering. HyperFrames already measures boxes in `check`, but files text leaving the canvas as `info` and misses a 0.15 s overlap at its default 9 samples; with `--at-transitions` and a gate that fails on any layout finding, both planted defects were caught.
 
 ## Exceptions
 
@@ -41,6 +41,7 @@ Two rules for agent-written scenes:
 
 ## Numbers
 
+- Manim 0.22.1 with Typst 0.15.1 (no LaTeX): a formula morph renders a 3 s 480p test in about 1.5 s.
 - D2 v0.10.1 on an M-series Mac: a 5-node, 4-step diagram to a 1430x850 h264 MP4 of 6 s in 0.56-0.87 s.
 - LLM-made Manim films without a tuned generator: 19 of 117 finished in Code2Video, 53 of 239 in TheoremExplainAgent; with a fine-tuned 4B generator 107/117 and 239/239 (ManimCode, arXiv:2611.08294).
 
