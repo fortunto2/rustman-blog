@@ -6,6 +6,7 @@ created: 2026-12-07
 tags: [video, explainer, agents, d2, manim, hyperframes, diagrams, tools]
 publish: true
 index_line: "Explainer video by shot type: HTML/HyperFrames text+motion, D2 step diagrams to MP4 (<1 s, no browser; pin layout with opacity-0 edges or boxes jump), Manim for formula morphs, Blender 3D, game engine for big sims. Agents: audio first (real phrase durations, then visuals); VLM critics miss overlaps (95 vs 64 on spatial correctness), check bounding boxes in code"
+cover: https://rustman.org/covers/code-driven-explainer-video-stack.webp
 ---
 
 # Code-driven explainer video in 2026: which engine for which shot
@@ -48,3 +49,5 @@ Two rules for agent-written scenes:
 ## Learned from
 
 A research brief on code-driven explainer tools (Dec 2026), checked by installing D2 and rendering a harness diagram. Related: [[agent-native-format-choice]], [[rive-for-video-motion]], [[creative-video-reverse-and-html]].
+
+Which open-source video skills check their own output, and how: [[agent-video-skills-gates]].

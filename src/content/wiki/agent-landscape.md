@@ -27,6 +27,7 @@ which idea, if any, I took from it. The category map is [[agent-toolkit-landscap
 - [[cloudflare-computer-agent-runtime]]: a durable SQLite filesystem per agent with compute attached on demand
 - [[deepseek-harness]]: every part a plugin, the loop included
 - [[hermes-agent]]: an agent that writes skills from its own experience
+- [[agent-video-skills-gates]]: 16 open-source skills that make an agent a video maker; the good ones ship checks that can fail the film
 - [[rust-agent-ecosystem]]: ZeroClaw, IronClaw, Moltis, ZeptoClaw compared
 - [[moltis-rust-agent]]: a Rust agent server I contributed to
 
