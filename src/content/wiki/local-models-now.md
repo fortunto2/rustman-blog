@@ -3,7 +3,7 @@ type: catalog
 title: "Local models I use now: one current pick per job"
 description: "The models that run on my Mac or phone today, one pick per job, rewritten in place when a better one replaces it; dated benchmark notes link here when they expire."
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-08
 expires: 2027-03-06
 tags: [local-llm, on-device, models, mac, catalog]
 publish: true
@@ -41,6 +41,7 @@ to Kaggle.
 
 | Job | Model | Why not yet | Notes |
 |---|---|---|---|
+| On-device image understanding (scene captions, OCR, signs) | VisionPsy2-850M (Tether QVAC, Apache 2.0, fine-tune of Qwen3.5-0.8B; GGUF to 4-bit, 490M variant) | Not run on our photos. The "beats models 5x larger" claim is an in-house eval with an LLM judge, and it ties Qwen3.5-2B (69.30 vs 69.25), losing on reasoning and perception | Vendor: iPhone 17 first token 0.22 s, 98 tok/s, ~1.2 GB RAM. huggingface.co/qvac/VisionPsy2-850M |
 | Local LLM for agents and private reading | Qwen4 35B A3B (Magnitude or llama.cpp) | Mac mini 64 GB not bought; laptop has no room | [[local-moe-ssd-offload]] |
 
 ## Replaced or rejected
