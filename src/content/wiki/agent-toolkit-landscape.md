@@ -123,7 +123,7 @@ Skills that encode *judgment*, not procedure. The output was already correct —
 
 | Tool | Stars | What it constrains |
 |------|-------|-------------------|
-| [hallmark](https://github.com/Nutlope/hallmark) (Nutlope) | 20K | Anti-AI-slop design: kills the purple-gradient/emoji-card default look |
+| [hallmark](https://github.com/Nutlope/hallmark) (Nutlope) | 68K (08.12.2026) | Anti-AI-slop design: kills the purple-gradient/emoji-card default look |
 | [impeccable](https://github.com/pbakaus/impeccable) | 52K | A design language the harness reads before generating UI |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | 91K | "Think like the laziest senior dev in the room" — the best code is the code you never wrote |
 | [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 111K | Design intelligence across 10+ agents and platforms |
