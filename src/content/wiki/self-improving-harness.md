@@ -3,6 +3,7 @@ type: concept
 title: "A harness that improves itself: the framework, my own loop, and where mine does not"
 description: "A November 2026 framework paper says agent harnesses should diagnose, patch, validate and deploy their own code; I map it onto the sensors, case log and nightly loops I run, and list where my harness has no gate, no approval and no early-stop rule."
 created: 2026-11-19
+updated: 2026-12-09
 tags: [harness, agents, self-improvement, sensors, verification, stopping, evals]
 publish: true
 feed: true
@@ -98,13 +99,17 @@ I checked these in the files, not from memory.
 
 **Rule edits are not human-approved one by one.** All 22 commits since 1 October that touched `rules/`, `hooks/`, `scripts/` or the case log carry a Claude co-author line. I work on main, and my global instructions hand an agent the right to decide inside a mandate. I did not find an approval step. What I did find:
 
-| Path | Who decides |
-|---|---|
-| `/wiki-learn` drafts | Me: the skill stops at `wiki/_pending-*.md` until told to apply |
-| `solo:dream` | Me: it returns proposed fixes and writes nothing |
-| Scheduled jobs | Nobody edits code: the loop's rule is "jobs never edit code" |
-| Brain nightly | Writes one inbox note, nothing else |
-| Rules, hooks, sensors | The agent, in an interactive session, committed to main |
+| Path | Who decides | Cadence |
+|---|---|---|
+| `wiki-learn` Stop hook | The agent: since 9 Dec each new correction reaches the model as a lesson, fixed at the lowest layer that holds it (test > hook > path rule > skill > one CLAUDE.md line); disputed ones go to the improve queue | every turn |
+| `solo improve` queue | The weekly retro does what is reversible and under an hour, declines the stale, and the queue must not grow week over week | weekly |
+| Session retro | The agent: corrections per 100 messages and preamble tokens against the baseline, and whether each repeated correction has a fixing commit | weekly |
+| `solo:dream` | The agent applies the fixes that survive an attack, after a backup; merges and CLAUDE.md edits stay proposals | weekly |
+| Mirror | Nobody: a report to me, energy and rhythm included since dream's third pass moved there | weekly |
+| Brain nightly | Writes one inbox note, nothing else | nightly |
+| Rules, hooks, sensors | The agent, in an interactive session, committed to main | when needed |
+
+Measured 9 Dec 2026, when I audited the loops: two were dead. The weekly retro read only `/solo:dev` pipeline logs, and no pipeline had run in 30 days. The cross-project `evolution.md` had not been written since April: it logged the same defect four to seven times before a runner check fixed it, so 17 of its 24 defects got fixed only once they became code, never while they were prose in a log. The second profile (Epiphan's) shows the other failure: its improve queue holds 116 proposals, 36 done, 79 waiting. Raising is cheap; a loop needs an owner who closes. Rule: a lesson becomes a test, a hook or a check, and every queue has a scheduled drain.
 
 So the agent does rewrite its own harness code without per-change review. The loops that run unattended are the safe ones.
 

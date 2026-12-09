@@ -6,7 +6,7 @@ created: 2026-11-17
 tags: [skills, progressive-disclosure, context-engineering, claude-code, codex, harness]
 publish: true
 learned_from: "session 20221b3e-9dc7-4338-a083-2e28e72e25e2 (17.11.2026); t.me/llm_under_hood/960, /982, /988"
-index_line: "Skills vs doc tree (progressive disclosure). Alexey S study, Oct 2026: `tree docs` beat skills on every project in Claude and Codex, gap grows with codebase, Claude +30% tokens on docs. Claude Code 2.1.326 source: skill listing budget = context × 4 chars × 0.01 (8,000 chars at 200k), per-description cap 1,536, knobs SLASH_COMMAND_TOOL_CHAR_BUDGET / skillListingBudgetFraction. Measured here 17.11: 95 of 156 skills listed by bare name, 47 of 67 solo:*. Rule: knowledge → doc tree; procedures with scripts → skills; route by hook. 16 of 64 solo skills invoked in 30 days; `skillOverrides` (on | name-only | user-invocable-only | off) works for own skills only, NOT third-party plugin skills (measured 2.1.326; retracted claim); plugin lever = SKILL.md disable-model-invocation or skillListingBudgetFraction (set 0.02)"
+index_line: "Skills vs doc tree (progressive disclosure). Placement by trigger (09.12, CC 2.1.340): always → CLAUDE.md; files → .claude/rules with paths: (loads on first matching read, verified); procedure → skill references; tool → MCP instructions; facts → wiki/docs via kb_search. Alexey S study, Oct 2026: `tree docs` beat skills on every project in Claude and Codex, gap grows with codebase, Claude +30% tokens on docs. Claude Code 2.1.326 source: skill listing budget = context × 4 chars × 0.01 (8,000 chars at 200k), per-description cap 1,536, knobs SLASH_COMMAND_TOOL_CHAR_BUDGET / skillListingBudgetFraction. Measured here 17.11: 95 of 156 skills listed by bare name, 47 of 67 solo:*. Rule: knowledge → doc tree; procedures with scripts → skills; route by hook. 16 of 64 solo skills invoked in 30 days; `skillOverrides` (on | name-only | user-invocable-only | off) works for own skills only, NOT third-party plugin skills (measured 2.1.326; retracted claim); plugin lever = SKILL.md disable-model-invocation or skillListingBudgetFraction (set 0.02)"
 cover: https://rustman.org/covers/skills-vs-doc-tree.webp
 ---
 
@@ -27,6 +27,20 @@ He does not use skills at all, and organizes his company-brain workspaces the sa
 ([[company-brain]]).
 
 ## Rule
+
+**Place each piece by what triggers it**, so it loads when it is needed and costs nothing otherwise
+(measured 09.12.2026, Claude Code 2.1.340):
+
+| Trigger | Where it lives | How it loads |
+|---|---|---|
+| Every session needs it | `CLAUDE.md`, a few lines | always |
+| Working on certain files | `.claude/rules/<x>.md` with `paths:` globs | when a matching file is read; verified absent before and present after |
+| A procedure with scripts | a skill and its `references/` | when the skill is invoked |
+| Using one tool | that MCP server's own instructions | with the server |
+| Facts, history, measurements | wiki or `docs/`, linked by name | found by `kb_search` (solograph indexes `docs/`; verified on the first try) |
+
+A bare "see docs/x.md" link alone is the weakest of these: nothing guarantees it is read. Pair it with
+one of the loaders above.
 
 - **Knowledge goes in the doc tree.** Facts about a project, decisions, how a subsystem works:
   documents with descriptive names, reachable from `CLAUDE.md` or a generated index
