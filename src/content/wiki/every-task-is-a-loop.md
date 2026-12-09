@@ -79,6 +79,18 @@ the good loop kept moving its own ruler.
 8. **The loop improves the loop, on a schedule.** Changes to an evaluator or to the loop itself
    wait for a weekly turn; daily turns spend their change on the product.
 
+## First turns, same night
+
+- **The derived roadmap** (life2film `scripts/roadmap.py`, terms by share of the loss with the
+  bets under each) showed the 4th-largest term holding 12 open bets while the 3rd, 5th and 6th
+  held none. The loop had been picking by habit. Retention, the 3rd, got its own loop the same hour.
+- **A reverted harness experiment.** Shelving 24 third-party skills with zero calls in 30 days moved
+  the preamble by 43 tokens out of 67,900: noise. The skill list is capped by a character budget,
+  so the cost of unused skills is selection quality, not tokens. Reverted and logged; the meter
+  itself became the median of three runs first, because one run read 57.5k against 68k.
+- **A gate that blocked on prose** got its evaluator: the knowledge-base repo now declares its own
+  check (frontmatter, links, catalog drift; 0.35 s), proven by a page built to fail.
+
 ## Exceptions
 
 UI layout, exploratory spikes and copy have no honest number; they ship on review. A metric too
