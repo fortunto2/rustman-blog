@@ -3,6 +3,7 @@ type: concept
 title: "How my agent stack fits together: harness, memory, brain, swarm"
 description: "The map of the system I run my work through: a harness that steers and checks Claude Code, a registry of open topics, solograph as the memory any agent searches, a brain that agents write back to and a nightly loop reads, swarm for many coding agents behind a test gate, and an always-on box; what each piece owns, how a topic id links them, and the reading order of the series."
 created: 2026-11-18
+updated: 2026-12-10
 tags: [agents, harness, claude-code, codex, agent-memory, company-brain, swarm, solograph, registry, architecture, series]
 publish: true
 feed: true
@@ -89,6 +90,27 @@ its message. Each kind of state has exactly one owner:
 that name it. Why not one database: it would need migrations in three languages, and the
 line between my client work and my own would turn from separate files into a row filter.
 
+## December: what joins them for me
+
+The shared key links the machines to each other. What was missing was the join for the person:
+on 9 December I still read five places to learn what waited on me (the standup's chase list, the
+6-crm todo, the digest's "Needs you", swarm tasks that need a hand, handoffs in the brain). Three
+changes on 10 December, borrowed from Rinat Abdullin and Andrej Karpathy:
+
+- **One queue of asks.** Every source is an adapter that returns one `Ask` (what, why, when,
+  source id); the standup opens with them sorted overdue, today, by date. Registry, todo,
+  digest and brain merge into 90 asks; `solo standup` went from 174 lines to 110, `solo inbox`
+  from 148 to 56. Rinat's version is a butler agent called Bunter; mine is a table.
+- **Executable specs.** A topic's log is already an event journal, so registry behaviour is
+  written as Given events / When command / Then events: 36 specs replaced 14 subprocess tests
+  (11.5 s to 1.1 s), and six rules broken on purpose turned six specs red.
+- **One metric for the harness itself.** `harness/bin/preamble` counts the tokens a fresh session
+  spends before my first word: 67.2k headless (core 36.9k, MCP servers 15.9k, the project 14.4k).
+  The Sunday retro runs Karpathy's autoresearch loop on it: one change, measure, keep it only if
+  the number fell and the guards stayed green, otherwise revert. Every scheduled agent's method
+  lives in a versioned program file and its Orca prompt is one line pointing there; a check fails
+  when a method creeps back into a prompt (one had drifted and was missing two rules).
+
 ## A day in the system
 
 ```mermaid
@@ -100,7 +122,7 @@ sequenceDiagram
   participant SW as swarm
   N->>N: 07:00 digest of every repo's commits
   N->>N: brain nightly: re-asked searches, misses, stuck tasks
-  N->>Me: 07:30 standup: what is open, whose move
+  N->>Me: 07:30 standup: one queue of asks, sorted by date
   Me->>S: start work
   S->>SG: brain_start: the map + tonight's state
   S->>SG: search sessions and the wiki before answering
