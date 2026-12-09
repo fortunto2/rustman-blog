@@ -70,6 +70,7 @@ The method behind them is [[harness-engineering-summary]].
 - [[sgr-deep-dive]]: schema-guided reasoning, schemas as the interface between the LLM and code
 - [[effect-ts-for-agents]]: when a typed effect system pays for itself in an agent pipeline
 - [[github-top-100-agentic-shift]]: every repo under 18 months old in GitHub's top 100 is harness tooling
+- [[every-task-is-a-loop]]: autoresearch for everyday dev work, measured over 98 repos and 6,171 sessions: three real loops moved, the rest shipped on claims
 - [[math-autoresearch-competitions]]: agents on open math problems: where problems live, a Tao table entry and an EinsteinArena #1, one number + exact verifier
 
 Tools and frameworks other people built for the same problems: [[agent-landscape]].
