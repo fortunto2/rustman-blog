@@ -41,6 +41,7 @@ The method behind them is [[harness-engineering-summary]].
 - [[writing-claude-md]]: how to write instruction files, and what did not work
 - [[skills-standard]]: the SKILL.md format 20+ agents now share
 - [[skills-vs-doc-tree]]: a plain tree of well-named documents beat skills in a small study, and Claude Code lists most of my skills by bare name
+- [[rent-the-harness-own-the-memory]]: Rinat Abdullin's setup against a month of my sessions: 82k tokens before the first answer, compaction did not hurt, what changed
 - [[agent-patterns-stream2]]: skills load lazily, MCPs eagerly, and four other patterns
 - [[claude-5-5-effort-and-cost]]: effort from xhigh to high, always-loaded rules from 37.7 KB to 16 KB
 - [[claude-model-choice-guide-nov-2026]]: Anthropic's 9 Nov 2026 model-choice guide read against a Claude Code setup: effort before model, Haiku 5.5 for subagents

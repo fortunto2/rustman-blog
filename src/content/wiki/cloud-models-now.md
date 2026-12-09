@@ -3,7 +3,7 @@ type: catalog
 title: "Hosted models I use now: one current pick per job"
 description: "Which API and subscription models do which job in my agent work today, rewritten in place when a pick changes; dated comparisons link here when they expire."
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 expires: 2027-03-06
 tags: [llm, models, agents, cost, catalog]
 publish: true
@@ -40,6 +40,18 @@ model names in them age, the shape of the rule lasts longer.
 | Date | Was | Now | Why |
 |---|---|---|---|
 | 18.06.2026 | Gemini CLI on a personal account | `agy` | Google stopped serving personal accounts in Gemini CLI |
+
+## Candidates
+
+Reported by Rinat Abdullin's agentic benchmark (BitGN trajectories, t.me/llm_under_hood, Jul-Dec 2026); not tried here.
+
+| Seen | Model | Why it may matter | Source |
+|---|---|---|---|
+| 29.09.2026 | GPT-6.1 Sol (low reasoning) | Same quality as 6.0 high, cheaper; low reasoning scored best with SGR. Our second opinion is still GPT-5.5 | post 951 |
+| 20.07.2026 | Kimi K3 (open weights, 2.8T) | First open model at the top: ~GPT-5.5 Pro quality, ~15x cheaper | posts 911, 946 |
+| 01.12.2026 | Amazon Ergo (open, 1.1T/55B, 1M ctx) | Second-best open model on agent tasks, $1/$3 per 1M on OpenRouter, ZDR | post 1005 |
+| 23.07.2026 | gpt-oss-120b / gemma-4-31b on Cerebras | Speed frontier for near-realtime agents; Cerebras quantizes, behaviour differs a little | posts 912, 914 |
+| 29.09.2026 | Claude Sonnet/Opus 5.5 | Most fatal refusals in his set (Opus 5.5 26th); worth an eval before Claude goes into a product loop | posts 946, 951 |
 
 ## How this page is kept
 
