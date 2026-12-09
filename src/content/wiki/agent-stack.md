@@ -104,6 +104,11 @@ changes on 10 December, borrowed from Rinat Abdullin and Andrej Karpathy:
 - **Executable specs.** A topic's log is already an event journal, so registry behaviour is
   written as Given events / When command / Then events: 36 specs replaced 14 subprocess tests
   (11.5 s to 1.1 s), and six rules broken on purpose turned six specs red.
+- **A plan that closes itself.** A session's plan is the items of one topic; at the end of a turn
+  the agent gets back the items it opened and has to close them, re-plan them or say whom they
+  wait on. Items quiet for 21 days become one question in the queue, and on my side they drop
+  after 45. An item without a next step is refused: events go to the log. Measured before: 982
+  open items in the client profile, median age 40 days; 202 in mine.
 - **One metric for the harness itself.** `harness/bin/preamble` counts the tokens a fresh session
   spends before my first word: 67.2k headless (core 36.9k, MCP servers 15.9k, the project 14.4k).
   The Sunday retro runs Karpathy's autoresearch loop on it: one change, measure, keep it only if
