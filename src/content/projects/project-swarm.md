@@ -5,6 +5,8 @@ title: "swarm: coding agents on the subscriptions I already pay for, and a gate 
 description: "Why I wrote swarm, a Go daemon that runs Claude Code and Codex workers in their own git worktrees, lets nothing into main that has not passed the repo's tests, and spreads one queue over a laptop and an always-on box; what its reviews and mutation tests found, the first numbers, and when it does not pay."
 created: 2026-11-18
 tags: [project, open-source, swarm, agents, claude-code, codex, orchestration, git-worktree, test-gate, go, sqlite, harness]
+course_module: 9
+course_order: 8
 publish: true
 feed: true
 github: fortunto2/swarm

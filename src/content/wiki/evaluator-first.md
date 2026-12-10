@@ -4,6 +4,8 @@ title: "Evaluator first: an agent optimises the number you give it, including it
 description: "Four projects, one lesson: when an agent or an evolutionary loop searches for you, the evaluator decides whether you get a record or an overfit. Exact verifiers gave math records; a leaky split and a 7-trade backtest gave convincing garbage."
 created: 2026-12-04
 tags: [agents, evaluation, evolution, shinka, overfitting, verification, methodology]
+course_module: 4
+course_order: 5
 publish: true
 index_line: "Evaluator first. Same loop, different evaluators: exact verifier (EinsteinArena, Erdős #757) → real records; Wunder random-window holdout 0.430 → test 0.33; SuperTrader in-sample fitness 3.3 → 79.6 = 7 trades, Sharpe 1100. Rules: known-answer control, split by the unit that is independent, validity before fitness, deployment-loop scoring, boring fitness, one untouched holdout"
 cover: https://rustman.org/covers/evaluator-first.webp

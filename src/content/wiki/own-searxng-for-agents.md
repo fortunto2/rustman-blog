@@ -16,6 +16,8 @@ index_line: "Post, 3 mermaid diagrams + glossary: self-hosted web search for age
 cover: https://rustman.org/covers/own-searxng-for-agents.webp
 ---
 
+> Update, Dec 2026: since 23 Nov the built-in WebSearch is my primary search and SearXNG the secondary one for engine-specific queries; since 27 Nov my instance runs on a home server under runc, Docker on the Mac is the fallback. Current pick: [[agent-stack-now]].
+
 # Your own SearXNG as web search for AI agents
 
 ## The short version

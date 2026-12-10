@@ -22,7 +22,7 @@ cover: https://rustman.org/covers/agent-practices-now.webp
 and wants it to do more work with less supervision. **What it is:** the one page that says what to
 build and in which order. The deep pages it links hold the measurements; this page holds the method,
 and it is kept current by the same loops it describes. Rewritten in place: a practice we drop moves
-to "Replaced" with the date and the reason, so this page never needs an archive. Tools are on
+to "Evolution" with the date and the reason, so this page never needs an archive. Tools are on
 [[agent-stack-now]], models on [[cloud-models-now]].
 
 The three ideas underneath:
@@ -62,6 +62,11 @@ before your first word) falls. We measured 82k median, cut to ~67k by moving rul
 for some files into path-scoped rules and by stripping tool servers from headless runs (3.6k a run).
 See [[context-engineering]], [[rent-the-harness-own-the-memory]].
 
+**How I do it:** every scheduled job is an Orca automation whose prompt points at a program in
+`harness/automations/` (a check fails when a method lives only in the prompt); skills come from the
+[[project-solo-factory]] plugin, symlinked to its repo so an edit is live next session. Preamble levers
+and headless flags: see "Official docs" below.
+
 ### 2. Sensors and a Stop gate
 
 **What:** a syntax check on every edit (under a second) and an end-of-turn gate that runs lint, types
@@ -73,6 +78,11 @@ lowest layer that holds it: test, then hook, then path rule, then skill, then on
 **Works when:** a planted defect is caught. Ours caught 11 of 24, so green means "passed", not
 "correct"; an agent writing to its own evaluator is reported. See [[agent-mistake-fix-harness]],
 [[self-improving-harness]], [[harness-engineering-summary]].
+
+**How I do it:** Claude Code hooks ([hooks docs](https://code.claude.com/docs/en/hooks)): a syntax
+sensor on edit, the Stop gate runs the project's `.solo-verify`, a Stop hook hands each of my
+corrections to the agent as a lesson (wiki-learn, [[wiki-feedback-loop]]), and a guard refuses
+irreversible commands.
 
 ### 3. A registry with whose move it is
 
@@ -86,6 +96,10 @@ the human, and his own items drop after 45 days.
 **Works when:** open items stop piling up. Before the self-closing rules a client registry had 982 open
 items with a median age of 40 days; a 24-hour run took our stale list from 82 to 40. See
 [[harness-registry]], [[every-task-is-a-loop]].
+
+**How I do it:** harness-core, a Python core with the `solo` CLI (`solo task item <topic> "..." --next
+"..."`, `solo standup`, `solo task stale --json`); a SessionStart hook puts the brief into every
+session. The registry refuses a near-duplicate item and an item written in another language than English.
 
 ### 4. One memory layer any harness plugs into
 
@@ -102,6 +116,11 @@ the map tool read in 3%, so reads are the number to raise. Rinat swapped Claude 
 when one refused: the memory did not care. See [[company-brain]], [[project-solograph]],
 [[wiki-feedback-loop]].
 
+**How I do it:** [[project-solograph]], one Rust binary over SQLite FTS5 (notes, wiki, every past
+session, symbols across all repos) served as MCP tools and CLI commands; `capture` writes the brain's
+inbox, `brain_start` is the map ([[company-brain]]). Codex and other shells reach the same memory, so
+swapping the model does not lose it.
+
 ### 5. Every multi-attempt task is a loop
 
 **What:** before the first change, name the metric, the evaluator command (fixed for the run) and the
@@ -115,6 +134,11 @@ goes, not a document written once.
 measured both before and after; 668 of 1,027 Stop-gate blocks were "no evaluator exists". Exact
 evaluators give records, leaky ones give convincing garbage. See [[every-task-is-a-loop]],
 [[evaluator-first]], [[tdd-inside-the-agent-loop]].
+
+**How I do it:** the rule lives in the solo-factory principle `autoresearch-loop.md`; Life2Film's
+feedback loop (a loss built from installs, retention and failures; every change is a bet with a read
+date) is the reference implementation. A batch of test-gated tasks can go to [[project-swarm]], whose
+gate, not the worker, decides what merges.
 
 ### 6. The hourly run: fresh sessions, one goal per tick
 
@@ -136,6 +160,12 @@ finished" (no `.tick-done` since the last go).
 10-11 Dec 2026: 22 ticks, 55 attempts, 47 improved their number, 52 kept, 29 program ideas, about
 0.3% of a weekly subscription per tick.
 
+**How I do it:** an hourly Orca automation (`harness/automations/run.md`, precheck `run-precheck`) on
+the Mac, after a 24-hour trial; a long parallel task gets its own Orca worktree. Before this the
+always-on box ran ticks with `claude -p --resume` ([[agent-harness-and-always-on-gnome]]); it still
+hosts the research queue. Codex is the backup runtime, reached through swarm on the same
+subscription.
+
 ### 7. Last act: END.md, and closing the tabs
 
 **What:** every scheduled job ends the same way: each thing that waits on the human becomes a registry
@@ -148,6 +178,10 @@ fallback for a run that died before its last act.
 
 **Works when:** nothing the human needs lives only on a screen, and he never clears tabs by hand.
 
+**How I do it:** `harness/automations/END.md`, pointed at by all 13 Orca automations; `run-tidy`
+(called from the precheck every hour) closes finished tabs through the Orca CLI and copies each
+tab's last 300 lines to `runs/closed-tabs/` first.
+
 ### 8. Outcomes before output
 
 **What:** code numbers (lines, seconds, stale counts) are proxies. A tick reads the product bets whose
@@ -159,6 +193,11 @@ bet; money and new accounts stay human.
 
 **Works when:** moves get explained. The first analytics pass found 22 moves and explained 21.
 See [[every-task-is-a-loop]].
+
+**How I do it:** [[superduper-analytics]], our own cookieless analytics on Cloudflare (PostHog
+dropped), plus store reports through `asc`; a daily analytics loop keeps the bets
+(`hypotheses.jsonl`, read in a session through solograph `hypotheses`), and the analytics-dig skill
+is the recipe the 4th tick follows.
 
 ### 9. Weekly Dream and weekly retro
 
@@ -181,6 +220,11 @@ the improve queue (it must not grow week over week), and one autoresearch experi
 
 See [[agent-workflows-verify-dream-limits]], [[self-improving-harness]].
 
+**How I do it:** two Orca automations on Sunday, `dream.md` (18:00) and `retro.md` (19:00), each a program
+file; Dream runs the `solo:dream` workflow and writes `harness/mirror/dream-<date>.md`, the retro
+measures with `harness/bin/preamble --quick` and drains `solo improve`. A personal weekly mirror,
+separate from both, carries energy and rhythm.
+
 ### 10. Entropy down, and the human's attention as the bottleneck
 
 **Entropy rules:** one fact, one place (a value lives in one file, copies are checked); one name per
@@ -194,6 +238,9 @@ built, not before). So: at most 5 open items from a run wait on the human; at 5 
 reversible part and works on its own items. One morning digest from the ledger replaces per-event
 pings: what moved, which bets were read, and his open items with one action each.
 
+**How I do it:** the entropy rules sit in my global CLAUDE.md and the run program checks them per
+tick (net lines beside every ledger line); the digest goes through my own Telegram bot.
+
 ## Start in one afternoon
 
 1. **`run.md`**: the queue to read, one goal per tick, the ledger line to write, and "append one
@@ -204,23 +251,44 @@ pings: what moved, which bets were read, and his open items with one action each
 Everything else on this page grew out of what the ticks proposed. Add a block when a ledger line shows
 the need, not before.
 
-## Replaced
+## Evolution: what we tried, dropped, and what replaced it
 
-| Replaced on | Practice | Why | Now |
+One place for the history of this page: a practice we drop moves here with the date and the reason.
+Dates are commits or the "Replaced" rows of the other `*-now` pages.
+
+| Date | Was | Now | Why |
 |---|---|---|---|
-| 2026-12-09 | A cross-project evolution log of defects | logged the same defect 4-7 times, nobody applied it; not written since April | the improve queue, drained weekly by the retro |
-| 2026-12-10 | A separate weekly mirror loop | duplicated Dream's third pass | Dream; energy and rhythm stay in a personal review |
-| 2026-12-10 | Long single sessions ("work 10 hours") | 63% of human sessions compact and lose the thread | hourly fresh sessions on one program |
-| 2026-12-10 | Plans written once as documents | tasks opened and never closed | the plan is a registry topic that closes itself |
-| 2026-12-10 | One 25-minute attempt per tick | finished early without moving anything | 45-minute ticks with a goal that a number moves |
-| 2026-12-10 | Pings per event | the human became the queue | one morning digest, max 5 waiting |
-| 2026-12-10 | Results only on the agent's screen | lost when tabs were closed | END.md: registry + jsonl line |
-| 2026-12-11 | Pages that restated the rules | readers met two versions | this page; deep pages keep the measurements |
+| 2026-02 | solograph as a code graph (FalkorDB, Cypher) plus embeddings over notes | (see 2026-10-26, 2026-10-27) | the first memory, built 7-8 Feb |
+| 2026-10-26 | vector search over notes and sessions | BM25 over SQLite FTS5, with RU/EN aliases | the vector index found 0 of 39 known sessions in its top 5; FTS5 found 32 |
+| 2026-10-26 | PostHog | own cookieless analytics ([[superduper-analytics]]) | our own stack became the default (commit of 26 Oct) |
+| 2026-10-27 | call graph in solograph (781k edges) | Grep inside a repo, solograph's symbol index across repos | agents asked it nothing structural in four months: 5 calls |
+| 2026-11-23 | self-hosted SearXNG as the primary web search | built-in WebSearch, SearXNG for engine-specific queries | owner's call; SearXNG kept where it is better |
+| 2026-12-06 | the STREAM decision prompt and four principle files nobody re-read | one principles card, each rule with its check | the files were unread; a card is read weekly |
+| 2026-12-09 | a cross-project evolution log of defects | the improve queue, drained weekly by the retro; per-run ledgers | it logged the same defect 4-7 times and was not written after April |
+| 2026-12-09 | Dream's third pass on energy and rhythm | the personal weekly mirror | Dream stays about memory and method |
+| 2026-12-10 | long single sessions ("work 10 hours") | hourly fresh sessions on one program (Orca automations) | 63% of human sessions compacted and lost the thread |
+| 2026-12-10 | plans written once as documents | a registry topic that closes itself (`--next` required, 21-day nudge, 45-day drop) | items opened and never closed: 982 open, median 40 days |
+| 2026-12-10 | one 25-minute attempt per tick | 45-minute ticks with a goal that a number moves | ticks ended early without moving anything |
+| 2026-12-10 | a ping per event, results only on the agent's screen | END.md (registry + one jsonl line), one morning digest, at most 5 items waiting | the human had become the queue; closed tabs lost findings |
+| 2026-12-11 | wiki pages that restated the harness rules | this page; deep pages keep the measurements | readers met two versions |
+
+## Official docs this is built on
+
+| Source | What we took from it |
+|---|---|
+| [Claude Managed Agents: Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) | a dream reads a memory store plus up to 100 sessions and writes a new, reorganized store; we kept the method, not the API |
+| [Dreaming cookbook](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) | Dream Pass 0: one cheap-model analyzer per session, one organizer, contradictions kept on both sides, a run that fails if a transcript was missed |
+| [Claude Code hooks](https://code.claude.com/docs/en/hooks) | SessionStart with `source=compact` reaches the model; PreCompact output only steers the summary; Stop hooks as the gate |
+| [Claude Code environment variables](https://code.claude.com/docs/en/env-vars) | preamble levers: `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH`, `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) | `disableBundledSkills`, `skillListingMaxDescChars`: what the skills list costs before the first word |
+| [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) | headless runs: `--strict-mcp-config`, `--tools`, `--disallowedTools` (3.6k tokens saved a run without MCP servers) |
+| [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | each session starts from a progress file, a feature list and git; the ledger and registry play those roles here |
+| [Karpathy's autoresearch](https://github.com/karpathy/autoresearch) | a program file, a fixed time budget per experiment, keep or revert by one number, a results log |
 
 ## How this page is kept
 
 - Weekly, Dream's methodology pass reconciles this page with the live programs and the week's ledger
-  and retro numbers: drift fixed, numbers updated, a dropped practice moved to "Replaced".
+  and retro numbers: drift fixed, numbers updated, a dropped practice moved to "Evolution".
 - A program change that changes the method updates this page in the same commit.
 - `expires` is checked by `scripts/wiki_expiry.py --check`; red means rewrite in place, then move
   `updated` and `expires`.

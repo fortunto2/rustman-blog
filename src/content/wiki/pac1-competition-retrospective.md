@@ -21,7 +21,7 @@ I scored 17 out of 104. Here's how I got there and why I'm happy about it.
 
 [BitGN PAC1](https://bitgn.com/challenge/PAC) is an agent benchmark. Your AI agent connects via API to a virtual workspace -- emails, invoices, contacts, OTP verifications, social engineering attacks -- and completes tasks. 104 tasks, scored automatically. No hand-holding.
 
-I also organized a [physical hub event in Gazipasa](https://bitgn.com/h/hub-Tuz3bqmpZPuaFfVU) for it. 14 hours. The competition started, and I found myself simultaneously explaining to people what agents are, how the competition works, and -- with one hand -- frantically throwing submissions at the leaderboard while begging Claude to figure things out.
+I also organized a physical hub event in Gazipasa (its BitGN hub page is gone, checked 11 Dec 2026) for it. 14 hours. The competition started, and I found myself simultaneously explaining to people what agents are, how the competition works, and -- with one hand -- frantically throwing submissions at the leaderboard while begging Claude to figure things out.
 
 Not the ideal competitive setup.
 
@@ -336,7 +336,7 @@ I sat down on Saturday and Sunday and actually fixed things.
 |--------|---------------------|----------------------|-------|
 | Model | GPT-5.4 | GPT-5.4 | same |
 | Parallelism | -104 | 104 | same |
-| Score | [17/104 → 16.3%](https://eu.bitgn.com/runs/run-22J8DDkgwCuT9GeGCXRk8WPHw) | **74/104 → 71.2%** | **+4.4x** |
+| Score | 17/104 → 16.3% (run page gone, checked 11 Dec 2026) | **74/104 → 71.2%** | **+4.4x** |
 | Sum trial times | 396 min (23,806s) | **155 min (9,326s)** | **-61%** |
 | Avg time/task | 229s | **90s** | **-61%** |
 | Avg steps/task | 185.8 | **43.6** | **-76%** |

@@ -5,6 +5,8 @@ description: "A November 2026 framework paper says agent harnesses should diagno
 created: 2026-11-19
 updated: 2026-12-09
 tags: [harness, agents, self-improvement, sensors, verification, stopping, evals]
+course_module: 2
+course_order: 10
 publish: true
 feed: true
 source_url: "https://arxiv.org/abs/2611.22299 ; https://arxiv.org/abs/2611.22901 ; https://arxiv.org/abs/2611.23216"
@@ -105,7 +107,7 @@ I checked these in the files, not from memory.
 | `solo improve` queue | The weekly retro does what is reversible and under an hour, declines the stale, and the queue must not grow week over week | weekly |
 | Session retro | The agent: corrections per 100 messages and preamble tokens against the baseline, and whether each repeated correction has a fixing commit | weekly |
 | `solo:dream` | The agent applies the fixes that survive an attack, after a backup; merges and CLAUDE.md edits stay proposals | weekly |
-| Mirror | Retired 2026-12-10: merged into Dream; the current loops are listed in [[agent-practices-now]] | - |
+| Mirror | Nobody: a report to me, energy and rhythm included since dream's third pass moved there (9 Dec); the current loops are listed in [[agent-practices-now]] | weekly |
 | Brain nightly | Writes one inbox note, nothing else | nightly |
 | Rules, hooks, sensors | The agent, in an interactive session, committed to main | when needed |
 
