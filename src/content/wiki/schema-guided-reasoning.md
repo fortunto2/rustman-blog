@@ -48,8 +48,11 @@ same gaps came up in every one. None of them is about the model:
 | Domain words and column names the model does not know, retyped into prompts | Generate the domain description from the code's own types into the prompt. One source of truth: rename a field once |
 | The router's decision not stored; the classifier checked only by unit tests on mocks | Log every step's input and output. You cannot improve a step you cannot see |
 | No eval set ("evals take too much time and API money") | Twenty real examples with the expected answer per step is enough to start; run them on every prompt change. Anonymize production samples first. An LLM judge for free text, exact match for fields |
+| Customer and counterparty names sent to the model as they are | Send ids or placeholders ("company 1"), keep the mapping and any step that needs the real data in your own code or a local model, restore names after the answer. Check what your provider logs and where it stores it |
+| "Is the eval set something the agent should see?" | No: it is an exam, kept outside the prompt. It grows from real bug reports; one JSON object per line (JSONL) keeps it diffable as it grows. Cheaper models for the easy cases keep a full run affordable |
 | "The agent says our architecture is strong" | An agent reviewing its own design is not a measurement. The eval set is |
 | "The business wants a helper that can do everything" | A company agent needs boundaries: per-user permissions on its tools, request logging, limits, and a check for unusual requests (someone exporting everything). Write the attack cases into the eval set too |
+| "How does the bot remember the conversation?" | It does not: the model is stateless. Your code stores each user's history and sends it again with every request; a provider's session feature only does the same on its side. Trim or summarize old turns, or cost grows with every message |
 | "Is my bot an agent or a toy?" | An LLM call inside your own `if/else` is a workflow, and that is often the right thing for a business: you keep control. Move to an agent loop (the model picks the next tool until done) only where the steps cannot be fixed in advance |
 
 Language does not matter: typed classes in Java, interfaces in TypeScript and Pydantic models in

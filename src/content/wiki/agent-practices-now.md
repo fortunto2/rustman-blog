@@ -302,5 +302,6 @@ Dates are commits or the "Replaced" rows of the other `*-now` pages.
 The method was assembled over November-December 2026 from two months of measured agent work
 ([[every-task-is-a-loop]]), six months of Rinat Abdullin's channel ([[rent-the-harness-own-the-memory]]),
 a self-improving-harness paper mapped onto our loops ([[self-improving-harness]]), and the first
-24-hour autonomous run (10-11 Dec 2026). How the pieces are wired in our own stack:
+24-hour autonomous run (10-11 Dec 2026: 21 of 23 hourly ticks moved their number, 56 of 60 attempts kept,
+~0.33% of a laptop week per tick, so the permanent loop runs every 2 hours). How the pieces are wired in our own stack:
 [[agent-stack]].
