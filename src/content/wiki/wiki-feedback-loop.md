@@ -5,9 +5,9 @@ description: How corrections and unanswered questions flow back into the wiki, b
 index_line: "Two files close the raw→wiki loop: `_gaps.md` (questions /wiki-query answered from <2 pages, most-asked first) and `_pending-*.md` (corrections from a session, reviewed before landing, `learned_from: <session-id>`). Borrowed from PromptQL's 'wants to learn' + 'AI flags gaps'; heuristic scanner measured 28 candidates/108 sessions"
 created: 2026-10-07
 tags: [wiki, memory, harness, agents, context-engineering]
+course_module: 2
+course_order: 5
 learned_from: 7d5bb78e-28d5-4bbc-8632-3f8ad5cb16b1
-course_module: 3
-course_order: 4
 publish: true
 cover: https://rustman.org/covers/wiki-feedback-loop.webp
 ---

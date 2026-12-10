@@ -5,8 +5,6 @@ title: "Agent mistake → fix the harness, not the prompt"
 created: 2026-04-07
 updated: 2026-10-27
 tags: [harness, agents, methodology, debugging]
-course_module: 2
-course_order: 5
 publish: true
 source_path: "1-methodology/harness-engineering.md"
 index_line: "Core harness loop: agent mistake → fix CLAUDE.md/linter/test. Ratchet effect, mistakes happen once"

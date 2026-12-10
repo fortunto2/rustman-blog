@@ -6,7 +6,7 @@ created: 2026-12-11
 updated: 2026-12-11
 expires: 2027-03-11
 tags: [harness, agents, autoresearch, memory, methodology, workflow, claude-code, catalog]
-course_module: 9
+course_module: 1
 course_order: 1
 publish: true
 cover_number: "47 of 55"

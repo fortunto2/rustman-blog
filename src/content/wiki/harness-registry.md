@@ -4,8 +4,8 @@ title: "The registry: one file per open topic, and a core that two profiles shar
 description: "How my agent harness remembers what is open: a JSON file per topic with whose move it is and the next step, a standup that orders them, health checks with a cadence, jobs with evidence, and hooks that put the brief into every Claude Code session; one identity-free Python core serving a personal and a client profile."
 created: 2026-11-18
 tags: [agents, harness, registry, claude-code, standup, hooks, harness-core, task-management, series]
-course_module: 9
-course_order: 7
+course_module: 3
+course_order: 3
 publish: true
 feed: true
 learned_from: "harness-core README, models.py and cli/ (task, standup, systems, jobs, improve), hook.py, the personal profile's harness/README and skills (solo-tasks, solo-standup, solo-inbox), measurements on 18.11.2026"

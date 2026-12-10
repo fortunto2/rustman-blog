@@ -5,7 +5,7 @@ title: "SGR — schemas first, logic second, UI last"
 created: 2026-04-07
 updated: 2026-10-27
 tags: [sgr, schemas, ddd, pydantic, zod, methodology, rust]
-course_module: 6
+course_module: 5
 course_order: 2
 publish: true
 source_path: "1-methodology/dev-principles.md"

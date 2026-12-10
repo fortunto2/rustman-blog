@@ -5,9 +5,9 @@ description: "How a solo founder with a dozen sites and apps measures all of the
 index_line: "superduper-analytics, replaced PostHog 2026-10-26. One Worker ingest for web + iOS + Android, Analytics Engine (raw 90 days) + daily D1 rollup. Web id = salted SHA-256(IP+UA+UTC day), dies at midnight; apps send an install-scoped UUID → App Store label 'Not Linked to You'. Installs attributed per source by App Store `ct` / Play `referrer`, never per person. Sampling → `sum(_sample_interval)`; ~3% beacon loss → % gaps are noise, multiples are findings. Revenue only from store reports. Registry: 17 live sites, 15 iOS + 1 Android"
 created: 2026-10-27
 tags: [analytics, privacy, cloudflare, attribution, ios, android, web, metrics]
+course_module: 6
+course_order: 1
 learned_from: "https://github.com/fortunto2/superduper-analytics"
-course_module: 7
-course_order: 2
 publish: true
 cover: https://rustman.org/covers/superduper-analytics.webp
 ---

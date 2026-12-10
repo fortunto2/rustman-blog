@@ -5,8 +5,8 @@ description: "4 memory types, 3 operational loops, 5 systems compared. From dict
 created: 2026-04-09
 updated: 2026-11-19
 tags: [agents, memory, architecture, methodology, rag, context-engineering]
-course_module: 3
-course_order: 1
+course_module: 2
+course_order: 2
 publish: true
 source_path: "1-methodology/agent-memory-architecture.md"
 feed: true

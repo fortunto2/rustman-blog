@@ -5,8 +5,6 @@ title: "rust-code — AI terminal coding agent in Rust"
 created: 2026-03-15
 tags: [project, open-source, rust, agents, tui, mcp]
 project_type: library
-course_module: 8
-course_order: 7
 publish: true
 source_url: "https://github.com/fortunto2/rust-code"
 crate: sgr-agent

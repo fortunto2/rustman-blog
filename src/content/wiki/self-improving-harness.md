@@ -5,8 +5,8 @@ description: "A November 2026 framework paper says agent harnesses should diagno
 created: 2026-11-19
 updated: 2026-12-09
 tags: [harness, agents, self-improvement, sensors, verification, stopping, evals]
-course_module: 2
-course_order: 10
+course_module: 3
+course_order: 4
 publish: true
 feed: true
 source_url: "https://arxiv.org/abs/2611.22299 ; https://arxiv.org/abs/2611.22901 ; https://arxiv.org/abs/2611.23216"

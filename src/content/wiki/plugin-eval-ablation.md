@@ -5,8 +5,8 @@ description: "claude plugin eval runs every case twice, with the plugin and with
 created: 2026-09-12
 updated: 2026-10-27
 tags: [evals, claude-code, plugins, skills, harness, measurement, methodology]
-course_module: 4
-course_order: 2
+course_module: 3
+course_order: 8
 publish: true
 source_url: "https://code.claude.com/docs/en/plugin-evals"
 index_line: "claude plugin eval (CC 2.1.269): --ablation with-without runs each case with and without the plugin and reports the delta. Absolute score measures the model, delta measures your skill. `tool_used: Skill` is a with-only indicator, kept out of the score: fired-but-useless and useful-but-never-fired are different bugs. 3 runs/case, haiku judge, threshold 1.0, --max-cost-usd, HTML report"

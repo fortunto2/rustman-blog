@@ -7,8 +7,6 @@ expires: 2027-05-04
 superseded_by: agent-stack-now
 updated: 2026-11-05
 tags: [searxng, web-search, mcp, claude-code, docker, self-hosting, cloudflare, agents]
-course_module: 3
-course_order: 8
 publish: true
 feed: true
 github: fortunto2/searxng-docker-tavily-adapter

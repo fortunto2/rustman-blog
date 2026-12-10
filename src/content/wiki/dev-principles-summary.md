@@ -5,7 +5,7 @@ title: "Universal Development Principles — every project, any stack"
 created: 2026-04-07
 updated: 2026-10-27
 tags: [dev-principles, tdd, ddd, solid, clean-arch, sgr, agents, methodology]
-course_module: 6
+course_module: 5
 course_order: 1
 publish: true
 source_path: "1-methodology/dev-principles.md"
@@ -25,7 +25,7 @@ cover: https://rustman.org/covers/dev-principles-summary.webp
 
 **Memory hierarchy:** user → rules → auto-memory → project chain. Keep CLAUDE.md under ~200 lines: a map, not an encyclopedia. The author cut always-loaded rules from 37.7 KB to 16 KB ([[claude-5-5-effort-and-cost]]). Conditional rules with `paths:` for domain content.
 
-**Shared infra:** Supabase Auth (all platforms), Stripe/StoreKit/Play Billing, Resend + React Email, Zod/Pydantic validation at boundaries.
+**Shared infra:** Supabase Auth (all platforms), Stripe/StoreKit/Play Billing, email through our own Mailroom on Cloudflare and Amazon SES ([[self-hosted-email-on-mailroom]]), Zod/Pydantic validation at boundaries.
 
 **Code quality:** Astral toolchain (ruff + ty + uv) for Python, ESLint + Prettier for TS, pre-commit mandatory, autofix by default.
 

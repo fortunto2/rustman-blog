@@ -5,8 +5,6 @@ title: "solo-factory — Claude Code plugin for solopreneurs"
 created: 2026-02-01
 tags: [project, open-source, claude-code, plugins, skills, agents]
 project_type: tool
-course_module: 2
-course_order: 9
 publish: true
 source_url: "https://github.com/fortunto2/solo-factory"
 github: fortunto2/solo-factory

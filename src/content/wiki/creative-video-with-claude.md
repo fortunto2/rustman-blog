@@ -5,7 +5,7 @@ title: "Edit video with an AI assistant: a day of footage to a film"
 description: "How I cut nine days in Chicago into films by talking to Claude: the app analyses every clip and finds the beat, the assistant builds the cut, I keep the creative calls. Free desktop app, setup for non-programmers."
 created: 2026-10-18
 tags: [creative, video, montage, guide]
-course_module: 7
+course_module: 6
 course_order: 5
 publish: true
 listed_on: [life2film]

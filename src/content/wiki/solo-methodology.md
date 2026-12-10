@@ -39,6 +39,7 @@ AI-driven solo development — how one person ships products using LLM agents, h
 - [[antifragile-life-design]] — Barbell for solo: 90% consulting + 10% products
 - [[one-pain-one-feature-launch]] — Ship one thing in days, not platforms in months
 - [[portfolio-approach]] — Multiple small bets, not one big bet
+- [[principles-card]] — a few principles, each with its check; four questions before a product or money call (replaced the STREAM prompt, 2026-12-06)
 
 ### Knowledge Graphs & Memory
 - [[context-graphs-summary]] — Context graphs: agent decision trajectories as compounding asset

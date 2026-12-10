@@ -4,8 +4,6 @@ title: "What I changed in my Claude Code setup after the Opus 5.5 and Sonnet 5.5
 description: "Anthropic's September 2026 claude.dev posts on effort, cost and evals, read against a real setup: effort dropped from xhigh to high, always-loaded rules cut from 37.7 KB to 16 KB, subagents moved to Sonnet 5.5."
 created: 2026-09-30
 tags: [claude-code, effort, cost, context-engineering, harness, evals]
-course_module: 2
-course_order: 7
 publish: true
 index_line: "Opus/Sonnet 5.5 field notes: effort is a verification dial, every CLAUDE.md line is resent per turn, rules 37.7→16 KB, build-eval/hillclimb"
 feed: true

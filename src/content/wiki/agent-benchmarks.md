@@ -5,8 +5,8 @@ description: "Catalog of coding agent benchmarks: SWE-bench, PinchBench, PAC-1, 
 created: 2026-04-09
 expires: 2027-01-06
 tags: [agents, benchmarks, evaluation, methodology, tools]
-course_module: 4
-course_order: 1
+course_module: 3
+course_order: 7
 publish: true
 index_line: "Coding agent benchmarks: SWE-bench, PinchBench, PAC-1 (we took part, Apr 2026), LongMemEval. What they test, what they miss"
 cover: https://rustman.org/covers/agent-benchmarks.webp

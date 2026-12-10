@@ -4,8 +4,8 @@ title: "Every task is a loop: what two months of my agent work say about autores
 description: "I measured 98 repos and 6,171 Claude Code sessions to see how my work actually runs. Only three places run as a real loop with a fixed evaluator, and those are the ones that moved. The rest ship on a claim, plans never close, and the evaluator itself moves. What changes when every multi-attempt task gets a metric, a fixed evaluator, a ledger and an entropy budget."
 created: 2026-12-10
 tags: [agents, autoresearch, evaluation, harness, methodology, registry, claude-code, entropy]
-course_module: 9
-course_order: 4
+course_module: 3
+course_order: 1
 publish: true
 feed: true
 cover_number: "34%"

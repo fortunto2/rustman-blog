@@ -5,8 +5,6 @@ title: "Life2Film — turn everyday moments into meaningful montages"
 created: 2014-01-01
 tags: [creative, project, ios, life2film, video, ai, montage, flagship, rust, wasm]
 project_type: app
-course_module: 8
-course_order: 2
 publish: true
 source_url: "https://life2film.com"
 index_line: "Life2Film: the original dream (2014), video montage with on-device AI; iOS live since 13 Aug 2026, Studio for Mac 0.4 (agent-first editor), the one product I work on since 14 Nov 2026; Rust core 18 crates"

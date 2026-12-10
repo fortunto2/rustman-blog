@@ -4,8 +4,8 @@ title: "Writing effective CLAUDE.md files"
 description: "Patterns for writing agent instruction files. Karpathy's 4 principles (197k stars, #24 all-time), our hierarchical approach, what works, what doesn't. Quality Gate, progressive disclosure, refs over inline."
 created: 2026-04-14
 tags: [agents, context-engineering, methodology, claude-code]
-course_module: 2
-course_order: 4
+course_module: 1
+course_order: 3
 publish: true
 index_line: "How to write effective CLAUDE.md: Karpathy 4 principles (197k stars, #24 all-time on GitHub), hierarchical approach, Quality Gate, drift detection, what works and what doesn't"
 cover: https://rustman.org/covers/writing-claude-md.webp

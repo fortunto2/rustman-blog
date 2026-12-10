@@ -6,8 +6,8 @@ created: 2026-12-06
 updated: 2026-12-06
 expires: 2027-03-06
 tags: [agents, tools, claude-code, catalog, infrastructure]
-course_module: 9
-course_order: 2
+course_module: 1
+course_order: 7
 publish: true
 index_line: "LIVING page, rewritten in place (review by expires): agent tool per job. Runtime Claude Code (+ Codex); parallel sessions Orca worktrees; memory/search over own work solograph (Rust, SQLite FTS5, no vectors since 26.10.2026); web search built-in WebSearch, SearXNG secondary; real Chrome chrome-devtools-mcp, throwaway Playwright, reusable scripts Webwright; GPU Kaggle T4, CPU Vast.ai; infra Cloudflare via wrangler; analytics superduper-analytics (not PostHog)"
 cover: https://rustman.org/covers/agent-stack-now.webp

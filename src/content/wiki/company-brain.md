@@ -4,8 +4,8 @@ title: "Company Brain: one memory any agent can plug into, and how to build one 
 description: "What a company brain is in practice, from YC's AI-native company talk and Rinat Abdullin's BitGN Brain swarm experiment, which mechanics carry it, what broke when 30 agents shared one, and how I am building mine out of a Karpathy-style wiki, a session index, a task registry and an always-on agent box."
 created: 2026-11-17
 tags: [company-brain, agents, memory, progressive-disclosure, code-mode, swarm, self-improving-loops, harness, ai-native]
-course_module: 9
-course_order: 6
+course_module: 2
+course_order: 3
 publish: true
 feed: true
 source_url: "https://t.me/llm_under_hood/980"

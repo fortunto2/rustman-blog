@@ -5,7 +5,7 @@ title: "Infrastructure: Cloudflare by default, exceptions by name"
 created: 2026-04-07
 updated: 2026-10-27
 tags: [infra, cloudflare, wrangler, workers, d1, serverless, deployment]
-course_module: 6
+course_module: 5
 course_order: 6
 publish: true
 source_path: "1-methodology/infra-prd.md"

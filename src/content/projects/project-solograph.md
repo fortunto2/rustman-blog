@@ -5,9 +5,9 @@ title: "solograph — portfolio index and agent memory over SQLite"
 created: 2026-02-07
 updated: 2026-12-04
 tags: [project, open-source, mcp, fts5, sqlite, tree-sitter, rust, agent-memory, company-brain]
+course_module: 2
+course_order: 4
 project_type: tool
-course_module: 3
-course_order: 5
 publish: true
 source_url: "https://github.com/fortunto2/solograph"
 pypi: solograph

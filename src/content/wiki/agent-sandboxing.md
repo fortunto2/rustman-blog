@@ -5,8 +5,8 @@ title: "Agent sandboxing — safe LLM agent execution on Mac"
 created: 2026-02-11
 updated: 2026-10-27
 tags: [agents, security, sandbox, vm, macos, privacy, isolation]
-course_module: 2
-course_order: 6
+course_module: 1
+course_order: 5
 publish: true
 source_path: "1-methodology/agent-sandboxing.md"
 index_line: "Safe LLM agent execution via lightweight VMs. Lima on macOS, project-scoped mounts"

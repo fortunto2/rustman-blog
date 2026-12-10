@@ -5,8 +5,6 @@ title: "SuperDuperAI — the company behind the products"
 created: 2024-01-01
 tags: [project, company, superduperai, turkey, usa, portfolio]
 project_type: product
-course_module: 8
-course_order: 1
 publish: true
 index_line: "SuperDuperAI: the company, portfolio vehicle, Turkey + USA, consulting + products barbell; focus since 14 Nov 2026: Life2Film (iOS live, Studio for Mac, films cut with an agent); how products are made (harness, validation, promotion); other products, several parked; open-source portfolio incl. solograph (Rust) and swarm (Go)"
 cover: https://rustman.org/covers/project-superduperai.webp

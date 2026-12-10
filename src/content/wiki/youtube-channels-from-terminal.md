@@ -4,7 +4,7 @@ title: "YouTube channels from the terminal: upload and manage with the Data API"
 description: "How to upload to and manage several YouTube channels from a script with the YouTube Data API v3: Desktop OAuth client, one token per channel, the 10,000-unit daily quota, private-by-default uploads, and the 7-day token trap."
 created: 2026-11-07
 tags: [youtube, cli, oauth, api, video, agents]
-course_module: 7
+course_module: 6
 course_order: 3
 publish: true
 learned_from: "session 2026-11-07, OAuth Testing to Production; yt_upload.py and the youtube-publish skill"

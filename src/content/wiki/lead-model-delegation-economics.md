@@ -6,8 +6,6 @@ created: 2026-10-27
 expires: 2027-04-27
 superseded_by: cloud-models-now
 tags: [agents, delegation, subagents, cost, routing, prompt-caching, cheap-models]
-course_module: 3
-course_order: 9
 publish: true
 source_url: "https://cognition.com/blog/making-fable-cheaper-than-opus"
 learned_from: "https://cognition.com/blog/making-fable-cheaper-than-opus ; https://factory.com/news/model-routing-belongs-in-the-harness"

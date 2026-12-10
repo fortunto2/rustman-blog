@@ -4,10 +4,10 @@ title: "SEO CLI — all search engine data in one terminal"
 description: "Unified CLI for SEO: Google Search Console, GA4, Cloudflare, Bing, IndexNow. Launch, audit, monitor, reindex, plus agent-readiness and who actually visited: 23 commands, one config, all sites."
 created: 2026-03-01
 tags: [project, open-source, python, cli, seo, analytics]
+course_module: 6
+course_order: 2
 project_type: tool
 updated: 2026-10-27
-course_module: 7
-course_order: 1
 publish: true
 source_url: "https://github.com/fortunto2/seo-cli"
 pypi: seo-cli
