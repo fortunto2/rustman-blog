@@ -94,3 +94,17 @@ pre.mermaid svg { max-width: 100%; height: auto; }
 .ab-play { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border: 1px solid var(--color-accent); color: var(--color-accent); background: transparent; cursor: pointer; }
 .ab-seek { flex: 1; min-width: 0; accent-color: var(--color-accent); }
 .ab-time { width: 3rem; text-align: right; color: var(--color-fg-muted); }
+
+/* Diagram roles (wiki rule "Diagrams"): a node takes :::key, :::store, :::human, :::out or :::muted.
+   key = the thing the diagram is about; store = memory, files, data; human = where a person acts;
+   out = a result that leaves the system; muted = retired or optional. Tokens only. */
+pre.mermaid { background: transparent; border: 0; text-align: center; }
+pre.mermaid .node.key :is(rect, polygon, circle, path) { stroke: var(--color-accent) !important; stroke-width: 2px !important; }
+pre.mermaid .node.key .nodeLabel { color: var(--color-accent) !important; font-weight: 600; }
+pre.mermaid .node.store :is(rect, polygon, circle, path) { fill: var(--color-ok-surface) !important; stroke: var(--color-ok) !important; }
+pre.mermaid .node.human :is(rect, polygon, circle, path) { fill: var(--color-warn-surface) !important; stroke: var(--color-warn) !important; }
+pre.mermaid .node.out :is(rect, polygon, circle, path) { stroke: var(--color-fg) !important; stroke-width: 1.5px !important; }
+pre.mermaid .node.muted :is(rect, polygon, circle, path) { stroke-dasharray: 4 3 !important; }
+pre.mermaid .node.muted .nodeLabel { color: var(--color-fg-muted) !important; }
+pre.mermaid .cluster-label .nodeLabel { color: var(--color-fg-muted) !important; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem; }
+
