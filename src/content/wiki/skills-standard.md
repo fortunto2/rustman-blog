@@ -3,7 +3,7 @@ type: concept
 title: "SKILL.md standard — model-invoked capabilities for AI agents"
 description: "Open standard for packaging reusable agent capabilities. Anthropic shipped Dec 2025, OpenAI Codex CLI adopted it, and 20+ agents now consume the same SKILL.md format. Explains model-invoked vs slash commands, frontmatter, install paths, and the skills.sh marketplace (91K+ skills, top one at 1.5M installs)."
 created: 2026-05-13
-updated: 2026-11-12
+updated: 2026-12-11
 tags: [skills, claude-code, codex, standards, anthropic, openai, marketplace, agents]
 course_module: 1
 course_order: 6
@@ -137,6 +137,28 @@ From writing 74 skills in [[project-solo-factory]]:
 - **Steps in the body, references in siblings.** SKILL.md should be readable in one screen. Long checklists, code samples, schemas → separate files referenced by relative path.
 - **Test by invocation.** Run the skill from a clean session; if the agent doesn't pick it up from your description, the description is wrong, not the agent. With many skills, also check that the description survives the listing budget, or add a routing hook.
 - **Version via git.** The standard doesn't help you here; commit your skills, tag releases, document breaking changes in the skill body.
+
+## What a team new to skills gets wrong
+
+From a month of sessions with developers and analysts writing their first skills (May 2026):
+
+- **"Why a skill, if the agent can already do it?"** A skill is not a new ability, it is a fixed way
+  to do a thing you repeat: the same steps, checks and output format every time, for anyone on the
+  team who runs it. Done once: a note in a doc. Done every week, or by several people: a skill.
+- **"What should I wrap?"** Start from a task you explained to the agent twice: a release checklist,
+  a spec template, "how our API is called", "which UI components exist". Scripts go inside the skill
+  folder, so the procedure and its tools travel together.
+- **Keep team skills in the repository**, not in the home folder. A skill in `~/` is unversioned and
+  stays on one laptop; one student lost a good one that way.
+- **A factory of role skills does not hand work over by itself.** The first instinct was ten skills
+  named analyst, designer, developer, reviewer, chained in one window and expected to pass work along.
+  The agent skipped the analyst and the reviewer ("the task is simple"). In one window every skill
+  shares one context; a skill is a procedure, not a colleague. What worked: a linear chain of four or
+  five steps, each writing a file the next one reads (spec, plan, code, review), a separate session or
+  subagent where a clean context matters, and a human who starts each step until the chain is stable.
+  Deterministic routing belongs in a script, not in a prompt.
+- **Codex calls a skill with `$name`** (Claude Code with `/name`), and installs one from a repository
+  with its built-in skill installer; restart the agent after adding one.
 
 ## Related
 

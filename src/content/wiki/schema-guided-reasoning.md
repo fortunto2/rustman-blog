@@ -3,7 +3,7 @@ type: concept
 description: "Schema-Guided Reasoning (SGR): all projects built from schemas to logic, not the other way around. Schemas are the contract between AI agent, business logic,..."
 title: "SGR — schemas first, logic second, UI last"
 created: 2026-04-07
-updated: 2026-10-27
+updated: 2026-12-11
 tags: [sgr, schemas, ddd, pydantic, zod, methodology, rust]
 course_module: 5
 course_order: 2
@@ -35,6 +35,25 @@ By stack: Pydantic (Python), Zod (TypeScript), SwiftData @Model (iOS), data clas
 **Skill:** `/sgr` in [solo-factory](https://github.com/fortunto2/solo-factory) — design and implement SGR pipelines (NextStep agent loop, analysis cascade, tool dispatch). 4 reference files incl. working 304-line demo.
 
 **Libraries:** [sgr-agent](https://github.com/fortunto2/rust-code) crate v0.7 (Rust core for SGR agents), [sgr-agent-core](https://github.com/vamplabAI/sgr-agent-core) (Python, 1K+ stars), [openai-oxide](https://github.com/fortunto2/openai-oxide) (typed Rust client).
+
+## Your first business agent: what a team new to agents missed
+
+Reviewing internal chat bots that developers had already built before a course (May 2026), the
+same gaps came up in every one. None of them is about the model:
+
+| Gap we found | Fix |
+|---|---|
+| A JSON reply described in the prompt, parsed by hand | Turn on structured output with the schema; then the prompt does not need to describe the format at all |
+| Tools routed by the model writing a tool name in text, then `if/else` in code | Native function calling: tools declared as JSON schemas, the model picks one and fills typed arguments. Faster, cache-friendly, and the provider validates the shape |
+| Domain words and column names the model does not know, retyped into prompts | Generate the domain description from the code's own types into the prompt. One source of truth: rename a field once |
+| The router's decision not stored; the classifier checked only by unit tests on mocks | Log every step's input and output. You cannot improve a step you cannot see |
+| No eval set ("evals take too much time and API money") | Twenty real examples with the expected answer per step is enough to start; run them on every prompt change. Anonymize production samples first. An LLM judge for free text, exact match for fields |
+| "The agent says our architecture is strong" | An agent reviewing its own design is not a measurement. The eval set is |
+| "The business wants a helper that can do everything" | A company agent needs boundaries: per-user permissions on its tools, request logging, limits, and a check for unusual requests (someone exporting everything). Write the attack cases into the eval set too |
+| "Is my bot an agent or a toy?" | An LLM call inside your own `if/else` is a workflow, and that is often the right thing for a business: you keep control. Move to an agent loop (the model picks the next tool until done) only where the steps cannot be fixed in advance |
+
+Language does not matter: typed classes in Java, interfaces in TypeScript and Pydantic models in
+Python are the same idea. What matters is that the schema is enforced at the boundary, not hoped for.
 
 ## What others found since (Oct-Nov 2026)
 
