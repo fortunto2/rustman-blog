@@ -4,12 +4,16 @@ description: "Principles for fighting AI agent degradation. The agent tends to d
 title: "Agent self-discipline — drift detector and complexity thresholds"
 created: 2026-04-07
 updated: 2026-10-27
+status: superseded
+superseded_by: agent-practices-now
 tags: [agents, discipline, drift, complexity, harness, methodology]
 publish: true
 source_path: "1-methodology/dev-principles.md"
 index_line: "Drift detector (5 anti-patterns), complexity thresholds (150/1000/40k/15), evolution = commit"
 cover: https://rustman.org/covers/agent-self-discipline.webp
 ---
+
+> Superseded by [[agent-practices-now]] on 2026-12-11 (block 10, entropy and drift). Kept for its links and the Oct 2026 findings.
 
 Principles for fighting AI agent degradation. The agent tends to drift into comfortable but unproductive patterns. Two mechanisms fight this:
 

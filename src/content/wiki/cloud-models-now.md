@@ -6,6 +6,8 @@ created: 2026-12-06
 updated: 2026-12-09
 expires: 2027-03-06
 tags: [llm, models, agents, cost, catalog]
+course_module: 9
+course_order: 3
 publish: true
 index_line: "LIVING page, rewritten in place (review by expires): hosted model per job. Lead agent Claude Opus 5.5; subagents and 'haiku' slot Sonnet 5.5 (env override); Fable 5.2 for the hardest work, paused for cost since 02.12.2026; GPT-5.5 via ChatGPT subscription (Codex OAuth proxy); Gemini via agy CLI; voice out Cartesia sonic-3.6 optional. Prices and free tiers: llm-providers-credits"
 cover: https://rustman.org/covers/cloud-models-now.webp

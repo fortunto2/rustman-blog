@@ -16,6 +16,8 @@ what it reads before it acts, what checks it after, what it remembers, and what 
 to a cheaper model. These pages are the measured part of that, most of them from my own setup.
 The method behind them is [[harness-engineering-summary]].
 
+**Start with [[agent-practices-now]]:** the one instruction for building a harness and workflow, ten building blocks in order, each with the command to start and the number that says it works. The pages below hold the measurements.
+
 ## The harness
 
 - [[agent-stack-now]]: the tools the agents use today, one pick per job (living page)

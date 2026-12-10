@@ -4,6 +4,8 @@ title: "Rent the harness, own the memory: Rinat Abdullin's setup against mine, m
 description: "Six months of Rinat Abdullin's channel (Jun-Dec 2026) read against a month of my own agent sessions: what he does, what I already have, what the numbers say about my harness, and what changed the same day."
 created: 2026-12-09
 tags: [harness, agents, progressive-disclosure, executable-specs, context-engineering, company-brain]
+course_module: 9
+course_order: 5
 publish: true
 learned_from: "t.me/llm_under_hood posts 857-1011 (142 posts, 2026-06-01..12-08); session review of 3325 transcripts, 9 Nov-9 Dec 2026 (harness/metrics)"
 cover_number: "82k"

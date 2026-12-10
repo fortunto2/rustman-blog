@@ -12,6 +12,8 @@ index_line: "Series entry, Nov 2026: how the pieces fit. Harness (feedforward: C
 cover: https://rustman.org/covers/agent-stack.webp
 ---
 
+> The method on its own, without our wiring: [[agent-practices-now]] (ten building blocks in the order to add them). This page is how they fit together in our stack.
+
 # How my agent stack fits together
 
 This is the entry to a short series. Each piece has its own post; this one is the map: what

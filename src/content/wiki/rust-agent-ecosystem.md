@@ -13,7 +13,7 @@ cover: https://rustman.org/covers/rust-agent-ecosystem.webp
 
 AI agents are mostly Python. But a growing cluster of projects builds them in Rust, trading ecosystem size for performance, safety, and small binaries. Here's who does it and how.
 
-Source: [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97) (OpenClaw ecosystem daily report, 2026-03-26).
+Source: [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97) (repo 404 since Nov 2026; OpenClaw ecosystem daily report, 2026-03-26).
 
 ## The landscape
 
@@ -71,7 +71,7 @@ The gap in our stack: no multi-channel (Telegram, Discord). No sandboxing. No de
 
 ## Links
 
-- [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97) -- source comparison
+- [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97) -- source comparison (repo 404 since Nov 2026)
 - [[moltis-rust-agent]] -- our Moltis contributions
 - [[agent-toolkit-landscape]] -- broader agent ecosystem (Python + Rust + JS)
 - [[hermes-agent]] -- top Python agent for comparison (76k stars)

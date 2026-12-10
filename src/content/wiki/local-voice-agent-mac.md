@@ -19,7 +19,7 @@ cover: https://rustman.org/covers/local-voice-agent-mac.webp
 ## The short version
 
 Two skills in [solo-factory](https://github.com/fortunto2/solo-factory), both running on an
-Apple-silicon Mac through [mlx-audio](https://github.com/Blaizzy/mlx-audio), with no text, voice
+Apple-silicon Mac through [mlx-audio](https://github.com/Neywa-Labs/mlx-audio), with no text, voice
 or recording leaving the machine:
 
 - **`solo:tts`** turns text into speech in a cloned voice. A 25-second clip is enough; the clone

@@ -113,7 +113,7 @@ SO-101 arm mirrored the simulation live, and the README reports a policy trained
 up a Lego tree on a real SO-100. The pipeline lives on the `photo2grasp` branch (39 commits; `main`
 has 2).
 
-**[BrainSync](https://github.com/1thing2say/BrainSync).** A brain-computer interface for people who
+**[BrainSync](https://github.com/1thing2say/BrainSync) (archived by Nov 2026).** A brain-computer interface for people who
 cannot speak, inspired by a team member's grandmother with Parkinson's. Squares flicker at 11 to 17
 Hz, an 8-channel dry EEG headset picks up the frequency the user is looking at, and a training-free
 decoder chooses. Claude writes three reply options in the user's voice; a second look confirms and

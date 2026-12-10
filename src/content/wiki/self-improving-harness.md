@@ -105,7 +105,7 @@ I checked these in the files, not from memory.
 | `solo improve` queue | The weekly retro does what is reversible and under an hour, declines the stale, and the queue must not grow week over week | weekly |
 | Session retro | The agent: corrections per 100 messages and preamble tokens against the baseline, and whether each repeated correction has a fixing commit | weekly |
 | `solo:dream` | The agent applies the fixes that survive an attack, after a backup; merges and CLAUDE.md edits stay proposals | weekly |
-| Mirror | Nobody: a report to me, energy and rhythm included since dream's third pass moved there | weekly |
+| Mirror | Retired 2026-12-10: merged into Dream; the current loops are listed in [[agent-practices-now]] | - |
 | Brain nightly | Writes one inbox note, nothing else | nightly |
 | Rules, hooks, sensors | The agent, in an interactive session, committed to main | when needed |
 

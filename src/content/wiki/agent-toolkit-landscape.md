@@ -43,10 +43,10 @@ Discover, install, and share agent skills. The npm/crates.io of agent capabiliti
 
 | Platform | Skills | Install | Platforms | Key Feature |
 |----------|--------|---------|-----------|-------------|
-| [skills.sh](https://skills.sh/) | 90K+ installs | `npx skills add owner/repo` | 20+ agents (Claude Code, Copilot, Cursor, Windsurf, Gemini...) | Open ecosystem, leaderboard, audited skills |
+| [skills.sh](https://skills.sh/) | see [[skills-standard]] | `npx skills add owner/repo` | 20+ agents (Claude Code, Copilot, Cursor, Windsurf, Gemini...) | Open ecosystem, leaderboard, audited skills |
 | [SkillsMP](https://skillsmp.com/) | 700K+ indexed | Browse + manual install | Claude Code, Codex CLI, ChatGPT | Community directory, aggregates from GitHub |
 
-**skills.sh** — open ecosystem for reusable agent skills. `npx skills add` installs to any of 20+ agents. Leaderboard tracks installs (top skill: 731K installs). Categories: dev (React, Next.js, Postgres), cloud (Azure, Firebase), marketing (SEO, copywriting), productivity (browser automation, docs).
+**skills.sh**: open marketplace for reusable agent skills, `npx skills add` installs into 20+ agents. Install counts and categories live in one place: [[skills-standard]] (section "skills.sh — The Marketplace").
 
 **SkillsMP** — community directory indexing 700K+ skills from GitHub. Uses the open SKILL.md standard (Anthropic, Dec 2025; adopted by OpenAI for Codex CLI). Filters low-quality repos (min 2 stars), scans for quality. Independent project, not official.
 
@@ -225,7 +225,7 @@ Infrastructure for building custom agents. Maximum flexibility, maximum setup co
 |------|-------|----------|-------------|
 | [LangGraph](https://github.com/langchain-ai/langgraph) | — | Python/JS | Graph-based execution, state management |
 | [CrewAI](https://github.com/crewAIInc/crewAI) | — | Python | Role-based multi-agent teams |
-| [AutoGen](https://github.com/microsoft/autogen) | — | Python | Multi-agent conversations |
+| [AutoGen](https://github.com/microsoft/autogen) | — | Python | Multi-agent conversations (archived, Dec 2026) |
 | [Claude Agent SDK](https://docs.anthropic.com/en/docs/agents) | — | Python/TS | Official Anthropic agent toolkit |
 
 **When to use:** you're building a product that IS an agent system (not using agents to build a product).

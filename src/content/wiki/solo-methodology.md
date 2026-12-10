@@ -32,7 +32,7 @@ AI-driven solo development — how one person ships products using LLM agents, h
 - [[harness-engineering-summary]] — Harness engineering: agent mistake → fix harness, 3 components, 6 adoption steps
 - [[agent-mistake-fix-harness]] — Core loop: CLAUDE.md → linters → structural tests. Ratchet effect
 - [[context-engineering]] — Context as code: CLAUDE.md as TOC, progressive disclosure, dynamic context
-- [[agent-self-discipline]] — Drift detector, complexity thresholds, evolution = commit
+- [[agent-practices-now]] — the harness and workflow in ten blocks; drift and complexity limits are block 10 (was [[agent-self-discipline]])
 
 ### Principles & Frameworks
 - [[stream-six-layers]] — STREAM: principles as dependency graph, not flat list

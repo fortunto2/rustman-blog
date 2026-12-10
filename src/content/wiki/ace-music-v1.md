@@ -10,7 +10,7 @@ learned_from:
   - "https://artificialanalysis.ai/music/leaderboard/vocals"
   - "https://acemusic.ai/acemusic-v1/"
   - "https://acemusic.ai/pricing"
-  - "https://github.com/ace-step/ACE-Step-1.5"
+  - "https://github.com/ACE-Music/ACE-Step-1.5"
   - "https://huggingface.co/ACE-Step/Ace-Step1.5"
   - "https://alphasignal.ai/news/ace-studio-s-ace-music-v1-beats-suno-to-top-ai-music-leaderboard"
   - "Telegram channel digest, 12 Nov 2026 (second-hand, the starting claim)"

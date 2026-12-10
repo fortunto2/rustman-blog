@@ -121,7 +121,7 @@ See [[agent-mistake-fix-harness]] for the feedback loop: agent makes a mistake â
 
 - [Karpathy skills](https://github.com/multica-ai/andrej-karpathy-skills) -- 197k stars (#24 all-time), the baseline; repo moved from forrestchang/ to multica-ai/
 - [[context-engineering]] -- CLAUDE.md as code, progressive disclosure
-- [[agent-self-discipline]] -- drift detection, complexity thresholds
+- [[agent-practices-now]] -- drift detection and complexity thresholds (block 10)
 - [[agent-mistake-fix-harness]] -- the ratchet: mistake â†’ harness fix
 - [[claude-5-5-effort-and-cost]] -- the always-loaded rules measured and cut from 37.7 KB to 16 KB, effort dropped from xhigh to high
 - [[claude-code-anatomy]] -- CLAUDE.md is the root node of the seven-component architecture; paper measures what sits behind it (98.4% infra)
