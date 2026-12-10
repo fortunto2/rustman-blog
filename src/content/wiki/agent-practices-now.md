@@ -36,15 +36,19 @@ The three ideas underneath:
 
 ```mermaid
 flowchart LR
-    P["Program files<br/>(versioned prompts)"] --> T["Tick: fresh session<br/>45 min, one goal"]
-    T --> L["Ledger line<br/>before / after / kept"]
-    T --> R["Registry<br/>ball + next"]
-    T --> M["Memory layer<br/>capture, search"]
-    L --> I["ideas.jsonl<br/>one program edit"]
-    I --> P
-    M --> D["Weekly Dream<br/>sessions to memory"]
-    D --> M
-    L --> H["Morning digest<br/>to the human"]
+    P[/"📄 Program files<br/>versioned prompts"/]
+    T{{"⏱ Tick<br/>fresh session, 45 min"}}:::key
+    L[("📒 Ledger<br/>before · after · kept")]:::store
+    R[("📋 Registry<br/>ball + next")]:::store
+    M[("🧠 Memory<br/>capture · search")]:::store
+    I["💡 ideas.jsonl<br/>one program edit"]
+    D(["🌙 Weekly Dream"])
+    H(["☕ Morning digest"]):::human
+    P --> T
+    T --> L & R & M
+    L --> I -. next tick .-> P
+    M <--> D
+    L --> H
 ```
 
 ## Current practices, in the order to add them
