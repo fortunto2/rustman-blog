@@ -7,10 +7,9 @@ const MODULE_META: Record<number, { title: string; description: string; outcome:
   1: { title: 'Set Up the Harness', description: 'The environment the agent works in: how I run coding agents today, Claude Code from zero, context files, sensors and a stop gate, a sandbox, skills, and the current tools and models.', outcome: 'A repo where a turn cannot end red, one CLAUDE.md per layer, and one agent mistake turned into a check.' },
   2: { title: 'Memory and Context', description: 'Own the memory, rent the harness: what agents remember across sessions, one memory any agent can plug into, search over your own work, and corrections that flow back into the wiki.', outcome: 'One shared memory with capture and search that a second agent, or a second model, reads.' },
   3: { title: 'Loops and Measurement', description: 'Every task that takes more than one attempt is a loop: a metric, an evaluator you do not change mid-run, a ledger, keep or revert. Plus the plan that closes itself, a harness that improves itself, parallel agents behind a gate, and how to measure agents.', outcome: 'One loop with a baseline, a fixed evaluator and a ledger, and a number that moved.' },
-  4: { title: 'What to Build', description: 'Why build solo, a portfolio of small bets, the launch playbook from niche score to weekly kill / iterate / scale, and hackathons as the cheapest jury.', outcome: 'One niche scored, one launch test run, a go or kill decision with a date.' },
+  4: { title: 'What to Build', description: 'Why build solo, a portfolio of small bets, a principles card where every rule names its check and four questions precede a product or money call, and hackathons as the cheapest jury.', outcome: 'Your own card: a few principles, each with the check that keeps it, and one decision made with the four questions.' },
   5: { title: 'Build and Ship', description: 'How the projects get built: principles that hold across stacks, schemas first, a CLI mirror for every project, tests at agreed seams, privacy by design, one deploy target.', outcome: 'A project built and tested through its CLI, and deployed.' },
   6: { title: 'Promote and Measure', description: 'Getting the product seen and counted: your own cookieless analytics, search data in the terminal, YouTube from the terminal, one video shipped to four channels, editing video with an AI assistant.', outcome: 'Visitors counted without cookies, a site in the search data, one video published everywhere.' },
-  7: { title: 'Appendix: Case Studies', description: 'The company and its projects, the current focus first, with what each taught, including the ones that did not work and two agent competitions.', outcome: 'Your own project shipped end to end with the method.' },
 };
 
 // Build course from frontmatter course_module + course_order
@@ -41,6 +40,7 @@ const totalLessons = modules.reduce((acc, m) => acc + m.items.length, 0);
   <div class="mb-10">
     <h1 class="text-2xl font-bold mb-2 font-mono prompt">AI Solopreneur Engineer</h1>
     <p class="text-fg-muted mb-4">{modules.length} modules, {totalLessons} lessons. How I work with coding agents now, as one practice per lesson: set up the harness, give it a memory, run every task as a measured loop, then decide what to build, build it and promote it. Each lesson says what the practice is, why, the minimal setup to copy and how to tell it works; the first lesson is a living page, rewritten as the practice changes.</p>
+    <p class="text-sm text-fg-muted mb-1">Case studies, the projects built this way: <a href="/projects/" class="link-muted hover:underline">/projects</a>.</p>
     <p class="text-sm text-fg-muted">Powered by <a href="/projects/project-solo-factory/" class="link-muted hover:underline">solo-factory</a> — a Claude Code plugin that implements this methodology as executable skills.</p>
   </div>
 
