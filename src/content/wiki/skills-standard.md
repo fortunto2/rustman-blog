@@ -157,8 +157,6 @@ From a month of sessions with developers and analysts writing their first skills
   five steps, each writing a file the next one reads (spec, plan, code, review), a separate session or
   subagent where a clean context matters, and a human who starts each step until the chain is stable.
   Deterministic routing belongs in a script, not in a prompt.
-- **Codex calls a skill with `$name`** (Claude Code with `/name`), and installs one from a repository
-  with its built-in skill installer; restart the agent after adding one.
 
 ## Related
 

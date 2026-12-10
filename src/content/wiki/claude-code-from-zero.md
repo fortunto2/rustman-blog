@@ -138,25 +138,21 @@ The real difficulty is not getting the agent to do things, it is understanding w
 
 From a month of weekly sessions with a mixed team of developers and analysts meeting agents for the
 first time (about 190 questions and problems from the recordings). Most of them were about the
-*parts around* the agent, not the prompts. The same answers hold for Codex: the file is `AGENTS.md`
-and a skill is called with `$name`.
+*parts around* the agent, not the prompts. The answers hold for any coding agent.
 
 | They asked | Answer |
 |---|---|
-| CLAUDE.md or AGENTS.md? | The same file under two names: Claude Code reads the first, Codex and most others the second. Keep one and make the other a symlink (`ln -s AGENTS.md CLAUDE.md`), so a mixed team edits one truth. Let the agent write and update it; you review |
+| CLAUDE.md or AGENTS.md? | The same file under two names, each agent reads its own. Keep one and make the other a symlink (`ln -s AGENTS.md CLAUDE.md`), so a team on different agents edits one truth. Let the agent write and update it; you review |
 | "It burned my 5-hour limit in 30 minutes." | Every turn resends the whole conversation, so cost grows with what is already in it. The usual culprits are logs, API dumps and big files pasted into the chat, or an agent retrying in a loop. One task per chat, `/clear` between tasks, logs to a file the agent greps, research in a subagent that returns a summary |
 | Which folder did I start it in? | It matters: the agent loads the memory files of that folder and works inside it. Check with `pwd` before `claude`, or put the folder and branch into the status line |
 | Plan mode or just ask? | Plan mode explores and writes a plan without touching files; you correct the plan, which is cheap, instead of the code, which is not. Use it for anything bigger than a one-line fix. A plan saved to a file is a task contract a colleague can pick up |
 | Services in ten repositories: one context? | No monorepo needed to start. Open the agent in a parent folder that holds the repos, with one short map file there: what each service does, how they talk, where the API contracts are. The agent finds code with grep, so it needs maps, not everything at once |
 | MCP or a command-line tool? | Both give the agent tools. An MCP server's tool list sits in the context of every turn; a CLI plus a skill that says how to call it costs nothing until used. Prefer the CLI; take MCP when the vendor only ships that or a teammate must set it up in one line |
 | "Hook" means what? | Three different things. **Git pre-commit** (the `pre-commit` tool or git hooks) runs on every commit, for any agent or human: that is the guarantee, put lint, format, types and tests there. **Agent hooks** run on the agent's events (before a command, after an edit, end of turn): guidance while it works. **CI** checks again on the server. The same check in two places is not waste: pre-commit cannot be skipped by forgetting, the agent hook catches it minutes earlier |
-| It did more than I asked (ran everything, "fixed" other code). | Models differ in temperament. Add one line to your user-level file: "do only the task asked, then stop and report; list other problems, do not fix them" |
 | What is a worktree? | A second checkout of the same repository in another folder, on its own branch, so two tasks do not trample each other. It starts without installed dependencies (`node_modules`, venv): install them there. Good for writing code in parallel; merge or delete it when done |
 | Where do skills go? | In the repository (`.claude/skills/` or the folder your agent reads), so git versions them and the team shares them. The home folder is for personal ones; a skill left there stays on one laptop |
 | Skill, rule or CLAUDE.md? | CLAUDE.md and rules load always (a rule with `paths:` loads only once the agent reads a matching file, so it is missing from `/memory` until then). A skill loads when its description matches the task |
-| Russian or English? | Code, comments and the agent file in English; talk in the language you think in. Weak models lose more in other languages, current ones barely |
 | The business wants features, not a week of setup. | Do not ask for the week. Add one rule each time the agent fails, on real tasks, and show the numbers after a month: tasks closed, rework, review remarks |
-| "Frontend developers don't write tests." | The tests are for the agent: they are how you notice it quietly changed something. A smoke test and a few unit tests are enough to start |
 
 ## Glossary
 
