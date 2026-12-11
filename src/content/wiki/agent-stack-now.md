@@ -25,7 +25,7 @@ on [[cloud-models-now]] and [[local-models-now]].
 |---|---|---|
 | Agent runtime | Claude Code | skills from the solo-factory plugin, hooks run the checks |
 | Second runtime | Codex | reads the same skills through `~/.agents/skills` |
-| Parallel sessions | Orca worktrees | one worktree per long parallel task, its own `git status` |
+| Parallel sessions | Orca worktrees | one worktree per long parallel task, its own `git status`; a view over them all: [[orca-plugins]] |
 | Memory over my own work | solograph | one Rust binary: KB, past sessions, symbols, sources; SQLite FTS5 |
 | Web search | built-in WebSearch | primary |
 | Web search, engine-specific, page as markdown | self-hosted SearXNG | secondary, see [[own-searxng-for-agents]] |
