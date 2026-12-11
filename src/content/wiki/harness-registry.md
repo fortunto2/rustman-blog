@@ -73,6 +73,8 @@ flowchart LR
 
 **Chase** is first because each row there is one message to one person, built from the topic's `next`. An agent drafts it, and I send it. **Stalled** is my own backlog that went quiet: either a `next` is missing, so write one, or the topic should be dropped with a reason. The profile adds its own sections: the to-do lists of my business repo and the bottom line of last night's digest. A section that finds nothing prints nothing. Since November the skill that runs the standup also reads the brain's morning report when there is one ([[company-brain]]).
 
+Since December the same queue also sits in Orca's sidebar: a plugin draws the standup's top, the topic behind the tab I am in, and the run tabs automations left open, from one `director --json` call; it computes nothing itself ([[orca-plugins]], new and not yet broken in).
+
 The work-in-progress limit is 3 in my profile, and the standup says so when it is exceeded, because nothing moves when everything is open. An item with no `next` is a theme, not a task.
 
 ## Checks: the things that break while I am not looking

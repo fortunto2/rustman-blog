@@ -26,6 +26,8 @@ working?* Orca shows the parts (the tab list, the Automations page, the session 
 view from above. So I wrote one as a plugin: the **Director** panel. It took one evening and
 no server, because a plugin can run its own process next to Orca.
 
+The plugin is open source: [solo-factory/orca-plugins/director](https://github.com/fortunto2/solo-factory/tree/main/orca-plugins/director). Its README states the small CLI contract it reads, so any backend that prints those JSON shapes can drive it.
+
 The rule I kept: **the panel computes nothing.** Every number comes from my own CLI (`director --json`),
 which agents and cron jobs use too. The plugin only lays it out and wires the buttons. One fact,
 one place; see [[harness-registry]] for where those numbers come from.
