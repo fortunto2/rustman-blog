@@ -3,6 +3,7 @@ type: concept
 description: "Every project should have a CLI utility that mirrors the core business logic without UI. Not a separate tool — the same modules, different entry point."
 title: "CLI-first testing — every project gets a CLI mirror"
 created: 2026-04-07
+updated: 2026-12-11
 tags: [testing, cli, integration, tdd, methodology]
 course_module: 5
 course_order: 3
@@ -32,6 +33,8 @@ Rules:
 - CLI must work without LLM / without network (deterministic fallback)
 - `make integration` — mandatory Makefile target in every project
 - `/solo:scaffold` generates CLI stub, `/solo:build` uses `make integration` after pipeline tasks
+
+Example: solograph serves MCP and answers every read as a `--json` command from the same code.
 
 This is a forcing function for clean architecture: if your business logic can't run from a CLI, it's too coupled to the framework.
 

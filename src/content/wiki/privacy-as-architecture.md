@@ -3,6 +3,7 @@ type: concept
 description: "Key distinction from the manifesto: privacy is not a settings checkbox but an architectural decision made before the first line of code."
 title: "Privacy is architecture, not a feature"
 created: 2026-02-11
+updated: 2026-12-11
 tags: [privacy, architecture, manifesto, on-device]
 course_module: 5
 course_order: 5
@@ -16,11 +17,9 @@ Key distinction from the manifesto: privacy is not a settings checkbox but an **
 
 In practice: on-device processing, local storage, no accounts when possible. "If we can't see your data, we can't leak it, sell it, or be forced to hand it over."
 
-This isn't altruism — it's a **competitive advantage**. When Apple makes privacy a marketing moment and GDPR/CCPA tighten regulation, privacy-first architecture saves compliance costs and builds trust.
+It is also a **competitive advantage**, and for a solo founder with no compliance team the cheapest one: data that is not on the server needs no protecting.
 
-For a solo founder this is especially valuable: no legal department, no compliance team. If data isn't on the server — there's nothing to protect.
-
-Implementation: MLX embeddings (Apple Silicon, on-device), Supabase Auth + RLS (minimal cloud), [superduper-analytics](https://github.com/fortunto2/superduper-analytics) (self-hosted, cookieless analytics, no consent banner).
+Implementation (Dec 2026): models that run on the device (current picks: [[local-models-now]]), local search over your own data without sending it anywhere (SQLite FTS5, no cloud embeddings), Supabase Auth + RLS where a server is unavoidable, and [superduper-analytics](https://github.com/fortunto2/superduper-analytics) (self-hosted, cookieless, no consent banner).
 
 - [[manifest-summary]] — origin: manifesto principle #2
 - [[privacy-first]] — hub page for privacy-first architecture
