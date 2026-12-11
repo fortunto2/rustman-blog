@@ -1,6 +1,7 @@
 ---
 import EmailLink from '../components/EmailLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CodeBlock from 'superduper-site-kit/astro/CodeBlock.astro';
 import { SITE } from '../lib/config';
 ---
 
@@ -15,21 +16,21 @@ import { SITE } from '../lib/config';
 
     <h3>1. MCP server (connect once, search and read everything)</h3>
     <p>A remote MCP server at <code>https://rustman.org/mcp</code>: Streamable HTTP, no key, no account. Tools: <code>search</code> across every wiki page, post, project, stack and skill; <code>read</code>, any page as Markdown; <code>skill</code>, the full instructions of any Solo Factory skill; <code>contact</code>, to book a call. The main skills (research, validate, scaffold, plan, build, deploy, review, launch, diagnose, grill, humanize, transcribe, video-edit, seo-cli) are also prompts: in Claude Code they appear as commands such as <code>/mcp__rustman__plan</code>.</p>
-    <pre><code># Claude Code
+    <CodeBlock lang="bash" title="connect" placement="help-mcp" code={`# Claude Code
 claude mcp add --transport http rustman https://rustman.org/mcp
 
 # Claude Desktop, claude.ai, ChatGPT: add a custom connector with this URL
 https://rustman.org/mcp
 
 # Cursor and other clients (mcp.json)
-{"{"} "mcpServers": {"{"} "rustman": {"{"} "url": "https://rustman.org/mcp" {"}"} {"}"} {"}"}</code></pre>
+{ "mcpServers": { "rustman": { "url": "https://rustman.org/mcp" } } }`} />
     <p>Its card is at <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>.</p>
 
     <h3>2. Markdown, without parsing HTML</h3>
     <p>Every page answers <code>Accept: text/markdown</code> with its Markdown twin, and each twin also sits at the page address plus <code>.md</code>. The home page answers with llms.txt.</p>
-    <pre><code>curl -H "Accept: text/markdown" https://rustman.org/wiki/harness-engineering-summary/
+    <CodeBlock lang="bash" kind="command" placement="help-markdown" code={`curl -H "Accept: text/markdown" https://rustman.org/wiki/harness-engineering-summary/
 curl https://rustman.org/llms.txt         # every page: title, URL, description
-curl https://rustman.org/llms-full.txt    # every page in full</code></pre>
+curl https://rustman.org/llms-full.txt    # every page in full`} />
 
     <h3>3. Solo Factory skills</h3>
     <pre><code>npx skills add fortunto2/solo-factory/knowledge</code></pre>

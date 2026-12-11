@@ -1,7 +1,7 @@
 {
   "name": "rustman-blog",
   "version": "1.0.0",
-  "description": "Personal blog — build in public, knowledge sharing",
+  "description": "Personal blog \u2014 build in public, knowledge sharing",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -33,8 +33,6 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^6.1.4",
-    "highlight.js": "^11.11.1",
-    "markdown-it": "^14.1.1",
     "superduper-site-kit": "git+file:///Users/rustam/startups/shared/superduper-site-kit",
     "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools",
     "tailwindcss": "^4.3.5"
@@ -42,7 +40,6 @@
   "devDependencies": {
     "@pagefind/default-ui": "^1.5.0",
     "@resvg/resvg-js": "2.6.2",
-    "@types/markdown-it": "^14.1.2",
     "pagefind": "1.5.2",
     "satori": "0.12.2",
     "tsx": "^4.21.0",

@@ -4,7 +4,6 @@
    fonts, easing, utilities. This file sets the rustman brand on it. Rules: DESIGN.md. */
 @import "superduper-site-kit/design/theme.css";
 @plugin "@tailwindcss/typography";
-@import "highlight.js/styles/github-dark.css";
 
 /* Brand: the kit's rustman file (green on black in both schemes, square corners). Change the brand
    there, not here: the kit's gallery, Claude Design and this site read the same file. */
@@ -20,7 +19,7 @@ body { font-family: var(--font-sans); }
   a:hover { text-shadow: 0 0 8px var(--color-glow); }
   .card-glow:hover { border-color: var(--color-accent) !important; box-shadow: 0 0 12px var(--color-glow), inset 0 0 12px var(--color-glow); }
   /* Scanlines on code blocks */
-  pre code.hljs {
+  .code-block-pre {
     background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 65, 0.03) 2px, rgba(0, 255, 65, 0.03) 4px);
   }
   .section-badge { text-shadow: 0 0 6px var(--color-glow); }
@@ -35,7 +34,6 @@ body { font-family: var(--font-sans); }
   border: 1px solid var(--color-line);
   border-radius: 0;
 }
-.prose pre code.hljs { background: transparent; padding: 0; }
 .prose :where(code):not(:where(pre *))::before,
 .prose :where(code):not(:where(pre *))::after { content: none; }
 .prose :where(code):not(:where(pre *)) {
