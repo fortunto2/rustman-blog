@@ -72,3 +72,11 @@ when there is a block. Instagram trailers keep the radio: no monetisation there 
 Picture side: [[creative-video-agent-cut]]. Platforms: [[creative-video-shipping]]. Transcripts:
 [[creative-video-transcribe]]. The rules and ffmpeg recipes are in the `solo:video-edit` skill
 ([solo-factory](https://github.com/fortunto2/solo-factory)).
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Score with a hole, not ducking, where something plays live](https://superduperai.co/library/score-hole-where-live-sound-plays/)
+- [Strip other people's music before upload with Demucs and ffmpeg](https://superduperai.co/library/strip-other-peoples-music-demucs/)
+- [Level every chapter to -16 LUFS with ffmpeg loudnorm](https://superduperai.co/library/loudness-normalize-minus-16-lufs-ffmpeg/)

@@ -84,3 +84,11 @@ For contrast, [[filmcraft-agent-built-editor]] gives an agent 650 low-level edit
 loop gives it what is in the footage and lets it write the cut.
 
 Vizard's video agent runs the same loop on generated footage: an anchor shot checked first, the other shots in parallel, a cut, then a review of its own render ([[la-tech-week-video-agents-live-worlds-2026]]).
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [The critic pass: repeats and sagging scenes first, mid-word joins second](https://superduperai.co/library/critic-pass-two-passes/)
+- [Read the film as text before rendering: the last check that costs nothing](https://superduperai.co/library/read-the-film-as-text-before-rendering/)
+- [The cutaway rule: what is said, same place and time, never over moving lips](https://superduperai.co/library/cutaway-rule-same-place-same-time/)

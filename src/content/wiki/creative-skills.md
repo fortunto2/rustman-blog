@@ -79,3 +79,13 @@ A prompt is forgotten at the next session. A skill is loaded only when the task 
 in git, and its rules are dated, so the next agent knows which ones were paid for and when. The
 editing skill reached about 900 lines over one trip; the public version keeps the rules and drops
 my paths.
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Edit real footage into a film with the agent as the editor (/solo-video-edit)](https://superduperai.co/library/skill-video-edit/)
+- [Transcribe audio and video locally with word timings (/solo-transcribe)](https://superduperai.co/library/skill-transcribe/)
+- [Separate vocals, music and drums from a recording (/solo-stem-split)](https://superduperai.co/library/skill-stem-split/)
+- [Upload, title, chapter and track videos on a YouTube channel (/solo-youtube-channel)](https://superduperai.co/library/skill-youtube-channel/)
+- [Beat times and downbeats from a song in Node, with life2film-engine](https://superduperai.co/library/beat-times-and-downbeats-from-a-song-with-node/)

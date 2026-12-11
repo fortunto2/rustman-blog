@@ -192,3 +192,10 @@ On 27 October, with 1.15 in review, I checked the code again: outside Settings, 
 The method became a public skill, [model-shrink](https://github.com/fortunto2/solo-factory/tree/main/skills/model-shrink), in solo-factory. Next for the beats are the three open items, log-mel parity first, before the 0.85 reaches a single film.
 
 Related: [[project-life2film]], [[creative-video-agent-cut]] on how the films get cut, and [[apple-on-device-ai]] on Apple's own on-device language model, which the app's agent uses where the phone supports it.
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Beat-sync cutting: cut on the beat, not on every beat](https://superduperai.co/library/beat-sync-cut-not-every-beat/)
+- [Beat times and downbeats from a song in Node, with life2film-engine](https://superduperai.co/library/beat-times-and-downbeats-from-a-song-with-node/)

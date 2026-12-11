@@ -179,3 +179,10 @@ It is still a union: any single vote except face count can call a boundary alone
 - **Learned models win on cuts.** If Life2Film ever has to split an edited reel somebody saved into the camera roll, TransNetV2 is the cheaper of the two teachers. For takes, the next step is a better signal, trained partly on labelled takes, not a cleverer threshold over this one.
 
 Related: [[project-life2film]] for what the product is, [[creative-video-agent-cut]] for how the films get cut once the segments exist, [[privacy-first]] for why the analysis stays on the device.
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Find the cuts in a video with ffmpeg's scene filter](https://superduperai.co/library/find-cuts-in-a-video-with-ffmpeg-scene-filter/)
+- [Scenes, not best phrases: keep the lead-in, the talk and the reaction](https://superduperai.co/library/scenes-not-best-phrases/)
