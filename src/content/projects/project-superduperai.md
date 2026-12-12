@@ -44,7 +44,12 @@ Each one started from one real pain ([[one-pain-one-feature-launch]]); most are 
 several are paused. VisaYes checks visa photos against the spec ([[project-visayes]]); Air
 Signal and Crew Air (air quality, wildfire smoke) are parked since November 2026 after App
 Store rejections ([[project-airq]]); FaceAlarm tracks face yoga; Voxlog, an on-device voice
-journal, was rejected in review in October 2026. The full list: [projects](/projects/).
+journal, was rejected in review in October 2026. Smaller ones with their own pages: [[project-currencypal]],
+[[project-live2play]], [[project-swift-terminal]], [[project-visa-photo]], [[project-photosweep]],
+[[project-openwok]], [[project-you2idea]]. The full list: [projects](/projects/).
+
+The site's model guides: [Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)](https://superduperai.co/blog/veo3), [Kling 2.1 in 2026: Length, Audio, Price, and What Replaced It](https://superduperai.co/blog/kling-2-1), [Hailuo AI in 2026: MiniMax H3, Hailuo 02 and 2.3 Guide](https://superduperai.co/blog/hailuo-ai), [Midjourney Video Prompts (2026): V1 Guide, Length, Cost](https://superduperai.co/blog/midjourney-v1-video),
+[GPT Image 1 Is Retired: GPT Image 2 and 2.5 Guide (2026)](https://superduperai.co/blog/gpt-image-1), [Google Imagen 4 vs Nano Banana: Specs and What Replaced It](https://superduperai.co/blog/google-imagen-4); research: [After the RSA panic: the 1024-bit keys that still sign your email](https://superduperai.co/blog/dkim-census-2026/).
 
 ## Open Source Portfolio
 

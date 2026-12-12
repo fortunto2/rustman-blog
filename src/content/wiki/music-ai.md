@@ -44,6 +44,8 @@ Measured on a Gesaffelstein teardown (40 s): MuScriptor tempo 102.994 against 10
 
 - [[creative-music-with-claude]]: the REAPER setup, plugins, MIDI and mixing by measurement.
 - [[project-superduper-dsp]]: the 36 plugins and the MCP bus the agent mixes through; [[project-kubizbeat]] is the jaw-harp instrument.
+- [[creative-guitar-2015-to-song]]: a 2015 guitar take turned into a new song with the agent in REAPER.
+- [[glicol-live-coding]]: graph-oriented live coding music in Rust and WASM, in the browser with no install.
 
 ## Open questions
 

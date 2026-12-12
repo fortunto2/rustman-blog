@@ -62,6 +62,7 @@ The method behind them is [[harness-engineering-summary]].
 
 - [[lead-model-delegation-economics]]: 3,000 sessions where a strong lead with a cheap sidekick cost less and scored higher
 - [[cheap-model-delegation-boundary]]: what a cheap model can read for you, and the two places it cannot
+- [[time-per-product]]: hours of agent work per product from session transcripts (Life2Film 258 wall hours, 1 Nov-11 Dec 2026)
 
 ## Evals and structure
 
