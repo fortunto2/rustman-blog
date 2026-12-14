@@ -3,6 +3,7 @@
   "include": [
     "/",
     "/mcp",
+    "/api/subscribe",
     "/wiki/*",
     "/posts/*",
     "/projects/*",

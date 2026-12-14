@@ -1,3 +1,8 @@
 name = "rustman-blog"
 compatibility_date = "2025-04-01"
 pages_build_output_dir = "dist"
+
+# Per-network hourly counts of newsletter sign-ups (functions/api/subscribe.ts); keys expire in 2 h.
+[[kv_namespaces]]
+binding = "SIGNUPS"
+id = "ea59cd3fcc7c4838b2b0b3d504a66c56"
