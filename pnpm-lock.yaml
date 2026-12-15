@@ -25,7 +25,7 @@ importers:
         version: 6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2)
       superduper-site-kit:
         specifier: git+file:///Users/rustam/startups/shared/superduper-site-kit
-        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#4e5e26faa67a7943b774c3f395ba0ab29e79ce97(astro@6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2))
+        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#6211c9f0ee18dbb6fb51205c57307f562bb2516c(astro@6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2))
       superduper-tools:
         specifier: git+file:///Users/rustam/startups/shared/superduper-tools
         version: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d(astro@6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2))
@@ -1886,8 +1886,8 @@ packages:
   stringify-entities@4.0.4:
     resolution: {integrity: sha512-IwfBptatlO+QCJUo19AqvrPNqlVMpW9YEL2LIVY+Rpv2qsjCGxaDLNRgeGsQWJhfItebuJhsGSLjaBbNSQ+ieg==}
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#4e5e26faa67a7943b774c3f395ba0ab29e79ce97:
-    resolution: {commit: 4e5e26faa67a7943b774c3f395ba0ab29e79ce97, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#6211c9f0ee18dbb6fb51205c57307f562bb2516c:
+    resolution: {commit: 6211c9f0ee18dbb6fb51205c57307f562bb2516c, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
     version: 0.1.0
     hasBin: true
     peerDependencies:
@@ -2198,6 +2198,9 @@ packages:
 
   zod@4.3.6:
     resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -4188,7 +4191,9 @@ snapshots:
       character-entities-html4: 2.1.0
       character-entities-legacy: 3.0.0
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#4e5e26faa67a7943b774c3f395ba0ab29e79ce97(astro@6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2)):
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#6211c9f0ee18dbb6fb51205c57307f562bb2516c(astro@6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2)):
+    dependencies:
+      zod: 4.6.7
     optionalDependencies:
       astro: 6.1.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.60.1)(tsx@4.21.0)(typescript@6.0.2)
 
@@ -4419,5 +4424,7 @@ snapshots:
       youch-core: 0.3.3
 
   zod@4.3.6: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

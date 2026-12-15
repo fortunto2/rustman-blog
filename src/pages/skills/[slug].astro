@@ -29,7 +29,9 @@ const ghUrl = `https://github.com/fortunto2/solo-factory/tree/main/skills/${skil
   <div class="mb-6 font-mono text-sm space-y-1 not-prose">
     <div class="flex items-center gap-2">
       <span class="text-fg-muted">install:</span>
-      <code class="bg-line px-2 py-0.5">npx skills add fortunto2/solo-factory/{skillName}</code>
+      <code class="bg-line px-2 py-0.5">{skillName === 'webmcp-checker'
+        ? 'npx skills add fortunto2/solo-factory --skill solo-webmcp-checker -g'
+        : `npx skills add fortunto2/solo-factory/${skillName}`}</code>
     </div>
     <div class="flex items-center gap-2">
       <span class="text-fg-muted">source:</span>

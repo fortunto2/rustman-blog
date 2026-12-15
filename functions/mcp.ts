@@ -1,19 +1,14 @@
 /**
  * A remote MCP server for this site, at POST /mcp.
  *
- * WHY THIS AND NOT WebMCP
- *
- * WebMCP is Chrome-only behind an origin trial, its API moved from `navigator` to `document`,
- * and `provideContext()` — the method every guide still tells you to call — was removed from
- * the spec in March 2026. A remote MCP server works today, in Claude and ChatGPT and anything
- * else that speaks the protocol, and it is not tied to one browser.
+ * Cloudflare also makes these tools available through its WebMCP bridge.
  *
  * WHAT IT EXPOSES
  *
- * Two tools, both backed by things the site already has rather than invented for a checklist:
+ * Four read-only tools backed by public content:
  *   search — over an excerpt index built at build time (/search-index.json)
- *   read   — the markdown twin of any page, which exists for all 155 of them
- *   skill  — the full SKILL.md of any Solo Factory skill (58), for clients that do not show prompts
+ *   read   — the markdown twin of a published page
+ *   skill  — the full SKILL.md of any Solo Factory skill, for clients that do not show prompts
  *   contact — how to reach the author: the booking link for a call and a ready mailto. It books and
  *             sends nothing; the person picks the slot or presses send (or their own agent does,
  *             from their own calendar and mailbox).
@@ -29,6 +24,7 @@
  * 2025-03-26, which is what the spec says to assume.
  */
 
+import { countMcp } from "superduper-site-kit/mcp-events";
 import { SITE } from "../src/lib/config";
 
 /**
@@ -39,7 +35,7 @@ import { SITE } from "../src/lib/config";
  */
 const FEATURED_SKILLS = [
   "research", "validate", "scaffold", "plan", "build", "deploy", "review", "launch",
-  "diagnose", "grill", "humanize", "transcribe", "video-edit", "seo-cli",
+  "diagnose", "grill", "humanize", "transcribe", "video-edit", "seo-cli", "webmcp-checker",
 ];
 
 const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
@@ -186,7 +182,7 @@ async function loadIndex(env: { ASSETS: Fetcher }, origin: string): Promise<Doc[
   return body.documents ?? [];
 }
 
-export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, env }) => {
+export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, env, waitUntil }) => {
   if (request.method === "OPTIONS") return json({}, 204);
 
   // A GET here would be the SSE stream a stateful server opens. This one has no session state,
@@ -201,6 +197,7 @@ export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, e
     return json({ error: `Unsupported MCP-Protocol-Version: ${version}` }, 400);
   }
 
+  countMcp("rustman", request, TOOLS, waitUntil);
   let message: JsonRpc;
   try {
     message = (await request.json()) as JsonRpc;
@@ -324,7 +321,8 @@ export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, e
       }
 
       if (name === "skill") {
-        const slug = String(args.name ?? "").trim().toLowerCase().replace(/^\//, "");
+        const requested = String(args.name ?? "").trim().toLowerCase().replace(/^\//, "");
+        const slug = requested === "solo-webmcp-checker" ? "webmcp-checker" : requested;
         const body = await loadSkill(env, origin, slug);
         if (!body) {
           const docs = await loadIndex(env, origin);

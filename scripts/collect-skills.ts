@@ -108,7 +108,7 @@ function main() {
     const md = `---
 title: "/${name}"
 description: "${description.replace(/"/g, '\\"')}"
-created: 2026-04-09
+created: ${name === 'webmcp-checker' ? '2026-12-16' : '2026-04-09'}
 tags: [skill, ${phase}, solo-factory]
 phase: "${phase}"
 phase_order: ${order}
