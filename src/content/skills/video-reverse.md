@@ -65,6 +65,8 @@ Rules and the full answer schema: [references/review.md](https://github.com/fort
 
 ## 3. Read it in layers (do not open breakdown.json)
 
+For video and audio, use Video Understanding on the source and any reconstruction when available and permitted. Separate observed camera movement and sound from inferred technique. Cite timestamps for both and preserve the local-only route when required. If unavailable, review locally and state any gaps in picture or audio coverage. The full Solo plugin includes the procedure in `skills/video-promo/references/media-review.md`.
+
 Output layout (`out/ref/`, 20 MB, 6 shots): `VIDEO.md`, `video/*.md`, `report.html`, `report.md`,
 `breakdown.json`, `storyboard.jpg`, `audio.png`, `shots/`, `stems/`, `packaging/`.
 

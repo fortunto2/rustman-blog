@@ -1,6 +1,6 @@
 ---
 title: "/paper"
-description: "Turn a research result (math, algorithms, video/audio, systems, measurements, datasets) into a solid preprint or conference paper, LaTeX (amsart/article) built locally with tectonic, written from the project's research journal, with figures and tables that carry the main claim, references verified against databases, every number traced to data, reviewed by a separate agent for errors and overclaims, privacy-linted, code and data with a DOI, then submitted to arXiv (endorsement, category, license, AI-use disclosure)"
+description: "Turn a research result (math, algorithms, video/audio, systems, measurements, datasets) into a solid preprint or conference paper, LaTeX (amsart/article) built locally with tectonic, written from the project's research journal, with figures and tables that carry the main claim, references verified against databases, every number traced to data, reviewed by a separate agent for errors and overclaims, privacy-linted, code and data with a DOI, then submitted to arXiv (endorsement, category, license, AI-use disclosure) or Hexagon (hexagonmath.org)"
 created: 2026-04-09
 tags: [skill, utility, solo-factory]
 phase: "utility"
@@ -34,7 +34,7 @@ Then write the claim as one sentence. If you cannot, there is no paper yet.
 
 | Result | First stop | Peer-reviewed target |
 |---|---|---|
-| Mathematics (lemma, classification, construction) | arXiv math.* | combinatorics journals (e.g. Electron. J. Combin., Discrete Math.) |
+| Mathematics (lemma, classification, construction) | arXiv math.*; Hexagon (no endorsement, AI use declared: `references/hexagon.md`) | combinatorics journals (e.g. Electron. J. Combin., Discrete Math.) |
 | Algorithms, systems, video/audio/vision | arXiv cs.* / eess.* (cs.CV, cs.MM, eess.IV, eess.AS) | conference **workshops** first (CVPR/ICCV/ECCV, ACM MM, ICASSP, ICIP, NeurIPS): shorter, faster, higher acceptance; then main tracks or journals |
 | Security, networking, internet measurement | arXiv cs.CR / cs.NI | measurement and security workshops, then IMC / USENIX Security style venues |
 | Astronomy, sky/sensor measurements | arXiv astro-ph.IM / astro-ph.EP; Research Notes of the AAS (short, fast) | PASP, MNRAS instrumentation papers, citizen-science journals |
@@ -80,7 +80,11 @@ Then write the claim as one sentence. If you cannot, there is no paper yet.
 7. **Numbers: known-answer, then recompute, then propagate.** Run the number-integrity
    routine in `references/review-checklist.md` whenever data or a method changes.
 8. **Code and data with a DOI** (/open-dataset): public repo, CITATION.cff, release,
-   Zenodo DOI; cite it in the paper. arXiv also accepts small ancillary files (`anc/`).
+   Zenodo DOI; cite it in the paper. arXiv also accepts small ancillary files (`anc/`). The ordered
+   release (companion folder with `verify.sh`, fresh-clone run, tag before PDF, DOIs, preprint
+   server, index): `references/release-pipeline.md`. How to make the result checkable at all
+   (known answer, certificate and independent checker, audited inputs): `references/computational-evidence.md`.
+   Formal proofs (Lean, comparator, registries): `references/formal-proofs.md`.
 9. **Final adversarial review by a separate agent that has the data.** Brief, output
    format (BLOCKER / SHOULD / NIT with line and fix), findings ledger and loop: `references/review-checklist.md`.
    Then a light /humanize pass on prose only, and diff every number before and after: identical.

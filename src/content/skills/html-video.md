@@ -42,6 +42,8 @@ render ~1 min instead of ~25 s). Presets for `--resolution`: `portrait` 1080x192
 
 ## Workflow
 
+For video and audio, use Video Understanding on source material and the actual export when available and permitted. Check the encoded motion at delivery speed. Inspect the joins between the browser render, embedded media and soundtrack. If unavailable, review locally and state any gaps in picture or audio coverage. The full Solo plugin includes the procedure in `skills/video-promo/references/media-review.md`.
+
 1. **Write `index.html`** from `assets/title-card.html` (a 6 s 1080x1920 card: kicker, two-line
    reveal, rule, subtitle, glow). Rules the runtime enforces:
    - root: `data-composition-id`, `data-start`, `data-duration`, `data-width`, `data-height`;

@@ -1,63 +1,55 @@
 ---
 type: concept
-title: "Erdős #757: we got there second, and why the paper is still worth writing"
-description: "An agent-run proof that no (4,5)-set beats 4/7 below 25 points, the discovery that another agent-run project had the same result three days earlier, the rewrite as an independent verification, and then the first new value: f(25) = 15."
+title: "Erdős #757 and the smallest sets below 4/7"
+description: "We independently verified H. Turcotte’s results through 27 points, including f(25) = 15 and f(27) = 16, with a partial check at 29."
+updated: 2026-12-16
+cover_number: "27"
+cover_label: "Points verified through"
 created: 2026-12-03
 tags: [agents, research, math, erdos, verification, publishing, priority]
 publish: true
 feed: true
 github: fortunto2/erdos-757-sidon45
 related: [math-autoresearch-competitions]
-index_line: "Write-up 2026-12-03: Erdős #757 paper. Our proof that no (4,5)-set has Sidon ratio below 4/7 on fewer than 25 points (n=16..23 excluded by nauty enumeration + exact rank test, 86,094 classes at n=23, second generator) turned out to be second: H. Turcotte's agent-run repo hturcotte1/Erdos-757 had it on 17-20 Oct, we started 19 Oct. Reframed as independent verification (v1.2.2, DOI 10.5281/zenodo.23494596), Tao PR #534 credits him first, 30-point set credited to Gill. New and ours: 9 hypergraph types at n=14. Lesson: search GitHub and Zenodo, not only arXiv, before saying 'first'. Update 2026-12-04: f(25) = 15, new and first (4,568 classes, none realisable; chain run twice byte-identically; v1.3.0)"
+index_line: "Erdős #757, Zenodo 25139833 v6. Turcotte first, OPL also earlier at 25. Independent through 27, 4,568 + 562 final classes. Only partial at 29."
 cover: https://rustman.org/covers/erdos-757-independent-verification.webp
 ---
 
-# Erdős #757: we got there second
+# Erdős #757 and the smallest sets below 4/7
 
-This is the follow-up to [[math-autoresearch-competitions]], where #757 was one of three results
-from six weeks of agents on open math problems. Here is what happened when I turned it into a paper.
+**Correction, 16 December 2026.** I called f(25) = 15 new on 4 December and f(29) = 17 new on 5 December. H. Turcotte had computed both on 27 October. Tao merged [PR #557](https://github.com/teorth/optimizationproblems/pull/557) crediting us for both values. [PR #570](https://github.com/teorth/optimizationproblems/pull/570) corrected the credit. Turcotte has priority for the small cases, including f(27) = 16. Claims 757-12 and 757-13 from [[venue-open-problems-lab]] covered 25 and 27 points before us. Our independent verification through 27 points gives a third computation at 25 and 27. Our check at 29 remains partial.
 
-## The problem in one paragraph
+## What the numbers mean
 
-A set of real numbers is a (4,5)-set if every four of its points have at least five distinct
-differences. Erdős asked how large a Sidon subset (all pairwise sums distinct) such a set must
-contain. The answer is a constant c between 9/17 and 4/7 (Ma and Tang, 2026), and 5/9 is the
-current best upper bound (an anonymous self-similar construction, October 2026). The question
-I took: how small can a set be that goes below 4/7?
+In a (4,5)-set every four real numbers determine at least five distinct positive differences. A Sidon subset has distinct pairwise sums, allowing a point to be added to itself. Write f(n) for the smallest size of a largest Sidon subset across all such n-point sets. How small can n be before f(n)/n drops below 4/7?
 
-## What the agents proved
+We verified that **no set through 27 points** goes below that threshold. At 25 and 27 points the minimum sizes are 15 and 16. At 29 our run agreed with the earlier value 17, but levels 1 through 26 and most of level 27 came from a build whose source was not kept. We cannot claim a full independent check there. K. Gill’s 30-point example has a largest Sidon subset of size 17.
 
-No (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points. The Henning–Yeo transversal
-bound leaves five candidate shapes up to 24 points: (16,9), (18,10), (20,11), (22,12), (23,13).
-Each is excluded by:
+## Repeat the final stage
 
-1. enumerating every candidate progression hypergraph up to isomorphism (nauty, along a
-   deletion chain ordered by vertex degree);
-2. testing each one exactly over ℚ: can it be the progression pattern of real numbers at all?
+From [discovery-lab-results](https://github.com/fortunto2/discovery-lab-results) run
 
-At n = 23 the chain leaves 86,094 hypergraph classes and none is realisable. A second generator
-with no shared code (own canonical form, own transversal search) reproduced every level but one.
-Separately: every 14-point set at the 4/7 boundary has exactly 12 progressions, in one of
-**9 hypergraph types**. Code, data and logs: [erdos-757-sidon45](https://github.com/fortunto2/erdos-757-sidon45),
-[doi:10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596).
+```sh
+results/5b-erdos757-small-n/verify.sh
+```
 
-**Read the paper:** [PDF, 6 pages](https://github.com/fortunto2/erdos-757-sidon45/blob/v1.2.2/paper/main.pdf)
-([LaTeX source](https://github.com/fortunto2/erdos-757-sidon45/blob/v1.2.2/paper/main.tex));
-cite it by the DOI above, which always points to the latest version.
+The script checks witnesses and tests 4,568 final classes at 25 points and 562 at 27. It takes about two minutes and assumes the enumerations are complete. The [source repository](https://github.com/fortunto2/erdos-757-sidon45) documents the longer searches. At 27 points the build behind every level (1–23 once, 24–27 in both runs) was not recorded by commit or hash. No second implementation checked any level of the run without the max-flow filter.
+
+Cite the [corrected paper, version 6](https://doi.org/10.5281/zenodo.25139833). The [Hexagon entry](https://hexagonmath.org/abs/2612.01492) is an earlier version. See [Tao’s page 5b](https://teorth.github.io/optimizationproblems/constants/5b.html) and [[work-six-replays]] for the bounds that apply at every size. The original experiment appears in [[math-autoresearch-competitions]] and the wider project in [[math-with-agents]].
 
 ## How the search works
 
-Everything ran on one MacBook (Apple M5, 6 to 8 cores) with Claude Code agents writing and
-running the code. The steps below are in the order they were tried, dead ends included.
+Claude Code agents designed and ran the searches under my direction. Separate agents reviewed the computations.
 
 **1. Evolution and SAT: dead ends, in one evening.** ShinkaEvolve (LLM-driven code evolution)
-ran 8 generations at n = 15 and 17. Every correct candidate scored exactly 4/7. Reading the
-Ma–Tang paper the next morning showed why: at those sizes 4/7 cannot be beaten. Then SAT:
+ran 8 generations targeting n = 15 and 17. No correct candidate improved on the 14-point seed's 4/7.
+Reading the Ma–Tang paper the next morning showed why: at those sizes 4/7 cannot be beaten.
+Then SAT:
 a model with CaDiCaL through `python-sat` found a new 14-point set in 13 s. At n = 16 and 18 it
 found no model in 6 minutes, and cube-splitting it 7 ways found none in 25. OR-Tools CP-SAT on
 an integer model could not even reproduce the n = 14 control in 600 s.
 
-**2. The reduction that made it finite.** Ma and Tang turn the question into hypergraphs.
+**2. The reduction that made it finite.** We use Ma and Tang's reduction to progression hypergraphs; the excluded configuration F7 goes back to Gyárfás and Lehel (1995).
 Take the three-term progressions of the set as triples (a 3-uniform hypergraph H). Then:
 
 - the largest Sidon subset is the independence number α(H) = n − τ(H), where τ is the
@@ -91,7 +83,8 @@ progression pattern of a subset, so it passes all the filters.
 - *Minimum-degree chain* (n = 16): always delete a vertex of degree ≤ 2, which exists because
   3m < 3n. Level sizes were 121k / 2.5M / 33M / 6.5M / **2** at k = 12…16, about 5 minutes on
   6 cores. Both survivors failed the rank test. At n = 18 this chain exploded to 65M classes at
-  level 14, about 300 core-hours.
+  level 14. From a sample of 1,001 roots we estimated about 300 core-hours for the remaining
+  search. The parallel run was much slower per root, so we stopped it after eight hours.
 - *Maximum-degree chain* (n = 18…23): delete a vertex of maximum degree instead. The new vertex
   must then have degree ≥ every existing degree, and the target's edge count fixes a window
   for m at each level. n = 18 shrank to 41 / 280 / 250 / 80 / 3 classes at k = 14…18 and
@@ -121,68 +114,15 @@ search, and τ re-checked by branch-and-bound. It reproduced every level exactly
 |---|---|
 | Read the paper before evolving code | would have saved the wasted ShinkaEvolve runs at n = 15, 17 |
 | Henning–Yeo degree cap pushed into the chain | prunes whole branches before canonicalisation |
-| Max-degree instead of min-degree deletion | n = 18 from ~300 core-hours to seconds |
+| Max-degree instead of min-degree deletion | n = 18 finished in seconds after the minimum-degree search stalled |
 | Rank test instead of integer search | no diameter cap, exact, milliseconds per assignment |
 | Mod-p screen + exact confirm | fast and still exact |
 | Known-answer controls at every stage (Ma–Tang set, F7, Fano, Pasch, n = 14 recount) | each new tool shown to find a known non-zero first |
 | A separate "scientist" agent for reviews, a separate generator for checks | caught the F7 mislabel and the overflow |
 
-A side experiment (PatternBoost-style: simulated annealing over progression designs, plus a
-small transformer trained on torch-MPS) found 29 new 29-point sets with h = 17, but never h = 16
-(16/29 would beat 5/9).
+## The 25-point check
 
-## Then the literature check
-
-On the day I was preparing the journal submission, a search of Zenodo for "757 Sidon" turned up
-three preprints from late November. One of them, by J. Clark, had a correction: the values were
-first established in a GitHub repository, [hturcotte1/Erdos-757](https://github.com/hturcotte1/Erdos-757).
-
-That repository is the same kind of project as mine: a Claude agent running for days under a
-goal, with referee subagents and a frozen verifier. The timeline:
-
-| Date (Oct 2026) | H. Turcotte | Us |
-|---|---|---|
-| 13 | repo created, agent starts | |
-| 17 | f(16), f(18), f(20), f(22) certified | |
-| 19 | | first commit on #757, evening |
-| 20 | f(23) = 14 certified: nothing below 4/7 under 25 points | (16,9) excluded, Zenodo DOI |
-| 21 | | n = 18…23 excluded, same conclusion |
-
-So it was not a delay in publishing. He started six days before me and finished first. His
-method is different: an induction on the inequality 11τ ≤ 3n + 2m over "window cells", not a
-search over all hypergraphs. The same week, K. Gill posted a 30-point set below 4/7 (five days
-before the preprint I had been crediting for it).
-
-## What changed
-
-- **Paper:** retitled "an independent computer-assisted verification". Turcotte credited for
-  the theorem and the 25-point corollary, Clark for a short hand proof of three cases, Gill for
-  the 30-point set. The 9-type classification stays as ours.
-- **Repo and Zenodo:** release v1.2.2 with the same framing in README and CITATION.cff.
-- **Tao's C_5b page:** the open [PR #534](https://github.com/teorth/optimizationproblems/pull/534)
-  now names Turcotte first and lists ours as a check.
-
-Is a second proof worth a paper? For results that rest on a large computation, yes: two
-unrelated methods agreeing is the main safeguard against a bug. My own n = 23 run once returned
-zero classes because of an array overflow, and only a review caught it. That is the argument
-the paper now makes.
-
-## The lesson
-
-My prior-work check covered arXiv, Tao's page and the arena forum. It missed GitHub and Zenodo,
-which is exactly where agent-run projects publish first: they produce certificates and repos,
-not arXiv papers. Before writing "first" or "smallest known", search the problem number on
-GitHub (repos and code), Zenodo and the problem's own sites, on the day of publishing.
-This is now a rule in the paper skill of [[project-solo-factory]].
-
-## Update 4 Dec 2026: f(25) = 15, and this time we are first
-
-The first size nobody had closed was n = 25. A Claude Science prior-work pass the evening before
-found nothing on it, and that n = 26, 27, 28 were already out (Henning–Yeo arithmetic for 26 and
-28, Turcotte's f(27) = 16 for 27). So 25 and 29 were the only open sizes below the 30-point sets.
-
-The same max-degree chain, now on a rented 78-thread machine (Vast.ai, $0.34/h), with τ = 11 and
-m between 21 and 23:
+The maximum-degree chain used τ = 11 and between 21 and 23 edges.
 
 | k | 21 | 22 | 23 | 24 | 25 |
 |---|---|---|---|---|---|
@@ -191,24 +131,10 @@ m between 21 and 23:
 None of the 4,568 is realisable, so **no 25-point (4,5)-set has Sidon ratio below 4/7, and
 f(25) = 15** (an explicit 25-point set with h = 15 gives the other side).
 
-What it took to trust it, after October:
-- a review agent found that a dead worker would have been invisible (the parent ignored exit
+We checked the 25-point calculation three ways.
+
+- A review agent found that a dead worker would have been invisible (the parent ignored exit
   codes), so the whole chain ran a second time on another machine with a different work split
-  and worker checks: levels 21 to 24 and the final list came out **byte-identical**;
-- an independent generator (no nauty, own canonical form) reproduced the last step exactly;
-- the exhaustive FLINT test agreed on the 19 odd classes and on 300 random ones;
-- before calling it new, GitHub and Zenodo were searched again the same morning.
-
-The run itself broke three times: one worker got a parent with a huge fan-out while 77 sat idle
-(fixed by splitting each parent into 16 parts handed out from a shared counter), the parent
-merge was single-threaded (k-way merge of sorted shards), and at n = 27 one task alone filled a
-64 GB machine (dedup inside the generator). Each fix was checked against the known level counts
-of n = 20 and 22 before going back on the box.
-
-Paper v1.3 and data: [release v1.3.0](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.3.0),
-[PDF](https://github.com/fortunto2/erdos-757-sidon45/blob/v1.3.0/paper/main.pdf).
-
-## Still open
-
-n = 29 (h = 16), now running. If it closes, and our own n = 27 run confirms Turcotte's
-f(27) = 16, the smallest (4,5)-set with Sidon ratio below 4/7 has exactly 30 points.
+  and worker checks: levels 21 to 24 and the final list came out **byte-identical**.
+- An independent generator (no nauty, own canonical form) reproduced the last step exactly.
+- The exhaustive FLINT test agreed on the 19 odd classes and on 300 random ones.

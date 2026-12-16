@@ -14,7 +14,7 @@ learned_from:
   - "https://huggingface.co/ACE-Step/Ace-Step1.5"
   - "https://alphasignal.ai/news/ace-studio-s-ace-music-v1-beats-suno-to-top-ai-music-leaderboard"
   - "Telegram channel digest, 12 Nov 2026 (second-hand, the starting claim)"
-index_line: "ACE Music v1 (ACE Studio, closed, hosted at acemusic.ai, no public API): #1 on AA-Music-Vocal v1.1, Elo 1160 [1139-1181] vs Suno v6 1144 [1126-1162], intervals overlap. Free = 20 credits/day (v1 costs 2/song), no downloads/stems/commercial rights; paid from $7.90/mo. NOT the open model: that is ACE-Step 1.5 (MIT, local, co-led with StepFun); v1 Flash open-source promised late 2026. Not tested by us"
+index_line: "ACE Music v1 (ACE Studio, closed, hosted at acemusic.ai, no public API): #1 on AA-Music-Vocal v1.1, Elo 1160 [1139-1181] vs Suno v6 1144 [1126-1162], intervals overlap. Free = 20 credits/day (v1 costs 2/song), no downloads/stems/commercial rights; paid from $7.90/mo. NOT the open model: that is ACE-Step 1.5 (MIT, local, co-led with StepFun); v1 Flash open weights released 2026-12-12 (Community License: commercial under $500k revenue, see ai-music-licences-for-app-catalogues). Not tested by us"
 cover: https://rustman.org/covers/ace-music-v1.webp
 ---
 
@@ -35,7 +35,7 @@ ACE Music v1 is a text-and-lyrics-to-song model made by ACE Studio and served as
 | "Free model" | **Misleading.** The free plan has a shared queue, **no downloads, no stem splitter, no commercial-use rights**. Paid plans: 1,000 credits/month at $7.90/mo (Creator, billed yearly), 2,500 credits at $16.58/mo (billed yearly) (Artist, adds the ACE Studio DAW). AlphaSignal says the $7.90 is the yearly-billing price; the pricing page shows it as a monthly equivalent. |
 | An open or free-to-run model | **No.** The free-to-run model is ACE-Step v1.5, below. |
 
-Other facts, verified at acemusic.ai: it takes text descriptions and lyrics with performance cues in parentheses like "(hum softly)"; converts a generated song to MIDI and splits stems inside the app; commercial rights only for songs made on a paid plan, not retroactive. A separate **ACE Music v1.1 Preview** plans the music in ABC notation first and works from melodies and scores. **ACE Music v1 Flash** is promised as open source "in late 2026", a plan, not a release.
+Other facts, verified at acemusic.ai: it takes text descriptions and lyrics with performance cues in parentheses like "(hum softly)"; converts a generated song to MIDI and splits stems inside the app; commercial rights only for songs made on a paid plan, not retroactive. A separate **ACE Music v1.1 Preview** plans the music in ABC notation first and works from melodies and scores. **ACE Music v1 Flash** was released as open weights on 2026-12-12 (huggingface.co/ACE-Music/ACE-Music-V1-Flash) under its own Community License; licence terms in [[ai-music-licences-for-app-catalogues]].
 
 **Reported only** (AlphaSignal, not confirmed at a primary page): no public API, so no pipeline use; strongest on reggae, dancehall, classical and orchestral prompts, weaker on dense modern pop. ACE Studio is a vocal-synthesis company (founded 2018 per the same article).
 

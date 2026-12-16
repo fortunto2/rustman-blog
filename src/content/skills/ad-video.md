@@ -120,6 +120,8 @@ draw the product. [references/stills.md](https://github.com/fortunto2/solo-facto
 
 ## 5. Quality gate
 
+For video and audio, use Video Understanding on source material and the actual export when available and permitted. Check the action at phone size with sound off, then listen for the contact sound at the actual impact. Compare each variant with the approved brand master. If unavailable, review locally and state any gaps in picture or audio coverage. The full Solo plugin includes the procedure in `skills/video-promo/references/media-review.md`.
+
 ```bash
 Q=${CLAUDE_PLUGIN_ROOT}/skills/ad-video/scripts/quality.py
 uv run --script $Q still ad.jpg --region 0,0,1,0.64     # the photo area, not the caption band
