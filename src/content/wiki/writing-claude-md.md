@@ -1,13 +1,14 @@
 ---
 type: concept
 title: "Writing effective CLAUDE.md files"
-description: "Patterns for writing agent instruction files. Karpathy's 4 principles (197k stars, #24 all-time), our hierarchical approach, what works, what doesn't. Quality Gate, progressive disclosure, refs over inline."
+description: "Patterns for writing agent instruction files. Karpathy's 4 principles (241k stars), our hierarchical approach, what works, what doesn't. Quality Gate, progressive disclosure, refs over inline."
 created: 2026-04-14
+updated: 2026-12-17
 tags: [agents, context-engineering, methodology, claude-code]
 course_module: 1
 course_order: 3
 publish: true
-index_line: "How to write effective CLAUDE.md: Karpathy 4 principles (197k stars, #24 all-time on GitHub), hierarchical approach, Quality Gate, drift detection, what works and what doesn't"
+index_line: "How to write effective CLAUDE.md: Karpathy 4 principles (241k stars), hierarchical approach, Quality Gate, drift detection, what works and what doesn't"
 cover: https://rustman.org/covers/writing-claude-md.webp
 ---
 
@@ -15,7 +16,7 @@ cover: https://rustman.org/covers/writing-claude-md.webp
 
 CLAUDE.md is the primary way to shape agent behavior. It loads into context on every request. The difference between a good and bad CLAUDE.md is the difference between an agent that helps and one that fights you.
 
-## Karpathy's 4 principles (197k stars, #24 all-time)
+## Karpathy's 4 principles (241k stars)
 
 [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) went viral for good reason. Four rules addressing three real LLM failure modes:
 
@@ -34,14 +35,14 @@ These are good defaults. But they're generic. A project-specific CLAUDE.md needs
 We use a 3-level hierarchy that Claude Code loads automatically:
 
 ```
-~/.claude/CLAUDE.md              (129 lines) — who I am, stack, coding style
-~/startups/CLAUDE.md             (63 lines)  — workspace navigation
-~/startups/solopreneur/CLAUDE.md (408 lines) — KB commands, wiki, CRM, search
+~/.claude/CLAUDE.md              (179 lines) — who I am, stack, coding style
+~/startups/CLAUDE.md             (66 lines)  — workspace navigation
+~/startups/solopreneur/CLAUDE.md (196 lines) — KB commands, wiki, CRM, search
 ```
 
-The project file is far over the ~100-line rule below (it has grown with the KB); the detail should move into linked files.
+Both large files are over the ~100-line rule below; the project file was cut from 408 lines by moving detail into linked files.
 
-Each level adds context. Global is terse (language, stack, methodology). Workspace is routing ("each subdirectory has its own CLAUDE.md"). Project is detailed (every make command, search tools, conventions).
+Global holds language, stack and methodology, workspace holds routing, project holds commands and conventions.
 
 ## What makes a good CLAUDE.md
 
@@ -90,7 +91,7 @@ make wiki-lint             # Health check
 - One fix becomes refactor → stop
 ```
 
-Codex reads CLAUDE.md too when `project_doc_fallback_filenames = ["CLAUDE.md"]` is set in `~/.codex/config.toml`, so one file serves both agents.
+Codex reads CLAUDE.md through `project_doc_fallback_filenames = ["CLAUDE.md"]` in `~/.codex/config.toml`, but only in a folder with no `AGENTS.md`, one file per folder, capped at 32 KiB (`project_doc_max_bytes`).
 
 ## What doesn't work
 
@@ -119,7 +120,7 @@ See [[agent-mistake-fix-harness]] for the feedback loop: agent makes a mistake �
 
 ## Links
 
-- [Karpathy skills](https://github.com/multica-ai/andrej-karpathy-skills) -- 197k stars (#24 all-time), the baseline; repo moved from forrestchang/ to multica-ai/
+- [Karpathy skills](https://github.com/multica-ai/andrej-karpathy-skills) -- 241k stars (Dec 2026), the baseline; repo moved from forrestchang/ to multica-ai/
 - [[context-engineering]] -- CLAUDE.md as code, progressive disclosure
 - [[agent-practices-now]] -- drift detection and complexity thresholds (block 10)
 - [[agent-mistake-fix-harness]] -- the ratchet: mistake → harness fix

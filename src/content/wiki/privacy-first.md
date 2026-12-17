@@ -3,7 +3,7 @@ type: hub
 description: "Building products where user data stays on-device. Offline-first, local processing, minimal cloud dependency."
 title: "Privacy-First Architecture"
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-12-17
 tags: [hub, privacy, architecture, offline-first]
 publish: true
 index_line: "Privacy-first architecture: MLX, on-device, E2EE"
@@ -25,17 +25,16 @@ Building products where user data stays on-device. Offline-first, local processi
 - MLX on-device inference (Apple Silicon)
 - Supabase Auth + row-level security
 - Self-hosted cookieless analytics ([superduper-analytics](https://github.com/fortunto2/superduper-analytics)): no cookie, web id rotates daily, no banner
-- On-device embeddings (multilingual-e5-small)
+- Lexical search by default (solograph is BM25, no embeddings since Oct 2026); embeddings only in experiments (multilingual-e5-small)
 - Privacy-first as competitive moat
 
 ## Open Questions
 
-- How to sync without exposing data? (CRDTs vs E2EE)
-- When is cloud processing acceptable?
+- How to sync without exposing data? (CRDTs vs E2EE) When is cloud processing acceptable?
 - Legal requirements across jurisdictions (GDPR, CCPA, etc.)
 
 ## Key Sources
 
 - `1-methodology/posthog-analytics.md` — PostHog EU setup (deprecated, history; replaced by superduper-analytics)
-- `1-methodology/infra-prd.md` — Infrastructure architecture
+- `1-methodology/infra-prd.md` — infrastructure plan (superseded: Cloudflare via wrangler in practice)
 - `0-principles/manifest.md` — Privacy-first principle

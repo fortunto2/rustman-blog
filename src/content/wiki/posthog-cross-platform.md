@@ -3,6 +3,8 @@ type: summary
 description: "Unified analytics for solo founder with mobile apps + web landings. Core problem: one person on landing and in app = 2 anonymous IDs. Broken attribution, bro..."
 title: "PostHog analytics: one product = one project, cross-platform identity"
 created: 2026-04-07
+updated: 2026-12-17
+status: superseded
 tags: [posthog, analytics, ios, web, cross-platform, privacy, metrics]
 publish: true
 source_path: "1-methodology/posthog-analytics.md"
@@ -27,11 +29,8 @@ Unified analytics for solo founder with mobile apps + web landings. Core problem
 
 **Privacy-first:** EU hosting, anonymous by default, minimal PII. Aligns with manifesto principle: if we don't need the data, don't collect it.
 
-**Kill/scale metrics integration:** PostHog funnels directly feed Kill/Iterate/Scale thresholds — fake-door clicks, signups, WoW growth all tracked as PostHog events.
-
 ## Connections
 
 - [[privacy-as-architecture]] — anonymous by default, EU hosting, minimal PII collection
-- [[kill-iterate-scale]] — PostHog funnels feed the weekly go/no-go thresholds directly
-- [[infra-two-tools]] — PostHog is the monitoring layer across all infra tiers
-- [[apple-on-device-ai]] — iOS products with on-device AI feed into PostHog cross-platform analytics
+- [[superduper-analytics]] — what replaced it (Oct 2026)
+- [[kill-iterate-scale]], [[infra-two-tools]], [[apple-on-device-ai]] — pages that once relied on PostHog

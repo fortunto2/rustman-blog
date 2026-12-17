@@ -3,7 +3,7 @@ type: catalog
 title: "How I run coding agents now: the harness and workflow practices I use today"
 description: "One instruction for anyone who works with coding agents: the files, loops and rules that make agent work measurable, self-improving and cheap to supervise, each with the command to start and the number that says it works."
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-17
 expires: 2027-03-11
 tags: [harness, agents, autoresearch, memory, methodology, workflow, claude-code, catalog]
 course_module: 1
@@ -148,11 +148,10 @@ gate, not the worker, decides what merges.
 
 **What:** a scheduler starts a fresh session every hour on one program (`run.md`); the session reads
 the queue and the ledger tail, works up to 45 minutes toward one goal (one kept attempt that moved the
-item's number), writes the ledger, and touches a `.tick-done` marker. No long context, nothing to
-compact. Two lanes alternate (product, then harness) so no lane starves.
+item's number), writes the ledger, and touches a `.tick-done` marker.  Two lanes alternate (product, then harness) so no lane starves.
 
 **The run improves itself:** each tick appends `{"tick","slowed_by","change"}` to `ideas.jsonl`; the
-next tick applies that change to the program as its own commit and records `applied` with the sha.
+next tick puts that change to an outside critic (another model family, reading the repo) and commits it only on its go, recording `applied` with the sha.
 Never through this route: the precheck, the budget cap, an item's evaluator, past ledger lines.
 
 **Guards in the precheck:** an end time, a weekly usage cap (skip at 60%), and "previous tick has not
@@ -164,8 +163,9 @@ finished" (no `.tick-done` since the last go).
 10-11 Dec 2026: 22 ticks, 55 attempts, 47 improved their number, 52 kept, 29 program ideas, about
 0.3% of a weekly subscription per tick.
 
-**How I do it:** an hourly Orca automation (`harness/automations/run.md`, precheck `run-precheck`) on
-the Mac, after a 24-hour trial; a long parallel task gets its own Orca worktree. Before this the
+**How I do it:** an Orca automation every 2 hours (`harness/automations/run.md`, precheck `run-precheck`)
+on the Mac, after a 24-hour trial; any other recurring loop is made by one command, `new-loop <name>`,
+which writes its brief (goal, metric, evaluator, scope, stop) on the same program; a long parallel task gets its own Orca worktree. Before this the
 always-on box ran ticks with `claude -p --resume` ([[agent-harness-and-always-on-gnome]]); it still
 hosts the research queue. Codex is the backup runtime, reached through swarm on the same
 subscription.
@@ -180,6 +180,8 @@ fallback for a run that died before its last act.
 
 **Start:** one `END.md` file and one sentence appended to every job's prompt pointing at it.
 
+Questions he must answer go last, as a short multiple-choice form in the session; the bot message is the backup.
+
 **Works when:** nothing the human needs lives only on a screen, and he never clears tabs by hand.
 
 **How I do it:** `harness/automations/END.md`, pointed at by all 13 Orca automations; `run-tidy`
@@ -189,19 +191,19 @@ tab's last 300 lines to `runs/closed-tabs/` first.
 ### 8. Outcomes before output
 
 **What:** code numbers (lines, seconds, stale counts) are proxies. A tick reads the product bets whose
-deadline passed before starting new work; every 4th tick is an analytics pass: the last 24 hours
+deadline passed before starting new work; every second tick is an analytics pass, started from a script that lists every
+move over 20% and matched against a file of known traffic shapes (bots, a moved source) before any explanation: the last 24 hours
 against the same weekday a week ago, per product loss term, and a check that the run's own deploys
 show up in the events. A move over 20% with n of at least 20 becomes an item with its evidence.
 What an API reaches (store pages, in-app events, own video channels) the agent changes itself as a
 bet; money and new accounts stay human.
 
 **Works when:** moves get explained. The first analytics pass found 22 moves and explained 21.
-See [[every-task-is-a-loop]].
 
 **How I do it:** [[superduper-analytics]], our own cookieless analytics on Cloudflare (PostHog
 dropped), plus store reports through `asc`; a daily analytics loop keeps the bets
 (`hypotheses.jsonl`, read in a session through solograph `hypotheses`), and the analytics-dig skill
-is the recipe the 4th tick follows.
+is the recipe the pass follows.
 
 ### 9. Weekly Dream and weekly retro
 
@@ -239,15 +241,16 @@ of doing, bullets instead of code, asking when the answer is obvious, one fix be
 
 **Attention:** agents now build faster than a person can review (Rinat: work piles up after it is
 built, not before). So: at most 5 open items from a run wait on the human; at 5 the run finishes the
-reversible part and works on its own items. One morning digest from the ledger replaces per-event
-pings: what moved, which bets were read, and his open items with one action each.
+reversible part and works on its own items; each item on him carries a default and expires in 7 days.
+One board replaces per-event pings: every loop in one line, then his decisions. A loop's trust
+(propose, act-and-report, act-silently) rises after 14 days without a correction and drops at one.
 
 **How I do it:** the entropy rules sit in my global CLAUDE.md and the run program checks them per
-tick (net lines beside every ledger line); the digest goes through my own Telegram bot.
+tick (net lines beside every ledger line); the board is `harness/bin/director`, sent once a morning by my own Telegram bot.
 
 ## Start in one afternoon
 
-1. **`run.md`**: the queue to read, one goal per tick, the ledger line to write, and "append one
+1. **`run.md`**: the queue to read, one goal per tick, the ledger line, and "append one
    program change to `ideas.jsonl`, apply the previous one first".
 2. **`ledger.jsonl`**: empty file; the first tick writes the baseline.
 3. **A scheduler**: hourly, fresh session, a precheck with an end time and a usage cap.
