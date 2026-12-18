@@ -6,6 +6,14 @@
 /wiki/stream-framework /skills/stream/ 301
 /wiki/stream-framework/ /skills/stream/ 301
 /wiki/stream-framework.md /skills/stream.md 301
+# 2026-12-18: the STREAM source summary merged into the concept page.
+/wiki/stream-framework-summary /wiki/stream-six-layers/ 301
+/wiki/stream-framework-summary/ /wiki/stream-six-layers/ 301
+/wiki/stream-framework-summary.md /wiki/stream-six-layers.md 301
+# 2026-12-18: the launch playbook summary restated the published playbook itself.
+/wiki/launch-playbook-summary /wiki/launch-playbook/ 301
+/wiki/launch-playbook-summary/ /wiki/launch-playbook/ 301
+/wiki/launch-playbook-summary.md /wiki/launch-playbook.md 301
 
 # 2026-11-01: posts and creative notes became ordinary wiki pages (one URL space).
 # Listed slug by slug so /creative/ and /creative/rss.xml stay where they are.
