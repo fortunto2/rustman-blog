@@ -82,7 +82,7 @@ Single plugins have their own zips on the [release page](https://github.com/fort
 **Mixing and mastering**
 - **EQ**: 3-band parametric with high/low cut, plus a dynamic mid band that can react to another track.
 - **LinEq**: linear-phase version of the same curve for the master, 2048 taps.
-- **Compressor**: soft knee, 2 ms lookahead, sidechain input, Clean / Pump / Smooth curves, a dual RMS-plus-peak detector.
+- **Compressor**: soft knee, 2 ms lookahead, sidechain input, Clean / Pump / Smooth curves, a dual RMS-plus-peak detector. Since v0.21.2 the Ceiling holds after Mix and Mid/Side too, with an oversampled true-peak guard.
 - **Multiband**: 2 to 4 bands, bit-for-bit transparent until a band actually compresses (measured −240 dB difference), each band can duck under another track.
 - **Saturator**: tape, tube and soft clip, plus Inflate, the mastering loudness curve after the Oxford Inflator.
 - **Limiter**: lookahead brickwall with true-peak detection.
@@ -116,7 +116,7 @@ Single plugins have their own zips on the [release page](https://github.com/fort
 - **Wave**: wavetable bass and lead, draw your own waveform, Serum-compatible wavetable export.
 - **Kubyz**: physical model of the Bashkir jaw harp, with a vowel pad that shapes it like a mouth.
 - **Drum**: 6 synth voices, each pad can also play a sample or both; moves the kick to the song's key.
-- **Piano**: SFZ player, matches sfizz within 0.3 dB on Salamander Grand. Samples aren't bundled: one command fetches Salamander Grand V3 (CC-BY 3.0, ~715 MB), and [five more free packs](https://github.com/fortunto2/superduper-dsp/blob/main/effects/superduper-piano/README.md#more-free-packs) (grands, a Rhodes, CP80/Wurlitzer) are listed with their licenses.
+- **Piano**: SFZ player, matches sfizz within 0.3 dB on Salamander Grand. Samples aren't bundled: since v0.21.2 every installer offers Salamander Grand V3 (CC-BY 3.0, ~715 MB) as an optional step, and the same download is one command (`get-piano-pack.sh` / `.ps1` on the [release](https://github.com/fortunto2/superduper-dsp/releases/latest)), and [five more free packs](https://github.com/fortunto2/superduper-dsp/blob/main/effects/superduper-piano/README.md#more-free-packs) (grands, a Rhodes, CP80/Wurlitzer) are listed with their licenses.
 - **Sampler**, **Pad**, **Ambient** (a generator that plays drones by itself), **Wind** (kurai, nay, howling wind; also works as an effect).
 
 <details>
