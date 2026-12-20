@@ -78,6 +78,7 @@ Caveman (`JuliusBrussee/caveman`, v5.1) does the same and more through a proxy, 
 
 Context Mode (`mksglu/context-mode`) takes a third route: no proxy, a plugin. A PreToolUse hook denies a big Read, curl or WebFetch and names the MCP call to use instead; the command runs in its sandbox, the full output goes into a local SQLite FTS5 index, the agent gets what its script prints (median 99.4% of bytes kept out, their bench, bytes not dollars). The catch for a guarded setup: commands then run inside an MCP tool, so any guard or scope tracker hooked only on `Bash` never sees them. Before adding any tool that executes shell, check what your PreToolUse matchers cover.
 
+RTK (`rtk-ai/rtk`) is the fourth route and the one running here: a hook that rewrites Bash commands to shorter output. Its estimate was 12x too high against its own counter: [[rtk-bash-output-compressor]].
 
 ## Connections
 
@@ -89,3 +90,4 @@ Context Mode (`mksglu/context-mode`) takes a third route: no proxy, a plugin. A 
 - [[claude-code-anatomy]] — concrete implementation: five-layer lazy-degradation compaction pipeline (budget → snip → microcompact → collapse → auto-compact)
 - [[inline-agent-memory]] — context inside the code itself: AI-NOTE / AI-TODO / AI-ASK comments as a grep-discoverable memory layer below CLAUDE.md and docs/
 - [[commerce-agent-blueprint]] — supplies the missing threshold: instructions touching a third or more of traffic go in the system prompt, the rest become skills (loading a skill costs a turn)
+- [[rtk-bash-output-compressor]]: the Bash-output hook we run, measured 12 days against its own estimate

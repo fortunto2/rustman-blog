@@ -21,6 +21,6 @@ Kill flags (stop before starting): top-10 dominated by media giants, fresh guide
 
 This is a quick pre-filter. If S.E.E.D. passes — next step is Fake-Door ($20 test). If Fake-Door passes — PRD.
 
-- [[launch-playbook-summary]] — S.E.E.D. from launch playbook section 2
+- S.E.E.D. comes from section 2 of the launch playbook (`1-methodology/launch-playbook.md`)
 - [[startup-validation]] — core validation tool, used in /solo:validate
 - [[one-pain-one-feature-launch]] — S.E.E.D. validates "one pain" before "one feature"

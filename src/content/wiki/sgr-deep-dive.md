@@ -1,20 +1,20 @@
 ---
 type: summary
-description: "1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series. Core: use Pydantic/Zod schemas as the interface between LLM and code — t..."
+description: "Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series. Core: use Pydantic/Zod schemas as the interface between LLM and code — t..."
 title: "SGR complete guide — code examples, patterns, structured output"
 created: 2024-11-15
+updated: 2026-12-19
 tags: [sgr, llm, structured-output, pydantic, tool-calling, agents]
 publish: true
-source_path: "1-methodology/sgr/sgr-complete.md"
-index_line: "SGR Complete (1-methodology/sgr/sgr-complete.md). Code examples, cycle pattern, tool calling via Union types"
+index_line: "SGR takeaways (the 1855-line reference was folded into schema-guided-reasoning, Jul 2026). Cycle pattern, tool calling via Union types"
 cover: https://rustman.org/covers/sgr-deep-dive.webp
 ---
 
 ## Key Takeaways
 
-1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series. Core: use Pydantic/Zod schemas as the interface between LLM and code — the model generates structured output conforming to typed schemas, replacing brittle string parsing.
+Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series; the reference itself was folded into [[schema-guided-reasoning]] in July 2026. Core: use Pydantic/Zod schemas as the interface between LLM and code — the model generates structured output conforming to typed schemas, replacing brittle string parsing.
 
-**Core pattern:** define Pydantic BaseModel → pass as `response_format` to OpenAI → get typed object back. No JSON parsing, no regex, no "hoping the model returns valid output."
+**Core pattern:** define Pydantic BaseModel → pass as `response_format` to OpenAI → get typed object back.
 
 **Tool calling via SGR:** define tools as Union[ToolA, ToolB, ...]. Model picks one, returns typed object. Dispatch is a simple match/case. Parallel execution: `action: List[Union[...]]` returns multiple tool calls at once.
 

@@ -21,7 +21,6 @@ How to validate startup ideas before investing time in building. From quick sign
 - [[one-pain-one-feature-launch]] — One pain → one feature → ship in days
 - [[decision-framework-5-steps]] — 5-step decision framework
 - [[antifragile-life-design]] — Barbell: consulting (safe) + solo products (upside)
-- [[launch-playbook-summary]] — Full summary: 5D Contour, S.E.E.D., Fake-Door, metrics
 - [[portfolio-approach]] — Multiple small bets: 7/10 fail is the plan, kill discipline required
 - [[hackathons]]: a jury and other teams test an idea in one evening; 13 events and the lessons that repeat
 - [[solopreneur-patterns-summary]] — Revenue benchmarks, $10K MRR in 12mo, scaling milestones

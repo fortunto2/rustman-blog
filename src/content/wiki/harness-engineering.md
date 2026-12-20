@@ -94,6 +94,68 @@ measure is how often a human has to ask for simplification: it must fall. If it 
 
 OpenAI: previously 20% of time (Fridays) went to manual cleanup of "AI slop." Doesn't scale.
 
+#### The structure sensor: order is checked, not remembered
+
+A rule about where things live holds only while a command can fail on it. One script per repository, run by a
+test and by the pre-commit hook, with a data file beside it and three masks:
+
+- **Tree**: every file, tracked or new, matches a named place (glob, who reads it, whose it is). Refused: a file
+  no place takes, a place a move left empty, an empty folder, a missing sidecar, a folder without its manifest, a
+  document its map does not list, a banned kind (renders, env files, a second config format), a tracked link.
+  A new folder is one line in the data file, written after the questions below.
+- **Fixed** (a ratchet): a contract's name, the code that owns it, and how many times it is still typed elsewhere.
+  The count may only fall; a new copy fails the test. Debt is recorded, never hidden and never grown.
+- **Candidates**: ranked suspicions (a literal in several modules, two lists with the same items, the same bytes
+  twice, a path in a doc that is gone, a file nobody names). Never a failure: the top of the list is where the
+  next cleanup starts.
+
+The script is `scripts/entropy.py` in this repository and knows no repository: everything about one is its data
+file, `scripts/entropy.toml`. To adopt it, copy the script into the repo's `scripts/`, run `--init` (one place per
+top-level name, which passes at once), then narrow each `**` and answer each `?`. `--check` is what the test, the
+pre-commit hook and the stop gate run; `--explain <path>` says which place takes a path and which rules judge it;
+`--selftest` plants each disorder. Two columns are checked where the data says how: `reader` (the code that must
+exist and name each file of a place) and `ext` (the only kinds a place takes). The count of suspicions is recorded
+and a rise fails until someone has looked.
+
+Five questions before a file, folder, entity or command is added or moved: who owns this concept already; who
+reads it; whose is it; is there a second copy or a second name; would I find it by guessing the path. No answer
+at once is the finding.
+
+Rules of the sensor itself, each paid for once:
+- **A rule ships with a plant.** The script has a self-test that plants each disorder and expects its refusal by
+  name. A rule matched by substring let an unlisted file through for a day while its commit said "seen failing".
+- **Match whole names**, never substrings; read untracked files too, or the check passes until the commit.
+- **Another party's files are named as foreign**, not exempted silently: the place says whose they are.
+- **A test changes no tracked file.** Measurements are written on request (`UPDATE_X=1`), or the tree is dirty
+  after every run and real changes hide in the noise.
+- **Chain with `&&`**: test, then commit, then merge. A `;` chain merged a broken build.
+
+#### Generated output: day first, one latest, the rest archived
+
+A tool that writes results (renders, exports, reports, builds) writes them where the newest is found without
+searching, because a flat output folder of `<name>.mp4` and `<name>-v2` copies becomes a pile nobody can read:
+- **Group by task**, the brief or job a result answers, not by each attempt's own name: five tries at one
+  brief are one folder, not five that look like five projects. The task is a field the result's spec carries;
+  without one, the root of its id.
+- **The day goes first** in the task folder (the day it began) and in each file (`<date>-<NNN>-<name>`), so a
+  plain listing is the timeline and the counter says which came last.
+- **One stable link to the newest** (`latest.<ext>`) in each task folder; a run that changed nothing is not a
+  new number.
+- **Approved results live apart** (their own folder, hashed, never replaced); working files are cleaned from the
+  approved ones only.
+- **Archive instead of delete**: one command keeps the newest one or two tasks with their latest result and moves
+  everything else to `archive/<date>/`, for a person to take back or delete by hand.
+- **Master and delivery are two specs.** What every result is made at (frame rate, loudness, sample rate) is
+  one constant in the core; what each destination takes (size, bitrate, its own loudness) is one table in
+  the exporter. Neither is typed into a command string, and the sensor's ratchet counts the literal at 0.
+- **The writer checks its own folder.** Output folders are git-ignored, so the tree sensor never sees them: the
+  tool that writes them names a result outside its task folder or a stray file in one, on every run, and one
+  command moves the old layout in.
+
+Prior art, for the parts worth borrowing: architecture fitness functions (Ford, Parsons, Kua), ArchUnit /
+import-linter / dependency-cruiser (who may import whom), ls-lint (names and places), knip and cargo-machete
+(what nobody reads), jscpd (copies), Betterer and other ratchets (a count that may only fall), CODEOWNERS (whose).
+
 ---
 
 ## Feedback Loops — the agent's only ground truth

@@ -22,8 +22,11 @@ The method behind them is [[harness-engineering-summary]].
 
 - [[agent-stack-now]]: the tools the agents use today, one pick per job (living page)
 - [[agent-stack]]: the map of the whole system (harness, registry, solograph, brain, swarm, the box) and the reading order of the series. Start here
-- [[agent-harness-and-always-on-gnome]]: how I run my work through Claude Code, the scheduled jobs, and why they need a box that never sleeps
+- [[agent-harness-and-always-on-gnome]]: how I run my work through Claude Code, the scheduled jobs (19 Orca automations with prechecks and a quota gate since Dec 2026), and the box that never took over
 - [[harness-registry]]: one file per open topic with whose move it is and the next step, a standup that orders them, one core for two profiles
+- [[dream-weekly-pass]]: the weekly pass that checks agent memory against what is true, and one number that judges each fix
+- [[code-entropy]]: three masks (fixed facts, ranked suspicions, a named place for every file) run each agent turn, so disorder in a repository can only fall
+- [[post-deploy-watches]]: a few days of production checks after every shipped change
 - [[project-swarm]]: many coding agents on my own subscriptions, one queue over a laptop and a box, and a test gate that decides what reaches main
 - [[harness-cost-by-model-tier]]: a behavioral harness took a small model from 3 to 10 accepted runs and made it cheaper than the big one unharnessed
 - [[tdd-inside-the-agent-loop]]: agent-run TDD cost 3 to 8 times the tokens with no better tests or design
@@ -48,6 +51,7 @@ The method behind them is [[harness-engineering-summary]].
 - [[claude-5-5-effort-and-cost]]: effort from xhigh to high, always-loaded rules from 37.7 KB to 16 KB
 - [[claude-model-choice-guide-nov-2026]]: Anthropic's 9 Nov 2026 model-choice guide read against a Claude Code setup: effort before model, Haiku 5.5 for subagents
 - [[token-efficient-web-requests]]: 80% fewer tokens per web page by asking for markdown
+- [[rtk-bash-output-compressor]]: a Bash-output hook, 27.5% saved on what it touched but ~1.2M tokens a week, 12x below its own estimate
 - [[claude-subscription-boundary]]: where a Max plan stops being usable as infrastructure
 
 ## Memory

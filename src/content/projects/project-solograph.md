@@ -3,7 +3,7 @@ type: project
 description: "MCP server for a portfolio of projects: symbol search across every repository, full-text search over Claude Code sessions, a knowledge base and external sources. 5 tools, all SQLite FTS5: no graph database, no embeddings."
 title: "solograph — portfolio index and agent memory over SQLite"
 created: 2026-02-07
-updated: 2026-12-04
+updated: 2026-12-18
 tags: [project, open-source, mcp, fts5, sqlite, tree-sitter, rust, agent-memory, company-brain]
 course_module: 2
 course_order: 4
@@ -35,7 +35,7 @@ claude mcp add -s user solograph -- ~/.solo/bin/solograph
 |------|-----------------|
 | `session_search` | Every past prompt and answer, including transcripts Claude Code already deleted. The session asking is left out; a result's `session_id` reads that session's passages for the query |
 | `kb_search` | Markdown knowledge base: title and summary fields above the body, `path` to scope it (`wiki/`), `expand_graph` for up to 3 pages linked by `[[wikilinks]]`; Russian words reach English pages through the KB's alias table |
-| `symbol_search` | Where something is defined, across every project: "montage profile" finds `resolve_montage_profile` and `MontageProfile` |
+| `symbol_search` | Where something is defined, across every project: "montage profile" finds `resolve_montage_profile` and `MontageProfile`. With `mode: "map"` and a `project`: a repo map, that project's files ranked for the question, each with the `line: signature` of its definitions, cut to `budget` tokens (0.24) |
 | `source_search` | YouTube transcripts (timestamped links), ProductHunt, TrustMRR, Telegram; `related` for videos sharing topics, no query for the sources and topics |
 | `project_info` | All projects with stacks and counts, one project's make-up (stack, languages, layers, dependencies), or who uses a package |
 
@@ -104,6 +104,8 @@ Other things the review found: `session_search` had failed on every MCP call for
 `solograph usage` now opens with five numbers, from agent calls only (scripts made 47 of the first 58 logged calls): reach (sessions that searched), hints followed, found, opened (a returned file or session used before the next prompt) and retried within two minutes. Before 0.17, from transcripts with the same definitions: reach 1.8%, found 69% (13 of 45 searches were errors: a month of a broken Python server nobody counted), opened 35%, retried 18%. A first A/B before any log (five prompts that lean on earlier work, `claude -p` from a temp directory, one run each): the agent called solograph on 1 of 5 with 0.16 and 5 of 5 with 0.17, answers right in both, $0.30 vs $0.32 a prompt. With 0.16 it grepped the wiki, which held the answers: for notes grep is the competitor, and solograph's own ground is the sessions.
 
 0.17.1 fixed two things a live run found and the tests could not. Claude Code 2.1.312 speaks the stateless MCP protocol (2026-07-28): no `initialize`, the client's name rides in each request's `_meta`, so the log had recorded no client for any real call while the contract test, still doing the old handshake, passed. And an agent that read a found session by an 8-character prefix of its id, as the tool description allows, scored 0 of 2 on opened; a prefix of 6 or more now counts. Search itself did not move: the top 5 of 199 known-answer queries are identical in 0.16 and 0.17.
+
+**0.24: a repo map, because a measurement asked for one.** Twenty hard "where is X" questions from real sessions in a large TypeScript and Python repository, one headless agent run per arm: grep alone already found 0.90-1.00 of the answers; a list of matching definitions (plain `symbol_search`) added nothing and cost 12% more; a query-ranked map of files with their signatures took 1.9 tool calls off each question (-40%) and a quarter of the tokens at equal recall. A model-written summary index and embeddings were in the same run and lost, so they were not built. The map is `symbol_search` with `mode: "map"` (`solograph symbols --map "<question>" --project X`): files ranked by how their path and definition names match the question, lifted by how many other files of the project mention what they define, cut to 2700 tokens (3000 until the first rerun of that eval: recall 1.00, tool calls halved, output a tenth heavier than the prototype). Use it as the first call in a repository you have not read, then Read the lines it points at; with a known name plain search or Grep is still the tool. Cost on 195 projects (30.7k files, 195k definitions): the store 29.8 → 66.6 MB, a scan from scratch no slower (40 → 34 s, each file read once), a map in 9-11 ms. On 16 questions with a known answer file in solograph itself the answer is in the map 16 times, in the first three 13. Whether it repeats the -40% inside solograph is the open number: the rerun of that eval arm.
 
 **0.9: the second implementation.** For a day after the Rust port the same 12 tools existed twice, in Rust (serving MCP) and in Python (the CLI). Two implementations of one search drift, and drift is what kept `session_search` failing for seven weeks, so every read moved into the binary and Python kept only what writes the sources index: 11 modules and 17 dependencies gone, the Python environment 97 → 34 MB. The tests that remain are the contract itself — the real scrapers write a store, the real binary reads it.
 

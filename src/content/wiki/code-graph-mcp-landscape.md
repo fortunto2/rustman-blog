@@ -32,7 +32,7 @@ Stars measured with `gh api` on 26 Oct 2026. GitHub no longer serves star histor
 | Repo | ★ | Store | Embeddings | MCP | What sets it apart | Forks/day |
 |---|---|---|---|---|---|---|
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 136k | `graph.json` | none, by design | yes + skill | Leiden communities, edges tagged EXTRACTED/INFERRED, git hooks | 100 |
-| [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 88k | JSON | none, but an LLM builds the graph | skills | dashboard; the graph costs tokens to build | 25 |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | 88k | JSON | none, but an LLM builds the graph | skills | dashboard; the graph costs tokens to build | 25 |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | 75k | SQLite + FTS5 | none | yes | FSEvents sync under 1 s, Swift↔ObjC and RN-bridge edges, ~35 languages | 33 |
 | [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | 48k | Kuzu fork | optional | yes | PolyForm Noncommercial; growth has cooled | 2.5 |
 | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | 48k | SQLite + FTS5, Cypher-like | optional, compiled into the binary | yes, 17 tools | one static C binary, hybrid LSP, camelCase-aware tokenizer | 12.5 |

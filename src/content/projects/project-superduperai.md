@@ -3,6 +3,7 @@ type: project
 description: "SuperDuperAI is the umbrella: SuperDuper AI Teknoloji (Turkey, tech park with R&D tax benefits) + SuperDuperAI Corp (USA, Delaware). Not a single product — a portfolio vehicle for building privacy-first AI tools."
 title: "SuperDuperAI — the company behind the products"
 created: 2024-01-01
+updated: 2026-12-19
 tags: [project, company, superduperai, turkey, usa, portfolio]
 project_type: product
 publish: true
@@ -34,7 +35,7 @@ core. How it is made, in posts:
 Every product here goes through the same pipeline, described in the course and in
 [[agent-stack]]: a harness around Claude Code ([[harness-engineering-summary]],
 [[project-solo-factory]]), a niche scored before code ([[seed-niche-scoring]],
-[[launch-playbook-summary]]), then promotion and measurement ([[project-seo-cli]],
+the launch playbook), then promotion and measurement ([[project-seo-cli]],
 [[superduper-analytics]]). Case studies: [[project-visayes]] (data overruled opinion),
 [[project-agent-board]] (an experiment that ended with zero deliveries).
 
@@ -55,8 +56,8 @@ The site's model guides: [Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)](
 
 | Project | Description | Language | Links |
 |---------|-------------|----------|-------|
-| **solo-factory** | Claude Code plugin -- 75 skills, 2 agents for the startup pipeline | Markdown + Python | [GitHub](https://github.com/fortunto2/solo-factory) |
-| **solograph** | Portfolio index and agent memory over MCP -- one binary, SQLite full-text search, 5 tools | Rust | [GitHub](https://github.com/fortunto2/solograph) |
+| **solo-factory** | Claude Code plugin -- 76 skills, 2 agents for the startup pipeline | Markdown + Python | [GitHub](https://github.com/fortunto2/solo-factory) |
+| **solograph** | Portfolio index and agent memory over MCP -- one binary, SQLite full-text search, 5 tools (2 more with a brain KB) | Rust | [GitHub](https://github.com/fortunto2/solograph) |
 | **swarm** | Coding agents in parallel, each task behind a test gate (early, Nov 2026) | Go | [GitHub](https://github.com/fortunto2/swarm) |
 | **openai-oxide** | Idiomatic OpenAI client -- Rust/Node/Python, WebSocket, WASM | Rust | [GitHub](https://github.com/fortunto2/openai-oxide) |
 | **rust-code** | AI terminal coding agent -- TUI, SGR loop, MCP; home of the sgr-agent crate | Rust | [GitHub](https://github.com/fortunto2/rust-code) |
@@ -79,8 +80,6 @@ The site's model guides: [Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)](
 **USA (SuperDuperAI Corp):**
 - Delaware C-Corp
 - For US market products and investor optionality
-
-**Location:** Turkey.
 
 ## Philosophy
 

@@ -9,10 +9,14 @@ publish: true
 source_url: "https://github.com/fortunto2/solo-factory/tree/main/skills/video-promo"
 ---
 
-# /video-promo
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 ````markdown
 # /video-promo
+
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 
 ## Choose the deliverable

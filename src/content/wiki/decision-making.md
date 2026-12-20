@@ -3,7 +3,7 @@ type: hub
 description: "How to make decisions as a solo founder. From mental models to practical frameworks to psychological traps."
 title: "Decision Making"
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-12-18
 tags: [hub, decisions, stream, mental-models]
 publish: true
 index_line: "Decision frameworks, mental models, psychological traps"
@@ -34,5 +34,5 @@ How to make decisions as a solo founder. From mental models to practical framewo
 
 ## Key Sources
 
-- [[stream-framework-summary]] — STREAM Framework (0-principles/stream-framework.md)
+- `0-principles/stream-framework.md` — the archived STREAM prompt (summary merged into [[stream-six-layers]])
 - `0-principles/manifest.md` — Core values

@@ -9,13 +9,14 @@ publish: true
 source_url: "https://github.com/fortunto2/solo-factory/tree/main/skills/video-edit"
 ---
 
-A folder of clips becomes a trailer, a longer episode, or a film of a whole trip. The tools do the
-boring part (shots, quality, beats, speech); the agent picks the story; the person judges. Every
-rule below was paid for by a cut someone called boring or broken. If the project has its own
-editing skill, that one holds the commands; this one holds the rules.
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 ````markdown
 # video-edit — footage to a film, the agent as editor
+
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 A folder of clips becomes a trailer, a longer episode, or a film of a whole trip. The tools do the
 boring part (shots, quality, beats, speech); the agent picks the story; the person judges. Every

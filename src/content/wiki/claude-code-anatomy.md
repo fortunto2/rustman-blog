@@ -142,3 +142,4 @@ The architectural tension: **immediate capability amplification vs long-term pre
 - GitHub: `VILA-Lab/Dive-into-Claude-Code`
 - Review: arxiviq.substack.com/p/dive-into-claude-code-the-design
 - Target: Claude Code v2.1.88 (TypeScript source)
+- [[rtk-bash-output-compressor]] — a PreToolUse hook in practice: rewrites Bash commands, measured saving, and the partial-output risk

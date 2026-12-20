@@ -1,7 +1,7 @@
 ---
 type: project
-description: "36 free, open-source audio plugins in Rust (CLAP/VST3/AU) for macOS and Windows: EQ, compressors, reverbs, vocal tools, a spatial panner and 7 instruments including a Bashkir jaw harp. Every parameter is reachable by an AI agent over MCP. One installer."
-title: "SuperDuper DSP — 36 free Rust audio plugins an AI agent can mix with"
+description: "37 free, open-source audio plugins in Rust (CLAP/VST3/AU) for macOS, Windows and Linux: EQ, compressors, reverbs, vocal tools, a spatial panner and 7 instruments including a Bashkir jaw harp. Every parameter is reachable by an AI agent over MCP. One installer."
+title: "SuperDuper DSP — 37 free Rust audio plugins an AI agent can mix with"
 created: 2026-06-24
 tags: [creative, project, open-source, rust, clap, vst3, au, audio, dsp, daw, reaper, ableton, mcp, agents]
 project_type: tool
@@ -9,19 +9,38 @@ app_category: MultimediaApplication
 publish: true
 source_url: "https://github.com/fortunto2/superduper-dsp"
 github: fortunto2/superduper-dsp
-index_line: "SuperDuper DSP: 36 free open-source Rust audio plugins (CLAP/VST3/AU), one macOS installer. Every parameter on an MCP bus, so Claude/Cursor/Codex can measure and mix. Kubyz jaw harp, Space panner, MIT"
+index_line: "SuperDuper DSP: 37 free open-source Rust audio plugins (CLAP/VST3/AU), installers for macOS, Windows, Linux. Every parameter on an MCP bus, so Claude/Cursor/Codex can measure and mix. Kubyz jaw harp, Space panner, MIT"
 cover: https://rustman.org/covers/project-superduper-dsp.webp
 ---
 
 # SuperDuper DSP
 
-36 audio plugins written in Rust, free and MIT-licensed: the everyday mixing set (EQ, compressors, reverbs, de-esser, limiter, meters), vocal tools and a three-mode denoiser, a surround panner, and 7 instruments. They run in any host that loads CLAP, VST3 or Audio Unit. What makes them different: every plugin publishes what it hears on a shared bus, and an AI agent can read that bus and turn every knob over MCP.
+37 audio plugins written in Rust, free and MIT-licensed: the everyday mixing set (EQ, compressors, reverbs, de-esser, limiter, meters), vocal tools and a three-mode denoiser, a surround panner, and 7 instruments. They run in any host that loads CLAP, VST3 or Audio Unit. What makes them different: every plugin publishes what it hears on a shared bus, and an AI agent can read that bus and turn every knob over MCP.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:1.5em 0">
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png" alt="SuperDuper Soothe plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/denoise.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/denoise.png" alt="SuperDuper Denoise plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/compressor.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/compressor.png" alt="SuperDuper Compressor plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/eq.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/eq.png" alt="SuperDuper EQ plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wave.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wave.png" alt="SuperDuper Wave plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/kubyz.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/kubyz.png" alt="SuperDuper Kubyz plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocoder.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocoder.png" alt="SuperDuper Vocoder plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/reverb.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/reverb.png" alt="SuperDuper Reverb plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
+</div>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0">
 <a href="https://github.com/fortunto2/superduper-dsp/releases/latest/download/SuperDuperDSP-macos-arm64.pkg" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#16a34a;color:#fff;font-weight:600;text-decoration:none">macOS installer (Apple silicon)</a>
 <a href="https://github.com/fortunto2/superduper-dsp/releases/latest/download/SuperDuperDSP-windows-x64-Setup.exe" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none">Windows installer (x64)</a>
+<a href="https://github.com/fortunto2/superduper-dsp/releases/latest/download/SuperDuperDSP-linux-x64.tar.gz" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#ea580c;color:#fff;font-weight:600;text-decoration:none">Linux (x64)</a>
 <a href="https://github.com/fortunto2/superduper-dsp/releases/latest" style="display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none">All downloads</a>
 </div>
+
+Or from a terminal:
+
+```bash
+brew install --cask fortunto2/tap/superduper-dsp      # macOS
+curl -fsSL https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/installer/linux/install.sh | bash   # Linux, into ~/.clap and ~/.vst3
+```
 
 ### macOS
 
@@ -36,6 +55,10 @@ The package isn't notarized yet, so the first time macOS may refuse to open it: 
 ### Windows
 
 `Setup.exe` installs CLAP into `C:\Program Files\Common Files\CLAP` and, if ticked, the VST3 wrappers. Agent tools aren't in the Windows installer yet.
+
+### Linux
+
+Since v0.21.1: CLAP and VST3 for x64, from the `.tar.gz` (`./install.sh`) or the curl line above, into `~/.clap` and `~/.vst3`.
 
 ### The setup I'd recommend: CLAP in REAPER
 
@@ -76,6 +99,7 @@ Single plugins have their own zips on the [release page](https://github.com/fort
 **Voice**
 - **Vocal**: de-esser that follows the sibilance, plosive killer, hum and click removal.
 - **Denoise**: three modes behind one knob set. *Spectral* learns or tracks the noise floor (+13.8 dB SNR on bursts in white noise, +17.6 dB with a learned profile, a held tone kept intact); *Dereverb* cuts a room tail by 13 dB between syllables, for voice only; *Neural* is RNNoise in pure Rust, +8.9 dB on voice in noise at 48 kHz, 180× faster than real time in stereo. Mix on every mode, the learned profile saved with the project. The same code runs offline on a whole file, which is how video footage gets cleaned.
+- **Audio2MIDI**: play or sing into it and get MIDI notes out (a local Basic Pitch port); the notes are saved as `.mid` and handed to the agent.
 - **Tune**: pitch correction to a scale, to MIDI notes or to another track; hard T-Pain at 0 ms.
 - **Pitch**: pitch and formant shift, a voice engine plus a polyphonic one that can change the key of a whole mix.
 - **Double**: a doubler that drifts like a second take, not like a chorus; Tuned modes snap the doubles to the key.
@@ -92,8 +116,51 @@ Single plugins have their own zips on the [release page](https://github.com/fort
 - **Wave**: wavetable bass and lead, draw your own waveform, Serum-compatible wavetable export.
 - **Kubyz**: physical model of the Bashkir jaw harp, with a vowel pad that shapes it like a mouth.
 - **Drum**: 6 synth voices, each pad can also play a sample or both; moves the kick to the song's key.
-- **Piano**: SFZ player, matches sfizz within 0.3 dB on Salamander Grand.
+- **Piano**: SFZ player, matches sfizz within 0.3 dB on Salamander Grand. Samples aren't bundled: one command fetches Salamander Grand V3 (CC-BY 3.0, ~715 MB), and [five more free packs](https://github.com/fortunto2/superduper-dsp/blob/main/effects/superduper-piano/README.md#more-free-packs) (grands, a Rhodes, CP80/Wurlitzer) are listed with their licenses.
 - **Sampler**, **Pad**, **Ambient** (a generator that plays drones by itself), **Wind** (kurai, nay, howling wind; also works as an effect).
+
+<details>
+<summary>Every plugin window (36 screenshots, rendered headless from the plugins themselves; Piano to follow)</summary>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:1em 0">
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/eq.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/eq.png" alt="eq" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/lineq.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/lineq.png" alt="lineq" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/compressor.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/compressor.png" alt="compressor" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/multiband.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/multiband.png" alt="multiband" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/saturator.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/saturator.png" alt="saturator" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/limiter.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/limiter.png" alt="limiter" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png" alt="soothe" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/spectrum.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/spectrum.png" alt="spectrum" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/midside.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/midside.png" alt="midside" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/reverb.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/reverb.png" alt="reverb" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/supermass.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/supermass.png" alt="supermass" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/delay.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/delay.png" alt="delay" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/chorus.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/chorus.png" alt="chorus" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/filter.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/filter.png" alt="filter" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/looper.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/looper.png" alt="looper" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/space.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/space.png" alt="space" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocal.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocal.png" alt="vocal" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/denoise.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/denoise.png" alt="denoise" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/tune.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/tune.png" alt="tune" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/pitch.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/pitch.png" alt="pitch" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/double.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/double.png" alt="double" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocoder.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/vocoder.png" alt="vocoder" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/formant.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/formant.png" alt="formant" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/morph.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/morph.png" alt="morph" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/audio2midi.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/audio2midi.png" alt="audio2midi" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/granular.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/granular.png" alt="granular" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/stretch.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/stretch.png" alt="stretch" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/harmonic.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/harmonic.png" alt="harmonic" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/nam.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/nam.png" alt="nam" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wave.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wave.png" alt="wave" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/kubyz.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/kubyz.png" alt="kubyz" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/drum.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/drum.png" alt="drum" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/sampler.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/sampler.png" alt="sampler" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/pad.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/pad.png" alt="pad" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/ambient.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/ambient.png" alt="ambient" loading="lazy" style="width:100%;border-radius:4px"></a>
+<a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wind.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/wind.png" alt="wind" loading="lazy" style="width:100%;border-radius:4px"></a>
+</div>
+</details>
 
 ## Working with an agent
 
@@ -123,7 +190,7 @@ The video skills that use them (scores for travel films, chords lifted from foot
 ## Principles
 
 - **Measured, not tuned by ear.** Every plugin passes the official `clap-validator`; each has checked-in quality snapshots (THD, aliasing, levels) that run on every release build; the mix tools are checked against 15 scenes with known answers before their output is trusted. When the validator found 34 real failures that an old report had printed as zero, they were fixed, not hidden.
-- **One plugin, one job.** 36 small plugins instead of one channel strip.
+- **One plugin, one job.** 37 small plugins instead of one channel strip.
 - **Offline.** No accounts, no license server, no telemetry. The audio never leaves the machine.
 - **Open.** MIT license, Rust, source on [GitHub](https://github.com/fortunto2/superduper-dsp).
 
@@ -140,7 +207,7 @@ Where it's weaker:
 
 - **Young.** Started in 2026; the GUIs are functional, not polished.
 - **Not notarized.** The installer is unsigned by Apple, so the first launch needs a right-click → Open, and the plugins are ad-hoc signed.
-- **Platforms:** macOS on Apple silicon and Windows x64. No Intel Mac, no Linux build yet.
+- **Platforms:** macOS on Apple silicon, Windows x64 and Linux x64. No Intel Mac.
 - **One developer**, built for my own music first. Bugs get fixed fast, but there is no support team.
 
 New to this? Start with the musician's guide, [[creative-music-with-claude]].

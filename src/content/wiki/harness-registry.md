@@ -3,6 +3,7 @@ type: concept
 title: "The registry: one file per open topic, and a core that two profiles share without sharing a byte"
 description: "How my agent harness remembers what is open: a JSON file per topic with whose move it is and the next step, a standup that orders them, health checks with a cadence, jobs with evidence, and hooks that put the brief into every Claude Code session; one identity-free Python core serving a personal and a client profile."
 created: 2026-11-18
+updated: 2026-12-18
 tags: [agents, harness, registry, claude-code, standup, hooks, harness-core, task-management, series]
 course_module: 3
 course_order: 3
@@ -121,6 +122,29 @@ flowchart TB
 
 The only link between core and profile is one environment variable, `HARNESS_ROOT`, set by the dispatcher before anything is imported. The failure that would make a shared core worse than two copies is a write landing in the other profile's files, so there is a test for exactly that: it builds two throwaway profiles, adds a topic to one and stamps the standup in the other, and asserts that neither saw the other's registry, state or config. It is one of the 68.
 
+### Update, 18 Dec 2026: the second half moved in
+
+A month later the core held the registry, but each profile had grown its own copies of everything
+around it: a job watchdog, post-deploy watches, a proposals queue, a commit scanner, tab tidying for
+the agent app, a quota gate, a director board, a task-queue wrapper, a loop generator. Two profiles had
+built the same ten things twice, each with a piece the other lacked. In one day they moved into the
+core: one commit per piece, each profile's script replaced by a 15-27 line shim, the director board
+went from 304 lines to 59 in my profile. The core is now 119 commits, 27 tools, 818 tests and a
+130-step golden recording that must stay byte-identical.
+
+What the move taught:
+
+- **A shim inherits the caller's Python.** A scheduled job on a bare PATH found the system Python 3.9
+  and the core failed on import. The core now re-executes itself under a 3.11+ interpreter it finds.
+- **Config, not code, is the difference.** Every profile-specific value (where jobs log, which git
+  author addresses are the owner's, which data directory the second agent app uses) became a key in
+  the profile's config. One rule reads a path from it: `~` expanded, relative under the profile.
+- **A new watchdog's first red was not a failure.** The job check flagged a daily loop as failed
+  twice; the run had ended on a question to the owner, which the agent app reports as a dispatch
+  failure. The board now shows it as waiting.
+- **One reader of the outside system.** The Orca panel and the board used to ask Orca separately;
+  now `director loops` reads it once and both render the same answer.
+
 ## A topic id as the link between systems
 
 When swarm arrived (see [[project-swarm]]), the question was where a coding task's state should live. The answer was not a shared database. A topic id (`life2film-10k`, or one item, `life2film-10k#3`) is the key that a swarm task, a captured note and a commit all carry. swarm owns the task's state, the registry owns why the work exists and whose move it is, and the brain owns what was learned.
@@ -156,5 +180,7 @@ The registry keeps a read model of its swarm tasks, `Topic.swarm` (`T7 -> merged
 - [[agent-stack]]: the map of the whole series
 - [[agent-harness-and-always-on-gnome]]: the harness around the registry, and the box it runs on
 - [[project-swarm]]: the task queue that reports into topics
+- [[post-deploy-watches]]: the watch tool that moved into the core
+- [[dream-weekly-pass]]: the weekly pass over memory, one spec for both profiles
 - [[company-brain]]: the notes and nightly loop that name a topic
 - [[solograph-rebuilt-one-binary]]: the search the brief points to, next in the series

@@ -9,14 +9,14 @@ publish: true
 source_url: "https://github.com/fortunto2/solo-factory/tree/main/skills/video-reverse"
 ---
 
-A reference video goes in; a layered breakdown comes out: per shot the production method (filmed, AI,
-3D, code, screen recording), camera, light, grade, captions, sound, and what it would take to remake.
-The engine is **rea-video** by JuneYaooo (Apache-2.0, https://github.com/JuneYaooo/rea-video); this skill is
-the way we run it: local only, the agent as the vision model, and the output wired into
-`solo:ad-video` and `solo:video-edit`. Everything below was run on a 29 s 720p clip.
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 ````markdown
 # video-reverse: how was this video made, shot by shot
+
+> **Studio first.** If the machine has SuperDuper Studio (a `studio` skill, or `command -v studio`), start the job there:
+> it routes the film to its own commands, prices paid steps and logs what it could not do. This skill is the method for its part.
 
 A reference video goes in; a layered breakdown comes out: per shot the production method (filmed, AI,
 3D, code, screen recording), camera, light, grade, captions, sound, and what it would take to remake.

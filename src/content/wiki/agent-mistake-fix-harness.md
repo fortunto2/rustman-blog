@@ -40,3 +40,4 @@ The many-agents version of this is the gate in [[project-swarm]]: the worker nev
 [[cheap-model-delegation-boundary]] — this principle applied to cost rather than correctness: Portal does not ask the agent to use the cheap model for big files, it BLOCKS the read with a PreToolUse hook and redirects it.
 
 - [[running-production-with-agents-2026]] — the same ratchet seen from production SRE: teams that remove the capability (a deploy target that cannot expose an app, a governor on agent tool calls) instead of writing a rule, and our gaps against that
+- [[repo-structure-sensor]]: the same loop applied to where files live (a named place for every file, checked by a script)

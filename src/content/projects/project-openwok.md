@@ -16,7 +16,7 @@ cover: https://rustman.org/covers/project-openwok.webp
 
 Open-source food delivery platform focused on transparent pricing, portable infrastructure, and a path toward self-hosted federation.
 
-**Live:** [openwok.superduperai.co](https://openwok.superduperai.co)
+**Status:** parked December 2026; the demo at openwok.superduperai.co is offline (its Supabase project was deleted)
 
 ## Architecture
 
@@ -68,6 +68,6 @@ Rust (Dioxus 0.7, axum, rusqlite), Cloudflare Containers, Supabase Auth, Stripe.
 ## Links
 
 - [GitHub](https://github.com/fortunto2/OpenWok)
-- [Live](https://openwok.superduperai.co)
+- Demo (offline since December 2026): openwok.superduperai.co
 - [[project-superduperai]] — part of the product portfolio
 - [[privacy-as-architecture]] — self-hosted path, transparent pricing

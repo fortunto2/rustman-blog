@@ -3,6 +3,7 @@ type: project
 description: "AI platform that turns everyday moments into meaningful montages. Rust core (video-analyzer, 18 crates), an iPhone app live since August 2026 and Life2Film Studio, an agent-first video editor for Mac. The original dream since 2014; the first, web version had 1M+ registrations by 2021."
 title: "Life2Film — turn everyday moments into meaningful montages"
 created: 2014-01-01
+updated: 2026-12-19
 tags: [creative, project, ios, life2film, video, ai, montage, flagship, rust, wasm]
 project_type: app
 publish: true
@@ -15,7 +16,7 @@ cover: https://rustman.org/covers/project-life2film.webp
 
 AI platform that automatically creates beautiful films from your everyday videos — selecting worthy moments, matching music, preserving memories and emotions.
 
-**Status, November 2026:** Life2Film is the one product I work on (since 14 November). The iPhone app is live, Life2Film Studio for Mac is the agent-first editor where Claude reads the film and proposes cuts, and my own travel films are cut with it: [[creative-video-with-claude]], [[creative-video-agent-cut]].
+**Status, December 2026:** Life2Film is the one product I work on (since 14 November). The iPhone app is live, Life2Film Studio for Mac is the agent-first editor where Claude reads the film and proposes cuts, and my own travel films are cut with it: [[creative-video-with-claude]], [[creative-video-agent-cut]].
 
 > "Start collecting experiences, not money. You are the sum of your experiences... Only your memories and impressions don't lose their value"
 
@@ -53,9 +54,9 @@ AI watches your videos, finds the best moments, adds music, and creates a film. 
 | `va-wasm` | WebAssembly build for browser |
 | `va-gui-dioxus` | Desktop GUI (Dioxus/Rust) |
 
-**Platforms** (as of Oct 2026):
-1. **iOS** — live in the [App Store](https://apps.apple.com/app/id6761656888) since 13 Aug 2026 (1.15 on sale since 28 Oct); Android later
-2. **Mac** — [Life2Film Studio](https://life2film.com/studio/), the agent-first video editor (0.4, Nov 2026): a native timeline editor that plays a film from the original files, where Claude or another agent reads the film, looks at frames and proposes cuts you accept. Sound runs through live CLAP plugins ([[project-superduper-dsp]]). The earlier Studio (0.3, Dioxus) did the analysis and the montage on the Mac
+**Platforms** (as of Dec 2026):
+1. **iOS** — live in the [App Store](https://apps.apple.com/app/id6761656888) since 13 Aug 2026 (1.32 on sale in December); Android later
+2. **Mac** — [Life2Film Studio](https://life2film.com/studio/), the agent-first video editor (0.4, since Nov 2026): a native timeline editor that plays a film from the original files, where Claude or another agent reads the film, looks at frames and proposes cuts you accept. Sound runs through live CLAP plugins ([[project-superduper-dsp]]). The earlier Studio (0.3, Dioxus) did the analysis and the montage on the Mac
 3. **Web** — an earlier WASM/web version existed and is retired; the `va-wasm` crate remains in the engine
 
 ## Vision
@@ -82,7 +83,7 @@ Cross-platform bridges: WASM for web, [PyO3](https://pyo3.rs/) for Python, [UniF
 
 ## The Story
 
-Started in 2014 as a website. The first version, a website, passed 1M registrations by 2021, nearly all from search, but the technology wasn't ready, and that version closed in 2021; in that form it no longer works. The dream never left: Life2Film is rewritten from scratch around the same idea, as a mobile-first app. SuperDuperAI is the second chapter. Now AI can do what was impossible then: understand video content, detect emotions, match music, create meaningful edits automatically.
+The first version, a website started in 2014, passed 1M registrations by 2021, nearly all from search, but the technology wasn't ready, and that version closed in 2021. The dream never left: Life2Film is rewritten from scratch around the same idea, as a mobile-first app. SuperDuperAI is the second chapter. Now AI can do what was impossible then: understand video content, detect emotions, match music, create meaningful edits automatically.
 
 ## Stack
 

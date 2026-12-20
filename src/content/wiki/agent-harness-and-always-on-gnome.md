@@ -3,6 +3,7 @@ type: concept
 title: "My agent harness, and a Gnome that never sleeps: an always-on Claude Code supervisor on a $5 VPS"
 description: "How I run my work through Claude Code agents: the harness that steers and checks them, the scheduled jobs that already run on my laptop, why they need a box that never sleeps, what that box costs in October 2026, where a week of agent usage actually went, and the rules I hand people who are starting with agents."
 created: 2026-10-31
+updated: 2026-12-18
 tags: [harness-engineering, claude-code, agents, vps, self-hosting, scheduled-jobs, ovh, usage-limits, subagents, ops]
 publish: true
 github: fortunto2/solo-factory
@@ -37,7 +38,7 @@ The surprise of the week was the last row. I went looking for a server because m
 
 A coding agent is a model plus everything around it. The word is literal: a harness is horse tack. The model is a strong horse, and the bridle, saddle and stirrups decide whether it goes where you need. The model I cannot change; everything around it is mine. It is also the third step most people climb: first prompt engineering (magic words), then context (what the model sees), then the harness and the loop it runs in. I split the harness into two halves.
 
-**Feedforward** steers the agent before it acts: `CLAUDE.md` files per project, rules that load in every session (routing, privacy, where skills live), and 75 skills for recurring work, from scaffolding an app to publishing a post. When the agent makes a mistake, I fix the harness, not the prompt: a line in `CLAUDE.md`, a linter rule, a test. The same mistake should happen once ([[agent-mistake-fix-harness]]).
+**Feedforward** steers the agent before it acts: `CLAUDE.md` files per project, rules that load in every session (routing, privacy, where skills live), and 76 skills for recurring work, from scaffolding an app to publishing a post. When the agent makes a mistake, I fix the harness, not the prompt: a line in `CLAUDE.md`, a linter rule, a test. The same mistake should happen once ([[agent-mistake-fix-harness]]).
 
 **Sensors** check the agent after it acts, at three points:
 
@@ -246,6 +247,37 @@ I showed this setup to a researcher friend who is new to agents, and most of the
 ## What's next
 
 The Gnome takes over the 13 jobs once the box is up: the inbox sweep, the standup, the channel post, the nightly indexes. Two more have joined the list since this post: the brain's nightly loop ([[company-brain]]) and a swarm coordinator for my own profile ([[project-swarm]]). The repo-only jobs, like answering new GitHub issues or a weekly link check of this wiki, move to cloud scheduled tasks triggered by GitHub events and the clock. The laptop goes back to being a laptop.
+
+## Update, 18 December 2026: what actually runs
+
+The box never took over. Seven weeks later the jobs still run on the laptop, but not as `launchd`
+slots: they are **19 enabled automations in Orca**, the app I run my agent tabs in, each a
+scheduled agent run with a precheck. What changed is less the place than the shape of a job:
+
+- **A job is a pointer.** The prompt is one line, `Program: <file>.md, run it whole`; the method
+  lives in that versioned file, so changing a job is a commit, not an edit in a settings screen.
+  Every program ends with the same last act (blockers to the registry, one line to a log, and the
+  questions for me asked as a short wizard in the run's own tab).
+- **A precheck decides whether to spend.** A shell command before the agent starts: exit 0 runs,
+  anything else skips. Most are cheap "is there anything to do" tests (new replies, overdue checks).
+  The token-heavy ones go through a quota gate that skips when the week's limit is past a cap:
+  on 13-16 Dec, with the week at 98-100%, the wiki, social and research loops skipped and the
+  essential ones ran.
+- **Silence is checked.** A job that stops running leaves no error. A watchdog (`silent-jobs`)
+  marks red an automation whose last run failed or is older than twice its period. Its first two
+  reds taught it two things: a run that ends on a question to me is *waiting*, not failed; and a
+  precheck that only printed an error (a `cd` into a deleted folder) is *broken*, not "nothing to do".
+  The second one had hidden a weekly job for a week.
+- **One board.** A `director` command (and a panel in Orca drawn from it) shows every automation,
+  its last runs, what it cost, and the open tabs it left. Its most expensive line is the weekly
+  memory pass, about $26 a run; see [[dream-weekly-pass]].
+- **Production gets watched.** A shipped change gets a few days of checks, run every 30 minutes
+  inside an automation that already runs that often: [[post-deploy-watches]].
+
+All of it lives in the shared core described in [[harness-registry]], so the client profile runs the
+same code with its own config. The Gnome's idea survived (scheduled agents, a log per run, a watchdog,
+a board), only the always-on box did not: a laptop that is open most of the day, plus a quota gate,
+turned out to be enough.
 
 ## Glossary
 

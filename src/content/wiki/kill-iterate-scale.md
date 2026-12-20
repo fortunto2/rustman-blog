@@ -25,7 +25,7 @@ Core value: **predetermined numbers remove emotional attachment.** When the kill
 
 This is the antidote to sunk cost fallacy. Spent 3 days — signups 0 — KILL. Not "maybe tweak the marketing," but KILL.
 
-- [[launch-playbook-summary]] — origin: section 5
+- origin: section 5 of the launch playbook (`1-methodology/launch-playbook.md`, published at /wiki/launch-playbook/)
 - [[decision-framework-5-steps]] — kill/iterate/scale = step 5 (Execution) with predetermined thresholds
 - [[optimizer-syndrome]] — predetermined thresholds = satisficing for go/no-go decisions
 - [[antifragile-life-design]] — fast kill = limiting downside in the barbell
