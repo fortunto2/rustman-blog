@@ -78,3 +78,5 @@ Python are the same idea. What matters is that the schema is enforced at the bou
 - [[jev-system-one]] — the opposite bet: Jev/Laya answer a closed Choice/Score/Noul taxonomy with calibrated confidence per answer, instead of arbitrary schemas with none
 
 - See also: [[effect-ts-for-agents]] — Effect, the TypeScript reliability layer around execution, and when it is worth its learning curve.
+
+- [[code-mode-agents]]: the same code-mode idea applied to the whole tool surface, with measured numbers and the cases where a plain tool union still wins

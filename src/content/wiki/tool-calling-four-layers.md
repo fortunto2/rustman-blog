@@ -48,3 +48,5 @@ Key references for going deep: vLLM source (tool parsers), model `tokenizer_conf
 - [[harness-engineering-summary]] — understanding the tool calling contract is part of "know your tools" in harness engineering
 - [[context-engineering]] — chat templates are literally context engineering: what the model sees is shaped by the template, not just your prompt
 - [[sgr-deep-dive]] — SGR deep dive: the theory behind constrained decoding (layer 3)
+
+- [[code-mode-agents]] — code mode generalized: Cloudflare, Anthropic programmatic tool calling, Pi Codemode, numbers and where it fits our stack

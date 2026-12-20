@@ -38,3 +38,5 @@ LLM agents (Claude Code, Codex, Gemini CLI) run with full filesystem access. San
 - [[cloudflare-computer-agent-runtime]] — the same isolation at cloud scale, where the driver is unit economics rather than trust: an isolate per agent instead of a VM per agent
 
 - [[running-production-with-agents-2026]] — sandboxing bounds the damage on one machine; the panel's governor bounds it across every agent and system, with one permission graph and one log
+
+- [[code-mode-agents]]: a sandbox for agent-written tool code (no network, host holds the keys), the narrower cousin of a VM per agent

@@ -34,6 +34,8 @@ The method behind them is [[harness-engineering-summary]].
 - [[claude-code-channels]]: channels push outside events into an open session: my Telegram bot wired into the session that runs my day, a voice, a 40-line channel for your own product
 - [[mcp-events]]: the MCP extension for server-to-agent events (poll, push, webhook); what it would replace in our tick loop, and why not yet
 - [[claude-code-anatomy]]: Claude Code reverse-engineered: the seven-part loop, five layers of compaction, deny-first permissions
+- [[code-mode-agents]]: code mode in general (Cloudflare, Anthropic, Pi): the agent writes a program that calls tools in a sandbox; vendor numbers, where it loses, where it fits our stack, what never goes through it
+- [[tree-sessions-agents]]: sessions as a tree (Pi /tree, Claude Code /rewind and --fork-session, Codex /fork) mapped onto attempt, keep-or-revert loops
 - [[claude-code-code-mode]]: Code Mode, where the model writes JavaScript that makes the tool calls: measured on one task, half the model calls, a quarter fewer tokens, 2.4x slower; hooks still see every call
 - [[self-improving-harness]]: a Nov 2026 paper says harnesses should diagnose, patch, validate and deploy their own code; mapped onto my sensors, case log and nightly loops, with the gaps: no deploy gate, a checker the agent can edit, no early-stop rule
 - [[commerce-agent-blueprint]]: one agent with skills beats subagents; guardrails live in the harness, not the prompt
