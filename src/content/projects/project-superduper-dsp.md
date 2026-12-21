@@ -218,6 +218,7 @@ New to this? Start with the musician's guide, [[creative-music-with-claude]].
 ## Connections
 
 - [[creative-music-with-claude]] — the same suite driven by Claude in REAPER: setup, what to ask, what I learned. Written for musicians.
+- [[project-opensoundtrack]] — music and cuts from one plan: the soundtrack crate that renders on these plugins.
 - [[creative-video-with-claude]] — the soundtrack side of the travel films: themes played in the footage, re-played with these plugins.
 - [[project-superduperai]] — same SuperDuper brand; this is the audio-DSP arm of the portfolio, the products half of the consulting+products barbell.
 - [[project-kubizbeat]] — the **Kubyz** instrument here is the same Bashkir jaw-harp physical model that powers KubizBeat. Cultural-preservation DSP reused as a synth voice; shared physical-modeling code.
