@@ -16,7 +16,7 @@ index_line: "OpenSoundtrack: an open format + Rust CLI where one dramaturgy driv
 
 One plan drives both the music and the edit. A template says what a piece does section by section: intro, build, hit, drop, outro. `soundtrack` writes music for that plan on our own instruments, and the cut plan comes **from the music**. Every section change and every hit becomes a slot boundary, so the shots an editor or an agent drops into the slots already land on the downbeats. When the film exists first, `fit-music` bends the music to it, and `fit-cuts` moves proposed cuts onto the grid.
 
-It is a crate in the [[project-superduper-dsp]] repository, `crates/soundtrack`, and it renders through the same plugins, so a track sounds the same in a DAW, in Studio and offline.
+It is the Rust package `opensoundtrack` in the [[project-superduper-dsp]] repository (`crates/soundtrack`), and it renders through the same plugins, so a track sounds the same in a DAW, in Studio and offline.
 
 ## What it does
 
@@ -41,18 +41,21 @@ Styles are data, one TOML each: house, techno-drive, lofi, hiphop, afro, pop, ci
 
 ## Try it
 
+On crates.io: [opensoundtrack](https://crates.io/crates/opensoundtrack).
+
 ```bash
+cargo install opensoundtrack                     # the soundtrack CLI
 git clone https://github.com/fortunto2/superduper-dsp && cd superduper-dsp
-cargo run -p soundtrack -- templates
-cargo run -p soundtrack -- realise ad-30 --theme theme.json --length 30 --out out/
-cargo run -p soundtrack -- rpp export out/arrangement.json      # open it in REAPER
+cargo run -p opensoundtrack -- templates
+cargo run -p opensoundtrack -- realise ad-30 --theme theme.json --length 30 --out out/
+cargo run -p opensoundtrack -- rpp export out/arrangement.json      # open it in REAPER
 ```
 
-Format and every command: [docs/open-soundtrack.md](https://github.com/fortunto2/superduper-dsp/blob/main/docs/open-soundtrack.md). For agents there is a `soundtrack` skill in the plugin's `agent-skills`.
+The format is specified in one versioned document, [OpenSoundtrack 0.1](https://github.com/fortunto2/superduper-dsp/blob/main/crates/soundtrack/SPEC.md), with a [JSON schema](https://github.com/fortunto2/superduper-dsp/blob/main/crates/soundtrack/schema/opensoundtrack.json) that every shipped example is tested against. Every command: [docs/open-soundtrack.md](https://github.com/fortunto2/superduper-dsp/blob/main/docs/open-soundtrack.md). For agents there is a `soundtrack` skill in the plugin's `agent-skills`.
 
 ## Where it is going
 
-- Its own crate on crates.io and its own repository, with the format spec versioned apart from the plugins.
+- On crates.io as `opensoundtrack`: the package is ready and passes a publish dry run; the spec is already versioned apart from the plugins. Its own repository comes after the render core is a library.
 - The render core in pure Rust for iOS and the web (wasm), deterministic by seed, with no plugin loading in the render path. Third-party plugins stay a desktop extra.
 - More styles from real tracks: a REAPER snapshot of a finished mix becomes a style (`style-from-snapshot`).
 
