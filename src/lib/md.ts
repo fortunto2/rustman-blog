@@ -133,7 +133,8 @@ function sectionOf(slug: string): string | undefined {
   return LINK_SECTIONS.find(s => existsSync(join(dir, s, `${slug}.md`)));
 }
 
-export const WIKILINK = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+// In a table the pipe is escaped, [[slug\|label]]: the backslash is not part of the slug.
+export const WIKILINK = /\[\[([^\]|\\]+)(?:\\?\|([^\]]+))?\]\]/g;
 
 // Code is literal: `[[agent.menu]]` in a TOML sample is an array of tables, not a link.
 // Applies fn to the text outside fenced blocks and inline code spans only.

@@ -7,9 +7,9 @@
 /wiki/stream-framework/ /skills/stream/ 301
 /wiki/stream-framework.md /skills/stream.md 301
 # 2026-12-18: the STREAM source summary merged into the concept page.
-/wiki/stream-framework-summary /wiki/stream-six-layers/ 301
-/wiki/stream-framework-summary/ /wiki/stream-six-layers/ 301
-/wiki/stream-framework-summary.md /wiki/stream-six-layers.md 301
+/wiki/stream-framework-summary /wiki/principles-card/ 301
+/wiki/stream-framework-summary/ /wiki/principles-card/ 301
+/wiki/stream-framework-summary.md /wiki/principles-card.md 301
 # 2026-12-18: the launch playbook summary restated the published playbook itself.
 /wiki/launch-playbook-summary /wiki/launch-playbook/ 301
 /wiki/launch-playbook-summary/ /wiki/launch-playbook/ 301
@@ -167,3 +167,21 @@
 /wiki/build-your-own-auto-montage-rust/ /wiki/auto-montage-principles/ 301
 /wiki/build-your-own-auto-montage-rust /wiki/auto-montage-principles/ 301
 /wiki/build-your-own-auto-montage-rust.md /wiki/auto-montage-principles.md 301
+/wiki/stream-six-layers/ /wiki/principles-card/ 301
+/wiki/stream-six-layers /wiki/principles-card/ 301
+/wiki/stream-six-layers.md /wiki/principles-card.md 301
+/wiki/decision-framework-5-steps/ /wiki/principles-card/ 301
+/wiki/decision-framework-5-steps /wiki/principles-card/ 301
+/wiki/decision-framework-5-steps.md /wiki/principles-card.md 301
+/wiki/background-jobs-ladder/ /wiki/infra-two-tools/ 301
+/wiki/background-jobs-ladder /wiki/infra-two-tools/ 301
+/wiki/background-jobs-ladder.md /wiki/infra-two-tools.md 301
+/wiki/ace-music-v1/ /wiki/music-ai/ 301
+/wiki/ace-music-v1 /wiki/music-ai/ 301
+/wiki/ace-music-v1.md /wiki/music-ai.md 301
+/wiki/agent-self-discipline/ /wiki/agent-practices-now/ 301
+/wiki/agent-self-discipline /wiki/agent-practices-now/ 301
+/wiki/agent-self-discipline.md /wiki/agent-practices-now.md 301
+/wiki/posthog-cross-platform/ /wiki/superduper-analytics/ 301
+/wiki/posthog-cross-platform /wiki/superduper-analytics/ 301
+/wiki/posthog-cross-platform.md /wiki/superduper-analytics.md 301
