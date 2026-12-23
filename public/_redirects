@@ -15,6 +15,29 @@
 /wiki/launch-playbook-summary/ /wiki/launch-playbook/ 301
 /wiki/launch-playbook-summary.md /wiki/launch-playbook.md 301
 
+# 2026-12-24: seven pages that restated a published source or a repository README.
+/wiki/kill-iterate-scale /wiki/launch-playbook/ 301
+/wiki/kill-iterate-scale/ /wiki/launch-playbook/ 301
+/wiki/kill-iterate-scale.md /wiki/launch-playbook.md 301
+/wiki/seed-niche-scoring /wiki/launch-playbook/ 301
+/wiki/seed-niche-scoring/ /wiki/launch-playbook/ 301
+/wiki/seed-niche-scoring.md /wiki/launch-playbook.md 301
+/wiki/manifest-summary /wiki/manifest/ 301
+/wiki/manifest-summary/ /wiki/manifest/ 301
+/wiki/manifest-summary.md /wiki/manifest.md 301
+/wiki/context-graphs-summary /wiki/decision-traces-compound/ 301
+/wiki/context-graphs-summary/ /wiki/decision-traces-compound/ 301
+/wiki/context-graphs-summary.md /wiki/decision-traces-compound.md 301
+/wiki/awesome-rust /wiki/tools-and-infrastructure/ 301
+/wiki/awesome-rust/ /wiki/tools-and-infrastructure/ 301
+/wiki/awesome-rust.md /wiki/tools-and-infrastructure.md 301
+/wiki/actix-actor-framework /wiki/tools-and-infrastructure/ 301
+/wiki/actix-actor-framework/ /wiki/tools-and-infrastructure/ 301
+/wiki/actix-actor-framework.md /wiki/tools-and-infrastructure.md 301
+/wiki/deepwiki-rs /wiki/tools-and-infrastructure/ 301
+/wiki/deepwiki-rs/ /wiki/tools-and-infrastructure/ 301
+/wiki/deepwiki-rs.md /wiki/tools-and-infrastructure.md 301
+
 # 2026-11-01: posts and creative notes became ordinary wiki pages (one URL space).
 # Listed slug by slug so /creative/ and /creative/rss.xml stay where they are.
 /posts /wiki/ 301
