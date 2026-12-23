@@ -3,6 +3,7 @@ type: guide
 title: "How a machine cuts a film on the beat: five jobs, and an engine you can call"
 description: "What any auto-montage engine has to do, from hearing the beat to leaving the cut editable, the principles we learned building one, and how to let your own agent use ours."
 created: 2026-11-17
+updated: 2026-12-24
 tags: [guide, video, montage, audio, beat-tracking, agents, mcp, life2film, principles]
 publish: true
 feed: true
@@ -57,7 +58,7 @@ We have worked on Life2Film's engine since 2014 and rebuilt it in Rust for the p
 3. **Analyse where the footage lives.** Private videos should be analysed on the phone or the Mac they are on. It is slower to build and it is the only version people trust with their family footage.
 4. **Nothing invented.** The engine chooses and orders what you filmed. It doesn't generate frames that never happened, so the film stays your memory and not a nicer version of it.
 5. **Measure the result, not the plan.** A plan can say the cut lands on the beat while the rendered file drifts by a frame per minute. Every check that matters runs on the finished film: is the picture in sync with the sound, how loud is it, did any piece go missing.
-6. **An agent reads a film; it doesn't watch it.** Thousands of frames are noise to a language model. A short text outline (what is where, what was said, how loud) plus a few frames at the moments that matter is enough to edit well, and costs a fraction as much.
+6. **An agent reads a film; it doesn't watch it.** Thousands of frames are noise to a language model. A short text outline (what is where, what was said, how loud) plus a few frames at the moments that matter is enough to edit well, and costs a fraction as much. With a cloud model, that outline, the words and those frames go to its provider; the video files stay where they are.
 
 ```mermaid
 flowchart TB
@@ -78,8 +79,8 @@ flowchart TB
 
 Life2Film's engine runs in two places you can use today.
 
-- **On iPhone**, inside [Life2Film](https://apps.apple.com/app/id6761656888): pick clips or a period, get a film cut on the beat. The montage is free.
-- **On the Mac**, inside [Life2Film Studio](https://life2film.com/studio/), with a door for agents. Studio holds no model and no key. Your agent connects over MCP, reads the film, looks at frames and proposes edits; nothing is written until you accept.
+- **On iPhone**, inside [Life2Film](https://apps.apple.com/app/id6761656888): pick clips or a period, get a film cut on the beat. Films up to a minute are free, as is a film of a year at any length; other longer films need Pro.
+- **On the Mac**, inside [Life2Film Studio](https://life2film.com/studio/), with a door for agents. Studio holds no model and no key. Your agent connects over MCP, reads the film, looks at frames and proposes edits; nothing is written until you accept. What a cloud agent reads and looks at goes to its model provider.
 
 Connecting Claude Code takes two commands, both from [the agent guide](https://life2film.com/studio/agent/):
 

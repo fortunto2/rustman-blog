@@ -2,7 +2,7 @@
 type: concept
 title: "Analytics without tracking anyone: one cookieless counter for every product"
 description: "How a solo founder with a dozen sites and apps measures all of them on one self-hosted Cloudflare counter, with no cookies, no per-person tracking, and installs attributed by store campaign tokens."
-index_line: "superduper-analytics, replaced PostHog 2026-10-26. One Worker ingest for web + iOS + Android, Analytics Engine (raw 90 days) + daily D1 rollup. Web id = salted SHA-256(IP+UA+UTC day), dies at midnight; apps send an install-scoped UUID → App Store label 'Not Linked to You'. Installs attributed per source by App Store `ct` / Play `referrer`, never per person. Sampling → `sum(_sample_interval)`; ~3% beacon loss → % gaps are noise, multiples are findings. Revenue only from store reports. Registry: 17 live sites, 15 iOS + 1 Android"
+index_line: "superduper-analytics, replaced PostHog 2026-10-26. One Worker ingest for web + iOS + Android, Analytics Engine (raw 90 days) + daily D1 rollup. Web id = salted SHA-256(IP+UA+UTC day), dies at midnight; apps send an install-scoped UUID, declared by us as Not Linked to You (holds only while nothing ties it to an account). Installs attributed per source by App Store `pt`+`ct` (24 h window, campaign hidden under 5 first-time downloaders) / Play `referrer`, never per person. Sampling → `sum(_sample_interval)`; ~3% beacon loss → % gaps are noise, multiples are findings. Revenue only from store reports. Registry: 17 live sites, 15 iOS + 1 Android"
 created: 2026-10-27
 tags: [analytics, privacy, cloudflare, attribution, ios, android, web, metrics]
 course_module: 6
@@ -10,6 +10,7 @@ course_order: 1
 learned_from: "https://github.com/fortunto2/superduper-analytics"
 publish: true
 cover: https://rustman.org/covers/superduper-analytics.webp
+updated: 2026-12-24
 ---
 
 # Analytics without tracking anyone
@@ -24,13 +25,13 @@ A portfolio of small products needs one answer to "how many people, from where, 
 
 ```html
 <script defer src="https://<your-worker>/sda.js" data-source="<id>"></script>
-<a href="https://apps.apple.com/app/id<APP_ID>?ct=site-hero&mt=8"
+<a href="https://apps.apple.com/app/id<APP_ID>?pt=<PROVIDER_ID>&ct=site-hero&mt=8"
    data-sda-event="app_store_opened" data-sda-placement="hero">Get the app</a>
 ```
 
-**The id is derived, not stored.** On the web the Worker hashes a secret salt with the visitor's IP, user agent and the UTC date, and keeps 16 hex characters. It changes at midnight UTC, so it can count "roughly how many people today" and nothing longer. Phones change carrier IPs and share NAT, so apps send a UUID made on first launch and deleted with the app: not the advertising ID, not the account. That choice is what lets the App Store privacy label say "Data Not Linked to You". Attach a user ID to events once, and the label has to change.
+**The id is derived, not stored.** On the web the Worker hashes a secret salt with the visitor's IP, user agent and the UTC date, and keeps 16 hex characters. It changes at midnight UTC, so it can count "roughly how many people today" and nothing longer. Phones change carrier IPs and share NAT, so apps send a UUID made on first launch and deleted with the app: not the advertising ID, not the account. We declare that data as "Not Linked to You". The UUID alone does not earn it: Apple counts data as linked when it can be tied to a person through an account, a device or other details, so the label holds only while nothing here joins the UUID to an account or another dataset ([App Privacy details](https://developer.apple.com/app-store/app-privacy-details/)). Attach a user ID to events once, and the label has to change.
 
-**Installs are attributed by the store, per source.** The App Store link carries a campaign token (`ct=site-hero`), and App Store Connect attributes page views, installs, purchases and subscriptions to it. Google Play does the same with a percent-encoded `referrer` of UTM tags, and its Install Referrer API hands the app that string on first launch. The click is our event, `app_store_opened`. Every link in the chain is a count per source: "the landing brought 40 installs" is answerable, "this visitor installed" is not.
+**Installs are attributed by the store, per source.** The App Store link carries your provider token (`pt`, shown when you first generate a campaign link in App Store Connect) and a campaign token (`ct=site-hero`), and App Store Connect attributes page views, installs, purchases and subscriptions to it. A first download counts if it happens within 24 hours of the click, and a campaign stays hidden until at least five people have downloaded through it, so an empty report is not the same as zero installs ([Apple](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)). Google Play does the same with a percent-encoded `referrer` of UTM tags, and its Install Referrer API hands the app that string on first launch. The click is our event, `app_store_opened`. Every link in the chain is a count per source: "the landing brought 40 installs" is answerable, "this visitor installed" is not.
 
 **Money comes from the store.** A `purchase_completed` event can come from a test build or never arrive, so revenue is read from store sales reports and the events are checked against them.
 
@@ -46,7 +47,7 @@ The reading rule that follows: a gap of a few percent between funnel steps is no
 
 ## Why PostHog was dropped
 
-The house rule is one analytics project per product, and PostHog's free plan allows one project (paid: six). Self-hosted PostHog is officially unsupported, needs a 4 vCPU / 16 GB machine and gets only free-tier features. Google Analytics is web-only and brings cookies; Counterscale counts page views, not app events. PostHog was retired everywhere on 26 Oct 2026 ([[posthog-cross-platform]] keeps the old setup as history). If session replay ever becomes necessary, the plan is to point PostHog at the same event stream, not to grow a worse copy here.
+The house rule is one analytics project per product, and PostHog's free plan allows one project (paid: six). Self-hosted PostHog is officially unsupported, needs a 4 vCPU / 16 GB machine and gets only free-tier features. Google Analytics reaches apps only through Firebase, a second SDK and stack where the web-to-app join is still manual, and on the web it brings cookies and a consent banner; Counterscale counts page views, not app events. PostHog was retired everywhere on 26 Oct 2026. If session replay ever becomes necessary, the plan is to point PostHog at the same event stream, not to grow a worse copy here.
 
 ## Numbers
 
@@ -64,6 +65,5 @@ The repo's PRD, architecture notes and metrics doc, where each limit above sits 
 ## Connections
 
 - [[privacy-as-architecture]]: the same principle applied to measurement
-- [[posthog-cross-platform]]: the setup this replaced
 - [[infra-two-tools]]: runs on the same Cloudflare Workers as everything else
-- [[kill-iterate-scale]]: the go/no-go thresholds need per-channel visits and installs
+- [[startup-validation|kill / iterate / scale]]: the go/no-go thresholds need per-channel visits and installs

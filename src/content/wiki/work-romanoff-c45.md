@@ -1,15 +1,16 @@
 ---
 type: concept
 title: "How often is an integer a prime plus a power of two?"
-description: "Rustam Salavatov and AI agents obtained computational bounds on Romanoff’s constant, listed by Tao as 0.11140885* and 0.48926165*."
+description: "Rustam Salavatov and AI agents obtained computational bounds on Romanoff’s constant: a paper with 0.11140885 and 0.48926165, and a later upper bound of 0.4892527."
 created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
 github: fortunto2/romanoff-c45
-index_line: "C45, Tao 45a PRs #785 and #804 merged 13–14 Dec 2026. R₀ enclosed. Eriksson replayed the lower certificate on 16 Dec."
-cover_number: "0.48926165"
-cover_label: "Upper density below"
+index_line: "C45, Tao 45a. Paper 25206004: >=0.11140885, <0.48926165; ours since 17 Dec <0.4892527 (PR #1071, romanoff-c45 v1.6.0). Eriksson replayed the lower one. R0 enclosed. Rival rows: status table in math-with-agents."
+cover_number: "0.4892527"
+cover_label: "Our upper bound, 17 Dec"
 cover: https://rustman.org/covers/work-romanoff-c45.webp
+updated: 2026-12-24
 ---
 
 # How often is an integer a prime plus a power of two?
@@ -28,7 +29,9 @@ Eriksson was the first to refute Pintz’s bound R₀ < 1.93656. He showed that 
 
 ## Check the evidence
 
-[Tao’s table](https://teorth.github.io/optimizationproblems/constants/45a.html) added the [upper bound](https://github.com/teorth/optimizationproblems/pull/785) on 13 December 2026 and the [lower bound](https://github.com/teorth/optimizationproblems/pull/804) on 14 December. As of 16 December, both entries still carry asterisks. The lower table lists 0.11140885* alongside the unstarred 0.107648. On 16 December Eriksson reported that he had independently replayed the lower certificate and obtained 0.11140885461906357. His replay provides the kind of independent confirmation the asterisk calls for. The maintainer has yet to remove it.
+[Tao’s table](https://teorth.github.io/optimizationproblems/constants/45a.html) added the [upper bound](https://github.com/teorth/optimizationproblems/pull/785) on 13 December 2026 and the [lower bound](https://github.com/teorth/optimizationproblems/pull/804) on 14 December. L. Eriksson replayed the lower certificate on 16 December and obtained 0.11140885461906357.
+
+On 17 December we tightened the upper bound to **0.4892527** ([PR #1071](https://github.com/teorth/optimizationproblems/pull/1071), merged 18 December; [certificate](https://github.com/fortunto2/romanoff-c45/tree/v1.6.0/certs/c45-phase)). It uses the conditioning events of N. Tiruviluamala and D. Wright; the tighter enclosure on each bin is ours. The paper does not include it. Later rows by others may be lower: the table in [[math-with-agents]] says where both sides stood when last checked.
 
 From [romanoff-c45](https://github.com/fortunto2/romanoff-c45), run the lower check with
 

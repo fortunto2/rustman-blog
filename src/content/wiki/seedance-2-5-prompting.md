@@ -3,6 +3,7 @@ type: guide
 title: "Prompting Seedance 2.5 (and what changed from 2.0)"
 description: "How to write prompts and API calls for ByteDance Seedance 2.5: asset bindings by number, timestamped beats, sound and dialogue syntax, locked tasks (ratio adaptive), draft-then-final. Official guide plus our measured product rules; 2.0 differences."
 created: 2026-12-05
+updated: 2026-12-24
 tags: [seedance, video, prompts, ai-video, bytedance, superduperai]
 publish: true
 feed: false
@@ -12,6 +13,9 @@ cover: https://rustman.org/covers/seedance-2-5-prompting.webp
 ---
 
 # Prompting Seedance 2.5
+
+Seedance 2.6 was announced on 16 December 2026, with API access to follow; this page is about 2.5,
+and we have not run 2.6.
 
 Seedance 2.5 reads a prompt like a shooting script, not a tag list. Most of what we knew was
 written for 2.0, and three of its rules are now wrong for 2.5: the 60-100 word cap, "timestamps
@@ -88,4 +92,4 @@ What the API takes as fields versus words, across Seedance, Higgsfield, Kling an
 ## Read next
 
 - [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026): what 4,446 open prompts behind the most watched AI films do with Seedance (superduperai.co).
-- [Seedance AI: From 1.0 to 2.5, Prompts and Pricing (2026)](https://superduperai.co/blog/seedance-ai): the model from 1.0 to 2.5, prompts and pricing (superduperai.co).
+- [Seedance AI: From 1.0 to 2.6, Prompts and Pricing (2026)](https://superduperai.co/blog/seedance-ai): the model from 1.0 to 2.5, prompts and pricing (superduperai.co).

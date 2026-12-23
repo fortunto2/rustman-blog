@@ -3,6 +3,7 @@ type: concept
 title: "Company Brain: one memory any agent can plug into, and how to build one on a wiki"
 description: "What a company brain is in practice, from YC's AI-native company talk and Rinat Abdullin's BitGN Brain swarm experiment, which mechanics carry it, what broke when 30 agents shared one, and how I am building mine out of a Karpathy-style wiki, a session index, a task registry and an always-on agent box."
 created: 2026-11-17
+updated: 2026-12-24
 tags: [company-brain, agents, memory, progressive-disclosure, code-mode, swarm, self-improving-loops, harness, ai-native]
 course_module: 2
 course_order: 3
@@ -36,7 +37,7 @@ break are the most useful part, and they map almost one to one onto pieces I alr
 |---|---|---|
 | YC talk | legible company data + self-improving AI loops that talk to each other; humans at the edge | an overnight agent that reads yesterday's failures and files fixes |
 | Rinat / BitGN Brain | a versioned document store any agent connects to through one MCP with two tools | rent the agent, own the memory; code mode instead of a tool zoo |
-| My setup | wiki + session index + task registry + swarm, reached by one local MCP; agents write back with `capture`; a nightly loop reads the logs | built on 17 November from what already ran; no remote entry (built, then switched off), the always-on box not up yet |
+| My setup | wiki + session index + task registry + swarm, reached by one local MCP; agents write back with `capture`; a nightly loop reads the logs | built on 17 November from what already ran; no remote entry (built, then switched off); a small home container has fed it since late November, not reliably |
 
 ## Glossary
 
@@ -221,7 +222,7 @@ The mechanics both sources agree on, against what I already run:
 | Agents coordinating | swarm, forum, board, votes | [[project-swarm]] with a test gate; [[project-agent-board]] | swarm is wired to the registry by topic since 17.11 (item 5 below); the board is not |
 | DRI | one person per outcome | registry `ball` and `next` per topic | none |
 | Access by identity | capability-based authz | Cloudflare Access groups for a two-person alliance | not yet in front of the memory |
-| Always on | server-side | the Gnome: [[agent-harness-and-always-on-gnome]] | my own box is still waiting on a hosting order; a client profile's runs on the same pattern |
+| Always on | server-side | the Gnome: [[agent-harness-and-always-on-gnome]] | the rented box never arrived; a home container runs a few jobs, and on 23 Dec 2026 its own canary could not reach the brain while exiting 0 |
 
 ```mermaid
 flowchart TB
@@ -237,7 +238,7 @@ flowchart TB
     R["registry: ball, next"]
     CR[6-crm]
   end
-  subgraph Loops["Loops (laptop today, the box later)"]
+  subgraph Loops["Loops (laptop, plus a small home container)"]
     N["brain nightly: re-asks, misses,<br/>stale topics, stuck tasks → a report"]
     SD[digest, standup]
     SW[swarm behind a test gate]
@@ -325,7 +326,7 @@ checking each mechanic against my own harness instead of the other way round.
 - [[skills-vs-doc-tree]] — progressive disclosure inside one project
 - [[paperclip-agent-company]] — the opposite bet: an org chart for agents
 - [[wiki-feedback-loop]] — the loop that already existed; the nightly reader now reads its logs
-- [[agent-harness-and-always-on-gnome]] — the always-on box the loops move to
+- [[agent-harness-and-always-on-gnome]]: the plan for an always-on box, and what runs instead
 - [[project-swarm]] — the agent queue whose task state the registry reads
 - [[agent-stack]] — the map of the whole system and the series this post is part of
 - [[tool-calling-four-layers]] — code mode as the fourth layer of tool calling

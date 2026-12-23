@@ -1,14 +1,15 @@
 ---
 type: concept
 title: "Publishing mathematics preprints on Hexagon"
-description: "Hexagon hosts the Romanoff paper, the survey and an earlier version of the Erdős small-set verification."
+description: "Hexagon hosts the Romanoff paper, the survey, the census note and an earlier version of the Erdős small-set verification."
 created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
-index_line: "Hexagon 2612.02030, 2612.02376, 2612.01492. Use Zenodo v6 for the corrected small-set paper."
-cover_number: "3"
+index_line: "Public: 2612.02030, 2612.02376, 2612.01492, 2612.04017 (census note). Use Zenodo v6 for the corrected small-set paper."
+cover_number: "4"
 cover_label: "Public preprints"
 cover: https://rustman.org/covers/venue-hexagon.webp
+updated: 2026-12-24
 ---
 
 # Publishing mathematics preprints on Hexagon
@@ -22,6 +23,8 @@ For [[work-romanoff-c45]] we supplied the source, inlined the bibliography and c
 [Romanoff’s constant, 2612.02030](https://hexagonmath.org/abs/2612.02030) became public on 14 December 2026. The corresponding [[venue-zenodo]] deposit contains the PDF and source archive. Readers can use the Hexagon identifier to find the text and the DOI to cite the archived copy.
 
 The next day [the survey, 2612.02376](https://hexagonmath.org/abs/2612.02376), appeared as version 2. An abstract correction before publication accounts for the version number. Its computational companion is described in [[work-romanoff-survey]].
+
+On 18 December the [census note, 2612.04017](https://hexagonmath.org/2612.04017), followed; it describes [[work-f7-free-census]].
 
 ## Which version to cite
 

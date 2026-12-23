@@ -2,15 +2,16 @@
 type: guide
 kind: guide
 title: "Edit video with an AI assistant: a day of footage to a film"
-description: "How I cut nine days in Chicago into films by talking to Claude: the app analyses every clip and finds the beat, the assistant builds the cut, I keep the creative calls. Free desktop app, setup for non-programmers."
+description: "How I cut nine days in Chicago into films by talking to an AI assistant: speech transcribed on the Mac, the cut written as a script, ffmpeg renders, I keep the creative calls. Setup with two free skills, or Life2Film Studio for review."
 created: 2026-10-18
+updated: 2026-12-24
 tags: [creative, video, montage, guide]
 course_module: 6
 course_order: 5
 publish: true
 listed_on: [life2film]
 tools: [life2film-studio, life2film-engine, solo-video-edit, solo-transcribe]
-index_line: "Edit video with Claude: Life2Film Studio + MCP, nine Chicago days to films, beat-cut montage, subtitles, rules learned on bad cuts. Guide for non-programmers"
+index_line: "Edit video with Claude: nine Chicago days to films with solo:transcribe + solo:video-edit and ffmpeg; Studio 0.4 (studio-cli mcp over stdio, propose/accept, no auto-montage, beat tool or publishing) for review; what a cloud assistant receives; rules learned on bad cuts"
 audience: creative
 cover: https://rustman.org/covers/creative-video-with-claude.webp
 ---
@@ -28,43 +29,38 @@ judged and asked for changes.
 https://www.youtube.com/watch?v=rW5B6igCv4Y | The Chicago film: nine days cut by theme, scored with my own music
 ```
 
-It was not one click. The first cut is almost always boring or out of sync; the third one is good.
+It was not one click: the first cut is almost always boring or out of sync, the third is good.
 That is still far faster than editing by hand, and the boring part (watching every clip, finding the
 beat, syncing subtitles) is gone.
 
-## The tool
+## The tools
 
-**[Life2Film Studio](https://github.com/fortunto2/life2film-landing/releases/latest)**, a free
-desktop app for Apple Silicon Macs (early beta). Everything runs on your Mac; nothing is uploaded.
+Two free skills from [solo-factory](https://github.com/fortunto2/solo-factory) do the work:
+`solo-transcribe` turns speech into text with timings on the Mac, and `solo-video-edit` holds the
+editing rules and the ffmpeg recipes (beats, shots, cuts, render). In a terminal with
+[Claude Code](https://claude.com/claude-code):
+
+```bash
+brew install ffmpeg
+npx skills add fortunto2/solo-factory --skill solo-transcribe --skill solo-video-edit --global
+```
+
+**[Life2Film Studio](https://life2film.com/studio/)** is the window for looking at the cut: a free
+timeline editor for Apple Silicon Macs (beta, 0.4). The assistant reads the film, looks at frames and
+proposes edits, and nothing changes until you accept. It shows a score for each shot, but does not build the montage itself,
+find the beat or publish. It talks to the assistant over stdio, with no port:
 
 ```bash
 brew install --cask fortunto2/tap/life2film-studio
+claude mcp add --scope user studio -- "/Applications/Life2Film Studio.app/Contents/MacOS/studio-cli" mcp
 ```
 
-(No Homebrew? Download the `.dmg` from the release page.)
+With the [agent skill](https://life2film.com/studio/agent/) installed, ask in plain words:
 
-> **Update, November 2026.** This article was written with Studio 0.3. Studio 0.4 is a different app: an
-> agent-first timeline editor, where Claude reads the film, looks at frames and proposes cuts that you
-> accept in the window. It does not score footage or publish to YouTube, and it connects differently
-> (one command, no port): see [life2film.com/studio/agent](https://life2film.com/studio/agent/). The
-> steps below are the 0.3 workflow; 0.3.0 is still on the
-> [release page](https://github.com/fortunto2/life2film-landing/releases).
+> Make a film from the folder ~/Movies/trip/day1 and propose a three-minute cut.
 
-It analyses the footage (shots, picture quality, bad frames), transcribes speech on the Mac's GPU in
-any language, builds a montage cut on the beat, renders an mp4, and publishes to YouTube, private
-first (how the upload is wired: [[youtube-channels-from-terminal]]).
-
-Connect [Claude Code](https://claude.com/claude-code) to the open window:
-
-```bash
-claude mcp add --transport http life2film http://127.0.0.1:8421/mcp
-```
-
-Then ask in plain words:
-
-> Add the folder ~/Movies/trip/day1 to Life2Film and wait for the analysis. Take the first track
-> from ~/Music/score. Build a 3-minute montage with the Travel profile, render it, and show me a
-> contact sheet.
+**What leaves the Mac.** The video files stay on your disk. A cloud assistant receives everything it
+reads or looks at: transcripts, file names, command output, and each frame and contact sheet.
 
 ## How a day becomes a film
 
@@ -106,11 +102,10 @@ The technical side is in [[project-life2film]]. For the soundtrack, see
 
 ## Behind the app
 
-For my own trip I mostly skipped the window and ran the same core with ffmpeg from the terminal.
-Four posts on what that month taught: [[creative-video-transcribe]] (speech as the timeline, two
+For my own trip I mostly worked from the terminal with ffmpeg. The earlier Studio (0.3), which analysed a
+folder and assembled a montage itself, is still on the
+[release page](https://github.com/fortunto2/life2film-landing/releases). Four posts on what that month taught: [[creative-video-transcribe]] (speech as the timeline, two
 languages, the GPU path), [[creative-video-agent-cut]] (the cut as a script, the critic, the trip
 film), [[creative-video-sound]] (your own score, stripping the radio) and
-[[creative-video-shipping]] (codecs, vertical crops, the hook and the cover). The rules are
-published as two skills in [solo-factory](https://github.com/fortunto2/solo-factory):
-`solo:transcribe` and `solo:video-edit`. All the skills, video and music, are listed in
+[[creative-video-shipping]] (codecs, vertical crops, the hook and the cover). All the skills, video and music, are listed in
 [[creative-skills]].

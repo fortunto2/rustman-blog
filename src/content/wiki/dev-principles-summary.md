@@ -46,5 +46,5 @@ cover: https://rustman.org/covers/dev-principles-summary.webp
 - [[privacy-as-architecture]] — privacy-first section: all data local, offline-first, user controls everything
 - [[solo-methodology]] — the entire dev lifecycle (plan → build → review) lives here
 - [[one-pain-one-feature-launch]] — dev workflow supports rapid shipping via CLI-first + TDD + auto-commit
-- [[agent-self-discipline]] — agent self-discipline section extracted as concept page
+- [[agent-practices-now]] — drift and complexity limits, as they are applied now (block 10)
 - [[enterprise-rag-challenge]] — ERC validates SGR + structured outputs patterns from dev principles

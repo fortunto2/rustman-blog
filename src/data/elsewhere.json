@@ -27,7 +27,7 @@
   },
   {
     "title": "Edit video with an AI assistant: Claude Code, ChatGPT and Codex",
-    "description": "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. No upload, no timeline.",
+    "description": "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. Your video files stay on your disk, no timeline.",
     "date": "2026-11-05",
     "url": "https://life2film.com/guides/edit-video-with-ai-agents/",
     "site": "life2film.com",
@@ -135,7 +135,7 @@
   },
   {
     "title": "What each Life2Film preset does: Just a film, Summary, Reels, Travel, Chronicle, Birthday, New Year, Vlog",
-    "description": "The Make sheet offers a period and a list of presets. Each one changes the length, the shape, whether music is asked for and what the title says. Here is the whole list, with the numbers.",
+    "description": "The Make sheet offers a period and a list of presets. Here is the whole list with lengths, shapes, music and titles, and which films are free.",
     "date": "2026-10-17",
     "url": "https://life2film.com/blog/life2film-presets/",
     "site": "life2film.com",
@@ -230,8 +230,8 @@
     ]
   },
   {
-    "title": "Seedance AI: From 1.0 to 2.5, Prompts and Pricing (2026)",
-    "description": "ByteDance's Seedance went from silent 1.0 (June 2025) to 2.5 with sound and 30 s clips. Versions, where to use it, BytePlus prices per second, shot-list prompts to copy.",
+    "title": "Seedance AI: From 1.0 to 2.6, Prompts and Pricing (2026)",
+    "description": "ByteDance's Seedance went from silent 1.0 (June 2025) to 2.5 with sound and 30 s clips; 2.6 was announced in December 2026. Versions, where to use it, BytePlus prices per second, shot-list prompts to copy.",
     "date": "2025-07-07",
     "url": "https://superduperai.co/blog/seedance-ai",
     "site": "superduperai.co",

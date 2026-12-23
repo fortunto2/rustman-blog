@@ -1,38 +1,36 @@
 ---
 type: hub
-description: "How to make decisions as a solo founder. From mental models to practical frameworks to psychological traps."
+description: "How to make decisions as a solo founder. One card of principles, then the traps and the thresholds."
 title: "Decision Making"
 created: 2026-04-07
-updated: 2026-12-18
-tags: [hub, decisions, stream, mental-models]
+updated: 2026-12-24
+tags: [hub, decisions, mental-models]
 publish: true
-index_line: "Decision frameworks, mental models, psychological traps"
+index_line: "Decision hub: principles card first (four lines, then decide), satisficing, barbell, launch-week kill rules; STREAM is history"
 cover: https://rustman.org/covers/decision-making.webp
 ---
 
 # Decision Making
 
-How to make decisions as a solo founder. From mental models to practical frameworks to psychological traps.
+How to make decisions as a solo founder. One card of principles, then the traps and the thresholds.
 
 ## Pages
 
-- [[stream-six-layers]] — Principles as hierarchy: 6 STREAM layers, each builds on the previous
-- [[decision-framework-5-steps]] — 5 steps from epistemics to action: structured satisficing
-- [[optimizer-syndrome]] — Maximizers are less happy: satisfice for low-stakes decisions
-- [[antifragile-life-design]] — Barbell strategy: 90% safe + 10% upside experiments
-- [[kill-iterate-scale]] — Hard numeric thresholds remove ego from go/no-go decisions
+- [[principles-card]]: start here. Before a product or money call, one line each: what makes it fail, what it causes next month, what it takes time from, which number it moves. Then decide. It replaced the six-layer STREAM prompt and its five-step check (2026-12-06)
+- [[optimizer-syndrome]]: maximizers are less happy; satisfice on low-stakes decisions
+- [[antifragile-life-design]]: barbell strategy, 90% safe and 10% upside experiments
+- [[portfolio-approach]]: steer many small bets by their dynamics and stop losers out loud
+- [[startup-validation]]: the checks and numbers for a new idea
 
 ## Related
 
-- [[ikigai-micro-joys]] — 8-9 micro-joys as alternative to searching for "the mission"
+- [[ikigai-micro-joys]]: 8-9 micro-joys as an alternative to searching for "the mission"
 
 ## Open Questions
 
-- How to formalize conflict between STREAM layers?
-- Can decisions be quantified via STREAM scoring?
-- Where's the line between satisficing and laziness?
+- Where is the line between satisficing and laziness?
 
 ## Key Sources
 
-- `0-principles/stream-framework.md` — the archived STREAM prompt (summary merged into [[stream-six-layers]])
-- `0-principles/manifest.md` — Core values
+- `0-principles/principles.md`: the card (private)
+- `0-principles/manifest.md`: core values

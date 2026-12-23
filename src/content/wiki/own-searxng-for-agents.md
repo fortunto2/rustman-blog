@@ -156,7 +156,7 @@ sequenceDiagram
 
 ## What I learned keeping it alive
 
-**Run it at home, not on a VPS.** Google and Bing put captcha walls in front of datacenter address ranges, so a rented box gets blocked on the first queries. A home connection is the only mitigation that needs no proxy. The price: search is up only while the machine is up. That is fine when the agent runs on the same machine, and it is why the always-on box in [[agent-harness-and-always-on-gnome]] reaches search through a private network back to a home machine, instead of searching from the datacenter.
+**Run it at home, not on a VPS.** Google and Bing put captcha walls in front of datacenter address ranges, so a rented box gets blocked on the first queries. A home connection is the only mitigation that needs no proxy. The price: search is up only while the machine is up. That is fine when the agent runs on the same machine, and it is why an agent host in a datacenter should reach search through a private network back to a home machine, instead of searching from the datacenter.
 
 **Do not hammer it.** On 28 Oct 2026 I ran an eval of about 80 queries in five minutes, and the Google custom-search engine was suspended for hours. Ten queries, paced, is enough to measure anything. SearXNG's default suspension times assume a public instance under abuse: one day after a captcha, seven after a Google reCAPTCHA, fifteen after a Cloudflare one. For one user that is losing Google for a week because of one bad minute. The example config cuts them to 2 to 10 minutes (`search.suspended_times`), so a suspension is a pause.
 

@@ -158,5 +158,5 @@ Do not set up RunPod, TensorDock or Lambda until a job needs them.
 
 ## Related
 
-- [[llm-providers-credits]] for model API credits (Modal $25K, Vast and RunPod mentioned there are older numbers)
+- [[llm-providers-credits]] for model API credits (Modal $25K)
 - [[infra-two-tools]] for where the products themselves run (Cloudflare by default, nothing on Hetzner)

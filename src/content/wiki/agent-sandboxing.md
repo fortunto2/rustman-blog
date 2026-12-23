@@ -1,27 +1,27 @@
 ---
 type: summary
-description: "LLM agents (Claude Code, Codex, Gemini CLI) run with full filesystem access. Sandboxing via lightweight VMs solves this: agent works in isolation, sees only ..."
+description: "Coding agents run with broad filesystem access; this page covers the options for containing them on a Mac, from the built-in OS sandbox to a lightweight VM."
 title: "Agent sandboxing — safe LLM agent execution on Mac"
 created: 2026-02-11
-updated: 2026-10-27
+updated: 2026-12-24
 tags: [agents, security, sandbox, vm, macos, privacy, isolation]
 course_module: 1
 course_order: 5
 publish: true
 source_path: "1-methodology/agent-sandboxing.md"
-index_line: "Safe LLM agent execution via lightweight VMs. Lima on macOS, project-scoped mounts"
+index_line: "Containing LLM agents on a Mac: built-in OS sandbox (Seatbelt/bubblewrap, lighter) or Lima VM; egress and credentials matter as much as filesystem; deny rules do not bind code the agent runs"
 cover: https://rustman.org/covers/agent-sandboxing.webp
 ---
 
 ## Key Takeaways
 
-LLM agents (Claude Code, Codex, Gemini CLI) run with full filesystem access. Sandboxing via lightweight VMs solves this: agent works in isolation, sees only what you share.
+Coding agents (Claude Code, Codex, Gemini CLI) run with broad filesystem access. Two ways to contain them: the built-in OS sandbox (lighter) or a lightweight VM (sees only what you share). Neither is enough without limits on network egress and credentials.
 
 **Why:** `--yolo` without fear (agent can't harm host), privacy control (you decide what agent sees), isolation (agent installs/deletes freely), reproducibility (clean env per project).
 
-**Real case:** Codex reads files outside working directory even WITHOUT `--yolo`. A VM is the strongest isolation against this. Claude Code's native OS sandbox (Seatbelt on macOS, bubblewrap on Linux) is the lighter option; the author uses it for swarm workers in strict mode ([[project-swarm]]).
+**Real case:** Codex reads files outside working directory even WITHOUT `--yolo`. A VM is the strongest isolation against this. Claude Code's native OS sandbox (Seatbelt on macOS, bubblewrap on Linux) is the lighter option; [[project-swarm]] uses it in its strict mode, for workers treated as untrusted.
 
-**Approaches:** Lima/Colima VMs on macOS (Apple Silicon), Docker Desktop (heavier), nsjail (Linux only). Lima recommended: lightweight, mounts project directory read-write, rest of system invisible.
+**Approaches:** Lima/Colima VMs on macOS (Apple Silicon), Docker Desktop (heavier), nsjail (Linux only). Among VMs, Lima is the light one: mounts the project directory read-write, the rest of the system stays invisible.
 
 **Pattern:** `limactl start agent-sandbox.yaml` → mount project dir → run agent inside → changes sync back to host. Config specifies CPU/RAM limits, network policy, shared directories.
 
@@ -34,7 +34,7 @@ LLM agents (Claude Code, Codex, Gemini CLI) run with full filesystem access. San
 
 - [[privacy-as-architecture]] — sandboxing = privacy at the execution layer, not just data layer
 - [[harness-engineering-summary]] — sandbox is an architectural constraint (component 2) for agent safety
-- [[agent-self-discipline]] — sandboxing is the external guardrail when internal discipline isn't enough
+- [[agent-practices-now]] — sandboxing is the external guardrail when internal discipline isn't enough
 - [[cloudflare-computer-agent-runtime]] — the same isolation at cloud scale, where the driver is unit economics rather than trust: an isolate per agent instead of a VM per agent
 
 - [[running-production-with-agents-2026]] — sandboxing bounds the damage on one machine; the panel's governor bounds it across every agent and system, with one permission graph and one log

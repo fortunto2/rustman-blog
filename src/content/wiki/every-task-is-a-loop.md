@@ -1,8 +1,9 @@
 ---
 type: concept
 title: "Every task is a loop: what two months of my agent work say about autoresearch"
-description: "I measured 98 repos and 6,171 Claude Code sessions to see how my work actually runs. Only three places run as a real loop with a fixed evaluator, and those are the ones that moved. The rest ship on a claim, plans never close, and the evaluator itself moves. What changes when every multi-attempt task gets a metric, a fixed evaluator, a ledger and an entropy budget."
+description: "I measured 98 repos and 6,171 Claude Code sessions to see how my work actually runs. On 10 December only three places ran as a real loop with a fixed evaluator. What happened to the Life2Film loop two weeks later, and what changes when every multi-attempt task gets a metric, a fixed evaluator, a ledger and an entropy budget."
 created: 2026-12-10
+updated: 2026-12-24
 tags: [agents, autoresearch, evaluation, harness, methodology, registry, claude-code, entropy]
 course_module: 3
 course_order: 1
@@ -11,7 +12,7 @@ feed: true
 cover_number: "34%"
 cover_label: "of code sessions measured before and after"
 learned_from: "session 10.12.2026: two research passes over git (98 repos, 13,085 commits since 10 Oct) and transcripts (6,171 sessions, 10 Nov-9 Dec); _work/rinat/autoresearch/{projects,sessions}.md"
-index_line: "Autoresearch applied to everyday dev work, measured Dec 2026: 98 repos, 13k commits (87% agent), 6,171 sessions. Real loops only in 3 places (life2film feedback loop: paid 3%→17%, proceeds $0→$55; analytics loop; discovery-lab verifiers → records); 34% of code sessions measured before+after, 48% after only; Stop gate 668 of 1,027 blocks = no evaluator exists; 63% of human sessions compact; /goal is the de facto loop driver; solo:plan 4 calls, build 2. Registry items never close: ep 982 open, median 40 d. The fix: metric + fixed evaluator + ledger + entropy budget per multi-attempt task, the plan as a live self-closing registry topic, the roadmap derived from the loss"
+index_line: "Autoresearch applied to everyday dev work, measured Dec 2026: 98 repos, 13k commits (87% agent), 6,171 sessions. Real loops only in 3 places (life2film feedback loop: its paid-rate jump 3%→17% did not hold, 0 of 18 on 23 Dec; analytics loop; discovery-lab verifiers); 34% of code sessions measured before+after, 48% after only; Stop gate 668 of 1,027 blocks = no evaluator exists; 63% of human sessions compact; /goal is the de facto loop driver; solo:plan 4 calls, build 2. Registry items never close: ep 982 open, median 40 d. The fix: metric + fixed evaluator + ledger + entropy budget per multi-attempt task, the plan as a live self-closing registry topic, the roadmap derived from the loss. Follow-up 24 Dec: predictions 39 hit / 27 miss / 7 unknown in 30 d, loss terms redefined 20 Dec, 3 Life2Film ship loops merged into 1"
 cover: https://rustman.org/covers/every-task-is-a-loop.webp
 ---
 
@@ -47,7 +48,7 @@ me in them, 191 scheduled, the rest headless).
 | Finding | Number |
 |---|---|
 | Repos with a loop that code actually runs | 3 (life2film's feedback loop, the analytics loop, discovery-lab's verifiers) |
-| What those moved | Life2Film paid rate 3% → 17%, 28-day proceeds $0 → $55; two math records in 12 days |
+| What those moved | Life2Film's store funnel (the paid-rate jump did not hold, see the follow-up); two math results that led their boards for a while |
 | Code sessions that measured before and after | 34%; after only 48%; never 14% (n = 147) |
 | Stop-gate blocks that meant "nothing was verified" | 668 of 1,027: no evaluator existed, not a red one |
 | Human sessions that compact | 63%; every one over 100 messages |
@@ -57,7 +58,7 @@ me in them, 191 scheduled, the rest headless).
 | Registry items left open | client profile 982 (median age 40 days, 508 older than a month, 240 with no next step); mine 202 |
 | A hand-written roadmap | 312 open tasks, 77 done, untouched for 3 months while the loop shipped daily |
 
-So the loops that existed worked. Elsewhere the work ran on claims and free-text goals, the
+So the loops that existed moved numbers, though not every move held. Elsewhere the work ran on claims and free-text goals, the
 state lived in a context that got compacted, plans were written once and never closed, and even
 the good loop kept moving its own ruler.
 
@@ -83,15 +84,27 @@ the good loop kept moving its own ruler.
 
 ## First turns, same night
 
-- **The derived roadmap** (life2film `scripts/roadmap.py`, terms by share of the loss with the
-  bets under each) showed the 4th-largest term holding 12 open bets while the 3rd, 5th and 6th
-  held none. The loop had been picking by habit. Retention, the 3rd, got its own loop the same hour.
-- **A reverted harness experiment.** Shelving 24 third-party skills with zero calls in 30 days moved
-  the preamble by 43 tokens out of 67,900: noise. The skill list is capped by a character budget,
-  so the cost of unused skills is selection quality, not tokens. Reverted and logged; the meter
-  itself became the median of three runs first, because one run read 57.5k against 68k.
+- **The derived roadmap** (terms by share of the loss, the bets under each) showed the 4th-largest
+  term holding 12 open bets while the 3rd, 5th and 6th held none. The loop had been picking by
+  habit. Retention, the 3rd, got its own run the same hour.
+- **A reverted harness experiment.** Shelving 24 unused skills moved the preamble by 43 tokens out
+  of 67,900: noise. Reverted and logged; the meter itself became the median of three runs first.
 - **A gate that blocked on prose** got its evaluator: the knowledge-base repo now declares its own
   check (frontmatter, links, catalog drift; 0.35 s), proven by a page built to fail.
+
+## Follow-up, 24 December
+
+| What I expected to hold | What happened by 23-24 December |
+|---|---|
+| Paid rate 3% → 17% | 1 of 17 on 20 Dec, then 0 of 14, 0 of 16 and 0 of 18 on 21-23 Dec, against a 12% target. Samples this small could not carry the 17% either |
+| The loop's predictions | 30 days to 23 Dec: 39 hit, 27 missed, 7 unknown |
+| The ruler stays put | Loss terms redefined again on 20 Dec (conversions now count only people from the previous step). The same hour read 6.104 by the old code and 6.277 by the new, so the history has a step in it |
+| Keep or revert by the number | Slow metrics break it: a retitle read as a miss (clicks 40 to 4 while impressions fell from 1,712 to 250, the page back only with the 18 Dec recrawl) was kept, because a revert would restart the clock |
+| More loops | 11 loop briefs name an evaluator, 3 of them since merged and disabled, so at most 8 active (I did not check that each one runs unchanged) |
+| Every loop lives on | The retention run was a one-off: it merged its change (a return reminder) on 10 Dec, and its prediction is read on 31 Dec. On 20 Dec three Life2Film loops (marketing, channel, holiday) became one "ship one thing" loop. The general run loop went from every 2 hours to daily on 22 Dec |
+
+What I take from it: a loop keeps the record of being wrong, which is the part that worked. And
+the ruler still moved: read the loss history across 20 Dec as a step.
 
 ## Exceptions
 

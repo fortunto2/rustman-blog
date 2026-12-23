@@ -1,15 +1,16 @@
 ---
 type: project
-description: "Check AQI, PM2.5, PM10 for any city from terminal. Open-Meteo + Sensor.Community data merge. One Rust core, compiled to WASM, behind the CLI, airsignal.app and the Crew Air shift planner."
+description: "Check AQI, PM2.5, PM10 for any city from terminal. Open-Meteo + Sensor.Community data merge. One Rust core, compiled to WASM, behind the CLI, airsignal.app and its Crew Air shift planner."
 title: "airq — CLI air quality checker"
 created: 2026-03-16
+updated: 2026-12-24
 tags: [project, open-source, rust, air-quality, cli, wasm]
 project_type: tool
 publish: true
 source_url: "https://github.com/fortunto2/airq"
 crate: airq
 github: fortunto2/airq
-index_line: "airq: CLI air quality checker, Rust core, sensor+model merge, WASM"
+index_line: "airq: CLI air quality checker, Rust core, sensor+model merge, WASM; web app and /crew up, Air Signal and Crew Air iPhone apps rejected by App Review and parked (Dec 2026)"
 cover: https://rustman.org/covers/project-airq.webp
 ---
 
@@ -23,7 +24,9 @@ Merges two data sources with dynamic weighting by divergence:
 
 When sources diverge (e.g. model says 130, sensors say 7), sensors win. Model weight drops to ~0% at high divergence.
 
-The core (`airq-core`) is shared. The CLI links it natively; [airsignal.app](https://airsignal.app) runs it as WASM; the Air Signal and Crew Air iPhone apps call the site's API, so every surface gives the same number from the same code.
+The core (`airq-core`) is shared. The CLI links it natively; [airsignal.app](https://airsignal.app) runs it as WASM, so both give the same number from the same code.
+
+**Status (2026-12-24):** the CLI, airsignal.app and airsignal.app/crew are up. The Air Signal and Crew Air iPhone apps were never released: App Review rejected version 1.0 of both (submitted 2026-10-25) and they are parked.
 
 ```bash
 brew install fortunto2/tap/airq     # Homebrew (macOS & Linux)

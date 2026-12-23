@@ -70,4 +70,3 @@ For solo founders the calculus is: **stop building the commodity layer, compose 
 - [[apple-on-device-ai]] — sibling: another real on-device model for a real privacy primitive (Apple's generation; this is detection/redaction)
 - [[bonsai-ternary-llm]] — same thesis (small local models beat API round-trips for narrow tasks) but more extreme compression (ternary weights, browser)
 - [[token-efficient-web-requests]] — preprocessing before the LLM call compounds; privacy-filter adds PII-stripping to that pipeline
-- [[posthog-cross-platform]] — PostHog EU for analytics only solves server-side leakage; privacy-filter solves LLM-provider leakage

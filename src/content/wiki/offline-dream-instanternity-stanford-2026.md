@@ -320,7 +320,7 @@ These writers go deeper on single roads across her map, with more cases and data
 - History survived its own death, and the end of history was a fantasy. *Moder*
 - Film cannot not narrate, and every cut leaves an emblematic surplus. *Simoniti*
 - In the edit, keep one shot the story cannot explain, and choose whether the ending sits inside time or outside it. *My reading of Simoniti and Levi*
-- A personal film tool should have no feed and no hook ([[manifest-summary]]), should forget as well as remember, and should keep films on the owner's device ([[privacy-first]]). *My reading of Kolenc*
+- A personal film tool should have no feed and no hook ([the manifesto](/wiki/manifest/)), should forget as well as remember, and should keep films on the owner's device ([[privacy-first]]). *My reading of Kolenc*
 
 ## How this was put together
 

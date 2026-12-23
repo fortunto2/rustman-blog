@@ -1,18 +1,17 @@
 ---
 type: project
-description: "MCP server for a portfolio of projects: symbol search across every repository, full-text search over Claude Code sessions, a knowledge base and external sources. 5 tools, all SQLite FTS5: no graph database, no embeddings."
+description: "MCP server for a portfolio of projects: symbol search across every repository, full-text search over Claude Code sessions, a knowledge base and external sources. 5 core search tools plus brain, mail, metrics and people tools, on SQLite: no graph database, no embeddings."
 title: "solograph — portfolio index and agent memory over SQLite"
 created: 2026-02-07
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [project, open-source, mcp, fts5, sqlite, tree-sitter, rust, agent-memory, company-brain]
 course_module: 2
 course_order: 4
 project_type: tool
 publish: true
 source_url: "https://github.com/fortunto2/solograph"
-pypi: solograph
 github: fortunto2/solograph
-index_line: "solograph: one Rust binary — symbol search across 68 projects (77 in Oct) + FTS5 over sessions/KB/sources, 5 MCP tools (12 until 0.17), the same reads as CLI commands, HTTP for sources. Vectors out in 0.7 (0/40 recall, 14 s cold); structural graph out in 0.8 (0 structural questions in 4 months); the Python duplicate out in 0.9; KB search, link graph and prompt hint on one index (Oct 2026), Russian→English via an alias table: 0→21/22 in top 5; 0.18-0.21: brain_start + capture (kind, topic) when the KB has a brain: section, alwaysLoad, usage --json asked_again (28 of 366, 8%), mcp-http read-only unless SOLOGRAPH_MCP_WRITE=1; 0.22-0.23: mail_search over a local Gmail index, moved to its own repo solomail"
+index_line: "solograph: one Rust binary — symbol search across 68 projects (77 in Oct) + FTS5 over sessions/KB/sources, 5 core search tools (12 until 0.17) plus brain_start, capture, mail, metrics and people search, the same reads as CLI commands, HTTP for sources. Vectors out in 0.7 (0/40 recall, 14 s cold); structural graph out in 0.8 (0 structural questions in 4 months); the Python duplicate out in 0.9; KB search, link graph and prompt hint on one index (Oct 2026), Russian→English via an alias table: 0→21/22 in top 5; 0.18-0.21: brain_start + capture (kind, topic) when the KB has a brain: section, alwaysLoad, usage --json asked_again (28 of 366, 8%), mcp-http read-only unless SOLOGRAPH_MCP_WRITE=1; 0.22-0.23: mail_search over a local Gmail index, moved to its own repo solomail"
 cover: https://rustman.org/covers/project-solograph.webp
 ---
 
@@ -20,16 +19,20 @@ cover: https://rustman.org/covers/project-solograph.webp
 
 MCP server for a portfolio of projects: one index of every repository's definitions and packages, plus full-text search over Claude Code session history, a markdown knowledge base, and indexed external sources (YouTube, ProductHunt, TrustMRR, Telegram). Everything is SQLite with FTS5, and all of it is one Rust binary: the MCP server, every read as a command, an HTTP API for the sources, the nightly scan. Python is left only for the scrapers.
 
+Build it from source with a Rust toolchain. As of 2026-12-24 the prebuilt binaries on the releases page stop at 0.17.2 (2026-10-30), older than what this page describes, and the PyPI package `solograph` is the old code-graph server.
+
 ```bash
-curl -fL -o ~/.solo/bin/solograph --create-dirs \
-  https://github.com/fortunto2/solograph/releases/latest/download/solograph-macos-arm64   # or -linux-x86_64
-chmod +x ~/.solo/bin/solograph
+cargo install --git https://github.com/fortunto2/solograph solograph --root ~/.solo
 claude mcp add -s user solograph -- ~/.solo/bin/solograph
 ~/.solo/bin/solograph scan                       # registry + portfolio index
 ~/.solo/bin/solograph symbols "montage profile"  # the same reads the agent gets, --json for its exact output
 ```
 
-## 5 MCP tools
+## 5 core search tools, plus brain_start, capture, mail, metrics and people search
+
+The five below are always listed. The rest appear only where their data exists: `brain_start`
+and `capture` with a `brain:` section, four mail tools with a mail index, and the metrics and
+people tools with their databases.
 
 | Tool | What it answers |
 |------|-----------------|
@@ -70,10 +73,16 @@ read-only. It was built here as `solograph mail` (0.22), then moved into its own
 offered only on stdio and only once the index exists; `mcp-http` never serves mail. The story and
 the numbers: [[solomail-local-gmail-index]].
 
+## Metrics and people (0.23.8, 0.23.12)
+
+`metrics_digest`, `metrics_query`, `hypotheses` and `youtube_fresh` read a local metrics database
+that a collector outside this repo fills; `people_search` reads a people database. All read-only,
+stdio only.
+
 ## How it works
 
 - **Portfolio:** tree-sitter reads function, class and protocol definitions from 15 languages; manifests give the packages. Symbol names are indexed by their words (camelCase and snake_case split), so a phrase finds every spelling, and a definition in a sibling repository shows up next to the one in front of you. A scan re-reads a file only when its mtime or size changed: all 77 projects of October from scratch in 38 seconds, an untouched portfolio in about 7 (68 projects, 85,900 symbols on 18 November).
-- **Search:** SQLite FTS5, BM25, Snowball stems for Russian and English sent as prefix terms. Every index stats its source files before answering, so there is no reindex step.
+- **Search:** SQLite FTS5, BM25, Snowball stems for Russian and English sent as prefix terms. The session and knowledge base indexes stat their source files before answering, so they need no reindex step; the symbol index is as fresh as the last `scan`, run by hand or nightly.
 
 ## What was cut, and the numbers behind it
 

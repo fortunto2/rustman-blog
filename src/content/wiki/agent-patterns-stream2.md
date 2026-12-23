@@ -1,12 +1,13 @@
 ---
 type: concept
 title: "Agent patterns from practice — skills vs MCPs, dream mode, self-evolution, teaching→skill"
-description: "4 actionable patterns: skills lazy-load vs MCPs eager-load context, autonomous memory consolidation, fixed/mutable partitioning for self-evolution, interactive teaching to skill extraction."
+description: "Four patterns from a community stream: how skills and MCP tools load into context (corrected December 2026), autonomous memory consolidation, fixed and mutable partitions for self-evolution, and turning a teaching session into a skill."
 created: 2026-04-09
+updated: 2026-12-24
 tags: [agents, skills, memory, context-engineering, methodology]
 publish: true
 source_url: "https://youtu.be/nUT1YRvjG98"
-index_line: "Skills lazy-load vs MCPs eager-load, dream mode (autonomous memory GC), self-evolution fixed/mutable split, teaching→skill extraction"
+index_line: "Skills vs MCP context cost, CORRECTED 24.12.2026 (MCP tools deferred by default via tool search; skill descriptions cost context under a 1% budget and get dropped on overflow), dream mode (autonomous memory GC), self-evolution fixed/mutable split, teaching→skill extraction"
 cover: https://rustman.org/covers/agent-patterns-stream2.webp
 ---
 
@@ -16,25 +17,24 @@ cover: https://rustman.org/covers/agent-patterns-stream2.webp
 
 ---
 
-## 1. Skills are Lazy, MCPs are Eager
+## 1. Skills and MCP Tools Both Load Lazily
 
-**The finding:** Claude Code skills load only their 124-char description into context. The full SKILL.md body loads on-demand when activated. You can attach 150 skills with zero context bloat.
+**The stream's claim (April 2026):** skills load only a short description, MCP servers load every tool description upfront, so prefer skills. **That no longer holds in Claude Code** (docs read 24 Dec 2026):
 
-MCPs are the opposite — all tool descriptions load into context upfront. 10 MCP servers = thousands of tokens eaten before you ask anything.
+- **MCP:** [tool search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search) is on by default. Only tool names and server instructions load at session start. Exceptions include older models, Microsoft Foundry deployments on Azure and `ENABLE_TOOL_SEARCH=false`.
+- **Skills:** every skill name is listed, and [descriptions cost context on each turn](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short) under a budget of 1% of the context window (each capped at 1,536 characters). On overflow the least-used skills lose their descriptions, so the model may not find them. The body loads only when the skill is invoked.
 
-**Implication for us:** this is why [[project-solo-factory|solo-factory]] (76 skills) doesn't bloat context but adding multiple MCP servers does. When designing new capabilities: prefer skills over MCP tools when possible. Use MCP only when you need live data access (search, graph queries).
+**Implication for us:** context bloat is no reason to pick a skill over an MCP tool. A large skill set such as [[project-solo-factory|solo-factory]] (76 skills) pays in discoverability: check `/doctor` for dropped descriptions.
 
-**Rule of thumb:** static knowledge → skill. Dynamic data → MCP tool.
+**Rule of thumb:** a procedure → skill. Live data or an action → MCP tool or CLI.
 
 ## 2. Dream Mode: Autonomous Memory Consolidation
 
 **The pattern:** an agent periodically reviews its own memories — merging related entries, garbage-collecting stale ones, updating confidence scores — without human intervention. Like a sleep cycle.
 
-Currently we have manual: `make wiki-lint`, `make compact`, `wiki-graph`. Dream mode would automate this: a scheduled agent that reads memory, finds contradictions, prunes outdated entries, consolidates duplicates.
+We now run this as a nightly Dream pass, with a full memory check on Sundays; how it works is in [[agent-practices-now]].
 
 **Connection to our stack:** [[agent-memory-architecture]] describes the Retain→Recall→Reflect loop. Dream mode is **Reflect running autonomously on a schedule** — not triggered by a query, but by time. Could be an end-of-day agent (Hashimoto step 3 from [[harness-engineering-summary|harness engineering]]).
-
-**Implementation sketch:** cron → agent reads `wiki/index.md` + recent git log → finds stale pages (no updates in 30+ days, contradicted by newer content) → proposes edits or archives.
 
 ## 3. Self-Evolution: Fixed/Mutable Partition
 
@@ -49,7 +49,7 @@ Three rules:
 
 Reference: Karpathy's autoresearch project uses this exact pattern.
 
-**Connection to our stack:** [[agent-mistake-fix-harness|harness ratcheting]] is already half of this — we fix the harness after mistakes. What's missing: the explicit mutable/fixed boundary and the one-change-per-cycle discipline. solo-factory skills are mutable; the pipeline structure (Analysis→Dev→Promotion) is fixed.
+**Connection to our stack:** [[agent-mistake-fix-harness|harness ratcheting]] is already half of this — we fix the harness after mistakes. The explicit boundary now exists in our scheduled runs: the evaluator, budget cap and past ledger lines are never edited by the loop ([[agent-practices-now]]). Which tools run it: [[agent-stack-now]].
 
 ## 4. Interactive Teaching → Skill Extraction
 

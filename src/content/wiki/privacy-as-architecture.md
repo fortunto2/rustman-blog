@@ -21,7 +21,7 @@ It is also a **competitive advantage**, and for a solo founder with no complianc
 
 Implementation (Dec 2026): models that run on the device (current picks: [[local-models-now]]), local search over your own data without sending it anywhere (SQLite FTS5, no cloud embeddings), Supabase Auth + RLS where a server is unavoidable, and [superduper-analytics](https://github.com/fortunto2/superduper-analytics) (self-hosted, cookieless, no consent banner).
 
-- [[manifest-summary]] — origin: manifesto principle #2
+- [the manifesto](/wiki/manifest/) — origin: manifesto principle #2
 - [[privacy-first]] — hub page for privacy-first architecture
 - [[antifragile-life-design]] — privacy = antifragility: less data = smaller attack surface
 - [[bonsai-ternary-llm]] — concrete path to privacy-architecture for web AI: 500M LLM runs in browser via WebGPU, data never leaves the tab

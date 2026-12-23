@@ -35,7 +35,7 @@ The many-agents version of this is the gate in [[project-swarm]]: the worker nev
 
 - [[harness-engineering-summary]] — origin: core principle from harness engineering synthesis
 - [[solo-methodology]] — the ratchet effect is what makes solo dev viable: compound improvements
-- [[kill-iterate-scale]] — same philosophy: predetermined rules remove human judgment from repetitive decisions
+- [[startup-validation|kill / iterate / scale]] — same philosophy: predetermined rules remove human judgment from repetitive decisions
 
 [[cheap-model-delegation-boundary]] — this principle applied to cost rather than correctness: Portal does not ask the agent to use the cheap model for big files, it BLOCKS the read with a PreToolUse hook and redirects it.
 

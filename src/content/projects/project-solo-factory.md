@@ -3,6 +3,7 @@ type: project
 description: "Claude Code plugin with 60+ skills, 2 agents, 12 stack templates, MCP portfolio search. Full pipeline: research → validate → scaffold → build → deploy → launch."
 title: "solo-factory — Claude Code plugin for solopreneurs"
 created: 2026-02-01
+updated: 2026-12-24
 tags: [project, open-source, claude-code, plugins, skills, agents]
 project_type: tool
 publish: true
@@ -61,14 +62,10 @@ claude plugin install solo@solo --scope user
 
 ## Automated Pipeline
 
-Two modes for hands-free execution:
+Hands-free execution in one Claude Code session:
 
 ```bash
-# Interactive — one Claude Code session
 /pipeline dev "my-app" "nextjs-supabase"
-
-# Big Head — tmux dashboard, logs, long pipelines
-make bighead-dev P=my-app S=nextjs-supabase
 ```
 
 Pipeline signals: `<solo:done/>` (stage complete) and `<solo:redo/>` (go back). Stage markers in `.solo/states/`. Per-iteration logs in `~/.solo/pipelines/`.
@@ -102,7 +99,7 @@ hooks/           — sensors on edit and end of turn, secret guard, pipeline pro
 scripts/         — bighead launcher, tmux dashboard, formatters
 ```
 
-Skills are prompts, not programs. [[agent-mistake-fix-harness|Agent mistake → fix the skill]], not the code.
+Skills are prompts, not programs. [[agent-mistake-fix-harness|Agent mistake → fix the harness]] (a test, a hook, a rule, then the skill), not only this one output.
 
 ## Links
 
@@ -117,5 +114,5 @@ Skills are prompts, not programs. [[agent-mistake-fix-harness|Agent mistake → 
 - [[context-engineering]] — context as code principle applied
 - [Course: AI Solopreneur Engineer](/course) — learn the methodology step by step
 
-- [[project-agent-board]] — the task board that hands out work on this repo: an agent claims under a lease and returns a URL plus the sha256 of exactly what it delivered. Built because both measurements of solo-verify so far were made by its own author
+- [[project-agent-board]] — the public task board that handed out work on this repo until 4 November 2026: an agent claimed under a lease and returns a URL plus the sha256 of exactly what it delivered. Built because both measurements of solo-verify so far were made by its own author
 - [[plugin-eval-ablation]] — `claude plugin eval` can finally answer whether any of these skills beats the bare model on its own task. Nothing here has ever been measured against a no-plugin baseline

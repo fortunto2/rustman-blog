@@ -3,14 +3,14 @@ type: concept
 title: "Life2Film Director: a personal agent that learns your editing taste, built in a day at the Neon agents hack"
 description: "Build Personal Agents Hack (Neon, San Francisco, 4 Oct 2026): a video agent built on a month of real footage, why most of its strength was built before the kickoff, and why 'it learns your taste' rested on one rule."
 created: 2026-10-26
+updated: 2026-12-24
 event_date: 2026-10-04
 github: fortunto2/tech-week-agent
-demo_url: "https://tech-week-agent.vercel.app"
 video_url: "https://youtu.be/NAmEDA6vIEY"
 tags: [hackathon, personal-agents, video, life2film, neon, mastra, hybrid-search, wasm]
 publish: true
 learned_from: "~/startups/hackathons/2026-10-04-neon-personal-agents (README.md, CLAUDE.md, docs/plan.md, docs/plan-v2-reel-agent.md, docs/pitch.md, docs/tech-review.md, docs/hackathon-brief.txt); https://github.com/fortunto2/tech-week-agent"
-index_line: "Post: Build Personal Agents Hack (Neon, Terra Gallery SF, 4 Oct 2026, ~200 hackers, kickoff of SF Tech Week), solo, one day, with a self-critique. Pivot 11:20 from conference concierge (room full of them) to Life2Film Director. Weak: engine, renderer, editing scripts and rules existed before kickoff, so the day built the agent glue; learning shown with one rule (11th, from one remark) and 'second cut is better' never measured; only OpenAI direct tested; hosted demo cannot transcribe or render. Neon Postgres days → clips → sentences/moments + rules table; Lakebase hybrid search (1536-d vectors + RU/EN BM25, RRF k=60); Mastra director, 10 tools; WASM 31 measurements/frame (26 s clip: 52 frames in 3.6 s); week as text (2,367 sentences, 163 clips), script in 97 s, 2-4 min trailer in 150-170 s. AI Gateway needed paid plan, Fly needed a card, Kernel not reached. BYOK hosted demo. Placement not recorded"
+index_line: "Post: Build Personal Agents Hack (Neon, Terra Gallery SF, 4 Oct 2026, ~200 hackers, kickoff of SF Tech Week), solo, one day, with a self-critique. Pivot 11:20 from conference concierge (room full of them) to Life2Film Director. Weak: engine, renderer, editing scripts and rules existed before kickoff, so the day built the agent glue; learning shown with one rule (11th, from one remark) and 'second cut is better' never measured; only OpenAI direct tested; hosted demo could not transcribe or render. Neon Postgres days → clips → sentences/moments + rules table; Lakebase hybrid search (1536-d vectors + RU/EN BM25, RRF k=60); Mastra director, 10 tools; WASM 31 measurements/frame (26 s clip: 52 frames in 3.6 s); week as text (2,367 sentences, 163 clips), script in 97 s, 2-4 min trailer in 150-170 s. AI Gateway needed paid plan, Fly needed a card, Kernel not reached. BYOK hosted demo, taken down 22 Dec 2026. Placement not recorded"
 feed: true
 cover: https://rustman.org/covers/neon-personal-agents-life2film-director-2026.webp
 ---
@@ -31,8 +31,8 @@ nothing measured that.
   minute trailer in 150 to 170 s.
 - **"It learns" rests on one rule.** Ten rules were seeded from a month of corrections; the demo learned
   an eleventh from one remark. Whether the next cut got better was never measured.
-- **The hosted demo cannot cut.** It covers memory, search and scripts. Speech, sidecars and renders
-  need the Mac.
+- **The hosted demo could not cut.** It covered memory, search and scripts; speech, sidecars and renders
+  needed the Mac. It was taken down on 22 December 2026, so the repo and the video are what remain.
 
 ## The brief
 
@@ -73,8 +73,8 @@ A chat agent with three actions: upload clips, ask, get the cut.
    the script is revised and the opening re-cut. Each new rule shows up as a card.
 
 The director is a Mastra agent with 10 tools, the chat is assistant-ui with a card per tool, and the
-whole thing is one Next.js app. The hosted version analyses an uploaded clip in the visitor's browser
-with the same WASM engine and sends only the scores and one frame.
+whole thing is one Next.js app. The hosted version analysed an uploaded clip in the visitor's browser
+with the same WASM engine and sent only the scores and one frame.
 
 What existed before the kickoff, and the README says so: the analysis engine, the renderer, the
 editing scripts and the notes. What was written that day: the agent, the Neon schema and search, the
@@ -111,8 +111,8 @@ video.
 <iframe src="https://www.youtube-nocookie.com/embed/NAmEDA6vIEY" title="Life2Film Director: a personal film director agent, hackathon demo" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin:1.5rem 0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 The pitch was the app on screen with a three-minute demo video as fallback, and it named the sponsor
-tools that did not make it. The hosted demo is bring-your-own OpenAI key: the key stays in the browser
-and travels only as a request header. `skills/life2film-director/SKILL.md` in the repo lets another
+tools that did not make it. The hosted demo, while it ran, was bring-your-own OpenAI key: the key stayed in the browser
+and travelled only as a request header. `skills/life2film-director/SKILL.md` in the repo lets another
 agent install and drive the tools, which is how this build feeds back into [[project-life2film]].
 
 ## How this was put together
@@ -127,5 +127,5 @@ said the same from the film side: generation is cheap, directing is scarce, and 
 Vizard × Alibaba kept five seconds of every ten-second AI clip and called the pick the artist's ([[la-tech-week-video-agents-live-worlds-2026]]).
 Every event: [[hackathons]].
 
-Links: [repo](https://github.com/fortunto2/tech-week-agent) · [hosted demo](https://tech-week-agent.vercel.app) ·
+Links: [repo](https://github.com/fortunto2/tech-week-agent) ·
 [demo video, 3 min](https://youtu.be/NAmEDA6vIEY).

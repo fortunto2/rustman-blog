@@ -3,29 +3,30 @@ type: concept
 title: "Bay Area hackerspaces, hacker houses and founder communities (Oct 2026)"
 description: "A checked, October 2026 guide to hackerspaces, makerspaces, AI hacker houses, residencies and founder clubs around Silicon Valley, with prices, who can walk in, and where you can live."
 created: 2026-10-28
+updated: 2026-12-24
 tags: [bay-area, silicon-valley, hackerspace, makerspace, hacker-house, residency, founder-community, travel, usa]
 publish: true
-index_line: "Bay Area spaces, verified Oct 2026. Hacker Dojo moved to Santa Clara 12 Oct ($150→$180/mo from 1 Nov); Noisebridge SF free, was near closing Nov 2025, still open; Frontier Tower SF $190/mo + Frontier Residency (8 wk, 3% equity); Founders Inc Fort Mason Night Hack; AGI House Hillsborough = events only, NO residency; Draper U San Mateo Hero Training 5 wk (Fall cohort 5 Oct-6 Nov, next Spring 2027), Hero City coworking; SPC $1M fellowship / free 6-mo member residency; hacker houses $1.5-2.5K/mo (Accelr8, Mission Control, 20mish, Startup House Palo Alto); Maker Nexus $160, Ace $200, CCL $100."
+index_line: "Bay Area spaces, verified Oct 2026. Hacker Dojo moved to Santa Clara 12 Oct ($150→$180/mo from 1 Nov); Noisebridge SF free, was near closing Nov 2025, still open; Frontier Tower SF $250/mo (24 Dec) + Frontier Residency (Batch 1 Feb 2027, 8 weeks, 2% equity); Founders Inc Fort Mason Night Hack; AGI House Hillsborough = events only, NO residency; Draper U San Mateo Hero Training 5 wk (Fall cohort 5 Oct-6 Nov, next Spring 2027), Hero City coworking; SPC $1M fellowship / free 6-mo member residency; hacker houses $1.5-2.5K/mo (Accelr8, Mission Control, 20mish, Startup House Palo Alto); Maker Nexus $160, Ace $200, CCL $100."
 learned_from: "Web check 28 Oct 2026: https://www.mv-voice.com/business/2026/10/12/hacker-dojo-leaves-mountain-view-for-larger-spot-in-santa-clara/ ; https://hackerdojo.org/pricing/ ; https://missionlocal.org/2025/11/noisebridge-financial-crisis/ ; https://www.noisebridge.net/wiki/Future_Events ; https://frontiertower.io/ ; https://frontiertower.io/residency ; https://www.eomag.io/article/hacker-houses-san-francisco ; https://f.inc/ ; https://luma.com/nighthack3 ; https://www.agihouse.org/ ; https://agihouse.ai/ ; https://www.nytimes.com/2026/09/21/technology/agi-house-ai-culture.html ; https://slidebean.com/startup-accelerator-program/draper-university-hero-training ; http://www.herocity.com/membership-packages ; https://blog.southparkcommons.com/p/applications-open-spc-founder-fellowship ; https://startuphouse.co/ ; https://www.makernexus.org/join-maker-nexus ; https://www.acemakerspace.org/membership/ ; https://www.counterculturelabs.org/join/ ; https://sudoroom.org/ ; https://biocurious.org/ ; https://www.edgecity.live/ ; https://www.shack15.com/membership ; https://sfstandard.com/2026/10/04/midlife-hacker-house/ ; https://www.instagram.com/dobrydomsf/ ; https://www.newssniffer.co.uk/articles/2313361/versions/14240222 ; https://www.doronichev.com/ ; https://www.goort.cc/ ; https://tech.eu/2026/05/15/yep-accelerator-opens-california-program-to-help-ukrainian-startups-scale-into-the-us/ ; https://tech.eu/2025/10/30/soft-landing-in-silicon-valley-how-the-european-startup-embassy-helps-cee-founders-go-global/ ; https://tadviser.com/index.php/Company:Mesto_(community) ; https://silkroadinnovationhub.com/ ; http://svtour.vc/ru ; https://t.me/s/SFPavel ; https://www.russiancentersf.org/local-events ; https://www.superherohotel.com ; https://foundry.today/faq ; https://joinaccelr8.com/apply ; https://joinlightyear.com/ ; https://www.livetheresidency.com/apply ; https://blog.southparkcommons.com/what-is-the-spc-member-residency/ ; https://astanahub.com/en/l/hero-training1 ; https://draperuniversity.com/apply?name=HeroTraining&FormNo=firstform ; https://f.inc/campus ; https://www.20mish.com/ ; https://moxsf.com/ ; https://www.circuitlaunch.com/ ; https://www.humanmade.org/memberships ; https://www.house-of.ai/ ; https://europeanstartupembassy.com/the-cowork-event-space/ ; https://grayarea.org/ ; https://www.zfellows.com/ ; https://www.fundingthecommons.io/ ; https://luma.com/ftcforum-sf-2027 ; https://www.nvidia.com/gtc/ ; https://gdconf.com/ ; https://www.meetup.com/mv-rust-meetup/ ; https://www.meetup.com/bay-area-artificial-war-room/events/ggnwvtyjcpbkb/ ; https://luma.com/frontier-tower-day-pass-coworking-only ; https://www.jointechflow.com/chapters/bay-area ; https://agentics.org/siliconvalley/ ; https://sfist.com/2026/10/26/the-crucible-in-oakland-shuts-down-amid-financial-problems-and-staff-turmoil/ ; https://usahacker.house/houses ; https://hackt.com/ ; own Luma event file, Bay Area, 30 Sep-Oct 2026"
 cover: https://rustman.org/covers/bay-area-hackerspaces-2026.webp
 ---
 
 # Bay Area hackerspaces, hacker houses and founder communities (Oct 2026)
 
-Written for a solo founder from abroad on a short US trip who builds AI agents, iOS apps, Rust tools and video AI. Everything below was checked against a live page or a dated news item on 28 Oct 2026. Prices change monthly; re-check before you pay.
+A directory for founders visiting from abroad. Checked against live pages and dated news on 28 Oct 2026; Frontier Tower, its residency and Superhero Hotel re-checked on 24 Dec 2026. Prices change monthly; re-check before you pay.
 
 ## Short version
 
 | Place | City | What | Access / price | Live there? |
 |---|---|---|---|---|
-| Hacker Dojo | Santa Clara (moved from Mountain View on 12 Oct 2026) | Oldest Valley hackerspace (2009), coworking + events | $150/mo, rising to $180 on 1 Nov; student $75; 24/7 | No |
+| Hacker Dojo | Santa Clara (moved from Mountain View on 12 Oct 2026) | Oldest Valley hackerspace (2009), coworking + events | $150/mo, $180 announced from 1 Nov 2026; 24/7 | No |
 | Noisebridge | SF, Mission (272 Capp St) | Anarchist hackerspace, labs, laser cutter, woodshop | Free to enter, donations ($160/mo suggested) | No |
 | Sudo Room | Oakland (Omni Commons) | Free hackerspace, weekly Tuesday open house | Free, open membership | No |
 | Ace Makerspace | Oakland | Full shop + 24/7 coworking | $200/mo; free monthly maker social | No |
 | Maker Nexus | Sunnyvale | 28,000 sq ft woodworking, metal, 3D print, laser | $160/mo, 10:00-22:00 daily | No |
 | Counter Culture Labs | Oakland | Volunteer biohacker lab | $100/mo, sliding scale | No |
 | BioCurious | Santa Clara | Community molecular biology lab | monthly plan + $120 one-time setup | No |
-| Frontier Tower | SF, 995 Market St | 16 floors: AI, crypto, bio, robotics; 3+ events/day | Citizen $190/mo or $1,800/yr, application, refund if rejected | Via Superhero Hotel / Frontier Residency |
+| Frontier Tower | SF, 995 Market St | 16 floors: AI, crypto, bio, robotics; 3+ events/day | Citizen $250/mo or $2,500/yr, application | Via Superhero Hotel / Frontier Residency |
 | Founders, Inc. | SF, Fort Mason | 42,000 sq ft campus, $150K first checks, Night Hack | Night Hack: apply on Luma, free; campus = accepted founders | No |
 | AGI House | Hillsborough (and SF) | Hackathons, talks, 15,000-person community | Invite/apply per event | **No residency** (they say so) |
 | South Park Commons | SF, NYC, Bangalore | Founder club, $1M fellowship | Fellowship: apply twice a year; Member Residency: 6 months, no cost, no equity | No |
@@ -70,7 +71,7 @@ flowchart TD
 
 ## AI hacker houses and residencies
 
-**Frontier Tower (SF, 995 Market St).** The most active building for your profile. 16 floors, 740-800+ "citizens", more than three events a day (hackathons, demo nights, dinners). Citizen membership $190/mo or $1,800/yr, by application, refunded if rejected. Floor 10 is Immersive Commons, a members-run applied-AI lab. Next door in spirit: Superhero Hotel (825 Sutter St, 10 minutes' walk), a 110-room founders' hotel bookable directly at about $2,400 for four weeks, with Frontier Tower access. The **Frontier Residency** is 8 weeks for 10 teams, housing at Superhero Hotel, 3% equity, demo day. Open houses run on Luma. [Site](https://frontiertower.io/), [residency](https://frontiertower.io/residency).
+**Frontier Tower (SF, 995 Market St).** A very active building for AI builders. 16 floors, 740-800+ "citizens", more than three events a day (hackathons, demo nights, dinners). Citizen membership is $250/mo or $2,500/yr, by application ([site](https://frontiertower.io/), 24 Dec 2026). Floor 10 is Immersive Commons, a members-run applied-AI lab. Next door in spirit: Superhero Hotel (825 Sutter St, 10 minutes' walk), a 110-room founders' hotel bookable directly at about $2,400 for four weeks, with Frontier Tower access. The **Frontier Residency** takes applications for Batch 1 in February 2027, an 8-week program: 10 startups, rolling review, focus on repeat founders from Europe in AI and robotics, accommodation at Superhero Hotel, workspace and lunch, 2% equity (24 Dec 2026). Open houses run on Luma. [Site](https://frontiertower.io/), [residency](https://frontiertower.io/residency).
 
 **Founders, Inc. (SF, Fort Mason).** 42,000 sq ft campus that writes $100-250K first checks (site headline: $150K). Its **Night Hack** is the open door: a five-hour, live-demos-only hackathon (50 teams at the first, 100 at the second), accepted via Luma, Anthropic credits as prizes ($5,000 and $3,000). One local guide calls it the highest-signal recurring event in SF; I could not confirm the schedule beyond the Luma page. Fits an AI-agent, video AI or hardware builder well. [Site](https://f.inc/), [Night Hack](https://luma.com/nighthack3).
 
@@ -108,7 +109,7 @@ HF0 runs batches for repeat founders (next start 4 Jan per its site). The same d
 
 ## Programs you can live in
 
-**Draper University and Hero City (San Mateo).** Hero Training is a five-week residential pre-accelerator at 44 E 3rd Ave: classes, housing, and coworking in Hero City downtown. Fall 2026 cohort ran 5 Oct-6 Nov; Spring 2027 is next, rolling applications, no application fee, tuition charged, optional investment of up to $100K through the DUV fund. Draper also hosts country cohorts (Korea, Central Asia) and a Cardano accelerator. Hero City coworking is open to outsiders: the membership page I found lists Sidekick $100/mo, Virtual Hero $250/mo, with day passes from about $14 on aggregators. That price list is undated; confirm in person. Draper is a school-like environment aimed at 18-28 year-olds; as a solo builder with shipped products you would get more from Frontier Tower or Founders Inc. [Slidebean summary](https://slidebean.com/startup-accelerator-program/draper-university-hero-training), [Hero City](http://www.herocity.com/membership-packages).
+**Draper University and Hero City (San Mateo).** Hero Training is a five-week residential pre-accelerator at 44 E 3rd Ave: classes, housing, and coworking in Hero City downtown. Fall 2026 cohort ran 5 Oct-6 Nov; Spring 2027 is next, rolling applications, no application fee, tuition charged, optional investment of up to $100K through the DUV fund. Draper also hosts country cohorts (Korea, Central Asia) and a Cardano accelerator. Hero City coworking is open to outsiders: the membership page I found lists Sidekick $100/mo, Virtual Hero $250/mo, with day passes from about $14 on aggregators. That price list is undated; confirm in person. Draper is a school-like environment aimed at 18-28 year-olds; a solo builder with shipped products will likely get more from Frontier Tower or Founders Inc. [Slidebean summary](https://slidebean.com/startup-accelerator-program/draper-university-hero-training), [Hero City](http://www.herocity.com/membership-packages).
 
 ## Community venues and events (not company offices)
 
@@ -126,18 +127,18 @@ Venues that kept showing up in my own Luma and Meetup event file for the Bay Are
 | Bay Area AI War Room | Victory Point Cafe, 1797 Shattuck Ave, Berkeley | 12 events, 90 RSVPs | Free monthly show-and-tell on models and agents, 1st Saturday 10:00 to 12:00 through 31 Dec 2026 | Walk in, Meetup |
 | SoCo | 2170 Dwight Way, Berkeley | 6 events | AI risk and hack nights, small | Open on Luma |
 
-Noisebridge (38 events in the file) and Ace Makerspace (46) are already above and are the busiest hackerspaces by that count. Frontier Tower (10 events, 1,300 RSVPs) also sells a **day pass for coworking floors 15 and 16** (8:00 to 20:00, approved individually before charge), a cheap way to test the building before the $190 membership. [Luma day pass](https://luma.com/frontier-tower-day-pass-coworking-only).
+Noisebridge (38 events in the file) and Ace Makerspace (46) are already above and are the busiest hackerspaces by that count. Frontier Tower (10 events, 1,300 RSVPs) also sells a **day pass for coworking floors 15 and 16** (8:00 to 20:00, approved individually before charge), a cheap way to test the building before a membership. [Luma day pass](https://luma.com/frontier-tower-day-pass-coworking-only).
 
 **Rust.** [Mountain View Rust Meetup](https://www.meetup.com/mv-rust-meetup/) meets twice a month, no corporate sponsor (the Meetup page says Hacker Dojo; in October Luma listed Circuit Launch, so check the venue). [Bay Area Rust Embedded Meetup](https://luma.com/ur4pm34i) (22 Oct, 71 going) and the [SF Rust Study Group](https://www.meetup.com/san-francisco-rust-study-group/) (laptops, informal, Mission) are the other two.
 
-**Feb-Mar 2027 dates that are already public.**
+**Early 2027 dates that are already public.**
 
 - GDC, Moscone Center SF, 1-5 Mar 2027 ([gdconf.com](https://gdconf.com/)). Relevant for video AI and game tooling; paid pass.
 - Funding the Commons Forum SF, 13-14 Mar 2027: curated, 200 people, applied-AI institutions and funding ([Luma](https://luma.com/ftcforum-sf-2027)). Last year's edition ran across Frontier Tower.
 - NVIDIA GTC, San Jose, 15-18 Mar 2027 ([nvidia.com/gtc](https://www.nvidia.com/gtc/)). The FAQ says 14-18 Mar. Registration is paid; the side events on Luma are free.
 - Agentics Foundation Silicon Valley meetup (agentic AI, free, RSVP on Luma) ran 23 Jul 2026 at Plug and Play, Sunnyvale; no 2027 date yet ([agentics.org](https://agentics.org/siliconvalley/)).
 
-**Z Fellows.** One week, ten builders per cohort, worldwide, rolling applications with no deadline. You can take $10K at a $1B valuation cap (converts at your next round) or join without money, so no equity. The last day is in person in SF or NYC. A short, fitting add-on to a month in the Valley, but read the terms with the visitor-visa caveat above. [zfellows.com](https://www.zfellows.com/).
+**Z Fellows.** One week, ten builders per cohort, worldwide, rolling applications with no deadline. You can take $10K at a $1B valuation cap (converts at your next round) or join without money, so no equity. The last day is in person in SF or NYC. A short, fitting add-on to a month in the Valley, but read the terms with the visitor-visa caveat below. [zfellows.com](https://www.zfellows.com/).
 
 **Checked and left out.**
 
@@ -159,9 +160,9 @@ Noisebridge (38 events in the file) and Ace Makerspace (46) are already above an
 - Circuit Launch Mountain View street address; House of AI and Mox desk prices; the next Tech Flow Bay Area date.
 - Noisebridge current finances after Feb 2026; it is open and hosting events, but no new update found.
 
-## How to apply for a Feb–Mar 2027 stay
+## Staying for about a month
 
-Assumes one month (about 4 weeks) on a visitor visa. Checked on the places' own sites on 28 Oct 2026. Most programs below publish no Feb–Mar cohort dates yet, so "lead time" is what the site says or what the format implies. A visitor (B-1/B-2) cannot take US employment; none of the sites address this, so keep any program that takes equity or expects you to work for a US entity out of the plan until you have read its terms.
+Checked on the places' own sites on 28 Oct 2026, when most programs had no 2027 cohort dates, so "lead time" is what the site says or what the format implies. A visitor (B-1/B-2) cannot take US employment; none of the sites address this, so read the terms of any program that takes equity or expects work for a US entity.
 
 ### Where to live for a month: conditions
 
@@ -176,14 +177,14 @@ Assumes one month (about 4 weeks) on a visitor visa. Checked on the places' own 
 | The Residency | SF, Berkeley | Shared or private | $1,800 shared / $3,000 private | 3 months (cohorts 3-6) | 10-minute application, AI and human interviews | None mentioned | Demo days |
 | Mission Control / 20mish | SF | Not stated | $1,500-1,700 / $1,625+ | 12 months | Application, group interview or tour | None mentioned | Community house |
 | SPC Member Residency | SF | No housing, office only | $0 | 6 months, office 3+ days a week | Airtable form, reply in 1-3 weeks, interview | No equity; no visa sponsorship | Full programming |
-| Frontier Residency | SF, housed at Superhero Hotel | Hotel room | Housing, desk and lunch included | 8 weeks | Typeform, rolling, 10 teams | 3% equity | Demo day |
+| Frontier Residency | SF, housed at Superhero Hotel | Hotel room | Housing, desk and lunch included | 8 weeks (Batch 1 starts Feb 2027) | Application, rolling, 10 startups | 2% equity | Demo day |
 | DobryDom | SF, near Alamo Square | Room in a private townhouse | Not published (unverified) | Not published (unverified) | Closed, applications paused; by introduction only | None known | Lectures, yoga, banya (per NYT 2022) |
 
 | Place | How to get in | Lead time | Price for ~4 weeks | Note |
 |---|---|---|---|---|
-| Superhero Hotel (Frontier Tower team) | Book online: [superherohotel.com](https://www.superherohotel.com), "Monthly Stay" | Book when dates open; no interview | $80/night x 30 nights = $2,400 (about 17.5% tax on top, as quoted in Sep 2026) | Exactly 30 nights. Includes coworking and lounge at Frontier Tower. The only option here with a published monthly rate and no application. |
-| Frontier Tower citizenship | [frontiertower.io/apply](https://frontiertower.io/apply) | Days to weeks | $190/mo | Add this if you stay elsewhere; the 30-night Superhero stay already includes access. |
-| Frontier Residency | [Typeform](https://form.typeform.com/to/cXqdskGd) | Rolling, 10 teams | Housing, desk and lunch included, 3% equity | 8 weeks, Batch 1 (Oct 2026) targets European repeat founders. Too long for one month. |
+| Superhero Hotel (Frontier Tower team) | Book online: [superherohotel.com](https://www.superherohotel.com), "Monthly Stay" | Book when dates open; no interview | $2,400 for exactly 30 nights, $80/night (24 Dec 2026; about 17.5% tax on top, as quoted in Sep 2026); 1-29 nights from $120 | Exactly 30 nights. Includes coworking and lounge at Frontier Tower. The only option here with a published monthly rate and no application. |
+| Frontier Tower citizenship | [frontiertower.io/apply](https://frontiertower.io/apply) | Days to weeks | $250/mo | Only needed if you stay elsewhere; the 30-night Superhero stay already includes access. |
+| Frontier Residency | [Typeform](https://form.typeform.com/to/cXqdskGd) | Rolling, 10 startups | Accommodation, workspace and lunch included, 2% equity | Batch 1 is February 2027, 8 weeks, repeat founders from Europe in focus. Too long for a one-month stay. |
 | Startup House (Palo Alto, Menlo Park, SF) | [startuphouse.co/#apply](https://startuphouse.co/#apply), or message the house manager | 2–4 weeks; they advise planning ahead for busy seasons | Quoted Oct 2026 in Palo Alto: 4-person room $65/night, 3-person $65 in another house; residents say a long stay in a shared room is about $45/night (~$1,350 for 30 nights) and a private room in the same house about $2,000/month | Short stays are normal. Palo Alto has a 3-night minimum, the SF house reportedly 7 nights. Returning guests can ask directly. |
 | Foundry (4 SF houses) | Tour request or application on [foundry.today](https://foundry.today/faq), then a call | Move-in usually 1–2 weeks after applying; a waitlist of about 100 was reported in Aug | From $2,290/mo (small) or $2,690 (large) plus a deposit equal to one month | Minimum stay is one month, so it fits exactly. Weekly dinners, investor dinners. |
 | Accelr8 (1412 Market, Epik on Polk, Alamo Square) | [joinaccelr8.com/apply](https://joinaccelr8.com/apply) (name, startup, move-in date, duration, three free-text answers), then an interview | 1–3 weeks | $1,500–2,500/mo | 30+ days. Includes Frontier Tower access per their site. |
@@ -193,28 +194,22 @@ Assumes one month (about 4 weeks) on a visitor visa. Checked on the places' own 
 | Founders, Inc. | [campus.f.inc](https://campus.f.inc) (funding application); Night Hack via [Luma](https://lu.ma/fdotinc) | Funding reply within a month; Night Hack dates are announced a few weeks ahead | Night Hack free | Campus is for accepted founders. Night Hack 3 ran on 24 Jul 2026; watch Luma for the next. |
 | The Residency | [livetheresidency.com](https://www.livetheresidency.com/apply) (10-minute application, then AI and human interviews) | Cohorts rolling | $1,800 shared / $3,000 private per month | Cohorts last 3–6 months. Too long. |
 | Mission Control, 20mish | Application on their sites | Months | $1,500–1,700 / $1,625+ per month | 12-month commitments. Skip for a one-month stay. |
-| Hacker Dojo, Maker Nexus, Noisebridge | Join online or walk in | Same day | $150 (→ $180 from 1 Nov) / $160 / free | Desks and shops, no beds. Combine with a house. |
+| Hacker Dojo, Maker Nexus, Noisebridge | Join online or walk in | Same day | $180 / $160 / free | Desks and shops, no beds. Combine with a house. |
 | AGI House, SHACK15, Edge City | Event applications on Luma / site | Per event | Free to ~club dues | Events only. No Feb–Mar Edge City event found; its site lists India in Oct 2026. |
-
-**Recommended timeline**
-
-- **November.** Decide the month (Feb or Mar). Send the short messages that need an answer: Draper (ask for a one-month room plus desk), Startup House (monthly rate), Foundry (tour and waitlist position). Submit the Lightyear and Accelr8 applications. Join the Luma lists of Frontier Tower, Founders Inc and AGI House so Feb–Mar events show up.
-- **December.** Pick the primary base and a fallback. If nothing has confirmed by mid-December, book Superhero Hotel's 30-night rate (non-refundable, so only once the flights are fixed). Ask SPC and Draper about their Spring 2027 dates only if you want a program.
-- **January.** Pay deposits, book flights, and queue the event applications (hackathons announce about 3–4 weeks ahead). Carry proof of return travel and the product work, not a program contract.
 
 ## Russian-speaking communities
 
-Checked 28 Oct 2026 with live pages and search snippets. For a one-month stay (about 4 weeks, Feb-Mar 2027) each entry gives the minimum stay and the monthly price where one is published. Anything marked **unverified** came from a snippet or a single source.
+Checked 28 Oct 2026 with live pages and search snippets. Entries give the minimum stay and monthly price where published. Anything marked **unverified** came from a snippet or a single source.
 
-### DobryDom (Добрый Дом), the house you remembered
+### DobryDom (Добрый Дом)
 
-The name is DobryDom, Instagram [@dobrydomsf](https://www.instagram.com/dobrydomsf/), not "Dobro". "Dobry" is the childhood nickname and online handle of Andrey Doronichev (ex-YouTube head of mobile, ex-Google VR/AR, now CEO of Optic/BIOPTIC, AI-native biopharma). It is a co-living in his four-story, 110-year-old townhouse next to Alamo Square, SF. He and his wife Tatiana Doronicheva (LinkedIn: co-founder and CEO of DobryDom co-living since Sep 2016) live on the top floor and rent the rest. Started in 2015 after Burning Man; the NYT of 23 May 2022 counted nearly 100 Russian-speaking founders, investors and engineers (Russia, Ukraine, Belarus, Georgia, Kazakhstan) who had lived there, plus a basement banya and lectures and yoga. Doronichev also co-founded the Mesto.co community.
+A co-living in San Francisco near Alamo Square, Instagram [@dobrydomsf](https://www.instagram.com/dobrydomsf/), associated with Andrey Doronichev, a co-founder of the Mesto.co community. The New York Times (23 May 2022) counted nearly 100 Russian-speaking founders, investors and engineers who had lived there.
 
-- **Status:** exists, but closed to newcomers. The Instagram bio says "Currently fully occupied. Applications paused for now" (6.9K followers, 56 posts; the same wording was seen in a CRM check on 27 Sep 2026, so it has not reopened in a month). I found no website, no Telegram channel for the house and no application form. dobrydom.com is an unrelated Polish home builder.
+- **Status:** exists, but closed to newcomers. The Instagram bio says "Currently fully occupied. Applications paused for now" (seen 28 Oct 2026). I found no website, no Telegram channel for the house and no application form. dobrydom.com is an unrelated Polish home builder.
 - **How in:** only by Instagram DM to the house account or a personal introduction through Mesto or a past resident. Doronichev's own Telegram channel is [t.me/dobry](https://t.me/s/dobry) (bio: personal meetings are booked via [doronichev.com](https://www.doronichev.com/)); it is about his book and life, not about rooms.
-- **Minimum stay and price:** not published anywhere I could reach. **Unverified**; the NYT says rooms were rented to people he knew, not to short-term guests. Do not plan Feb-Mar 2027 around it; treat it as a lucky intro, not a booking.
+- **Minimum stay and price:** not published anywhere I could reach. **Unverified**; the NYT says rooms were rented to people the host knew, not to short-term guests. Treat it as a lucky intro, not a booking.
 - **Do not confuse** with [Alamo Square House](https://www.alamosquare.house/), a separate English-language founders' co-living in the same neighbourhood (no link to Doronichev found).
-- Sources: [NYT mirror](https://www.newssniffer.co.uk/articles/2313361/versions/14240222), [doronichev.com](https://www.doronichev.com/), [Tatiana Doronicheva on The Org](https://theorg.com/org/livejournal/org-chart/tatiana-doronicheva).
+- Sources: [NYT mirror](https://www.newssniffer.co.uk/articles/2313361/versions/14240222), [doronichev.com](https://www.doronichev.com/).
 
 ### Options that work for one month
 
@@ -223,8 +218,8 @@ The name is DobryDom, Instagram [@dobrydomsf](https://www.instagram.com/dobrydom
 | Startup House Palo Alto (see above) | Founders' co-living, AI House on Moreno Ave | Short stays listed; price on request, **unverified** | Yes | Apply on site; ask about Russian-speaking residents |
 | Accelr8, Mission Control, Foundry, Superhero Hotel (see table above) | SF hacker houses | 30+ days at $1,500-2,500 (Accelr8); Superhero Hotel $2,400 for 4 weeks; Foundry from $2,290/mo, 1 month+ | Yes | Apply or book; no language filter, but many Russian speakers in this scene |
 | GOORT, Ukrainian Tech Hub | SF coworking, cafe, event space, startup hub founded by Ukrainians (SID Venture Partners, Sigma Software, Fedoriv, Kooperativ) with the Ukrainian consulate as partner | Coworking price not published; contact form only. **Unverified** whether it is open to non-Ukrainians (it says it unites "US, Ukrainian and CEE community") | No, but a partner programme uses co-living on site | [goort.cc](https://www.goort.cc/) contact form |
-| YEP Accelerator SF track | 5-week SF residency with co-living and co-working inside GOORT, demo day with up to $1.8M from Ukrainian-linked funds | 5 weeks; price not published; **only Ukrainian B2B SaaS with paying customers**, applications closed 31 May 2026, so check for a 2027 intake | Yes | [Tech.eu, 15 May 2026](https://tech.eu/2026/05/15/yep-accelerator-opens-california-program-to-help-ukrainian-startups-scale-into-the-us/); not a fit for a solo AI-apps founder |
-| European Startup Embassy | Landing pad and hacker house for CEE founders (Czech, Slovak, Hungarian, Polish, Ukrainian, Romanian), launched 1 Oct 2025 | Active in Sep-Oct 2026: cowork at 461 Bryant St, 11 Luma events with 1,076 RSVPs in my event file. Hacker house price and stay length not found; **unverified** for 2027 | Yes (hacker house) | [europeanstartupembassy.com](https://europeanstartupembassy.com/); ask about Feb-Mar 2027 |
+| YEP Accelerator SF track | 5-week SF residency with co-living and co-working inside GOORT, demo day with up to $1.8M from Ukrainian-linked funds | 5 weeks; price not published; **only Ukrainian B2B SaaS with paying customers**, applications closed 31 May 2026, so check for a 2027 intake | Yes | [Tech.eu, 15 May 2026](https://tech.eu/2026/05/15/yep-accelerator-opens-california-program-to-help-ukrainian-startups-scale-into-the-us/); aimed at teams with revenue |
+| European Startup Embassy | Landing pad and hacker house for CEE founders (Czech, Slovak, Hungarian, Polish, Ukrainian, Romanian), launched 1 Oct 2025 | Active in Sep-Oct 2026: cowork at 461 Bryant St, 11 Luma events with 1,076 RSVPs in my event file. Hacker house price and stay length not found; **unverified** for 2027 | Yes (hacker house) | [europeanstartupembassy.com](https://europeanstartupembassy.com/); ask about 2027 availability |
 | Silkroad Innovation Hub | Palo Alto / Menlo Park hub for Central Asia and the Caucasus; Alchemist Silkroad residency (3 months, B2B, Delaware C-corp), Angel Club; hosted a Ukrainian founders event on 21 Oct 2026 (Eventbrite snippet) | Residency is 3 months, too long; events are the useful part | No | [silkroadinnovationhub.com](https://silkroadinnovationhub.com/) |
 | Silicon Valley Tour (svtour.vc, Unicorn Factory) | Russian-language one-week tour of VCs and accelerators, Doronichev listed as a past speaker | One week, $6,900 (struck from $9,000), hotel included, flights not | Hotel only | [svtour.vc/ru](http://svtour.vc/ru); not a place to live for a month |
 
@@ -235,7 +230,7 @@ The name is DobryDom, Instagram [@dobrydomsf](https://www.instagram.com/dobrydom
 - **Tech Flow, Bay Area chapter** ([jointechflow.com](https://www.jointechflow.com/chapters/bay-area)): Russian-speaking entrepreneurs, 1,000+ members in 14 US cities, 44 meetups since 2023. The Bay Area chapter is small: one meetup in 2026 (August, Homeland Loft, 15 people) and nothing announced yet. Worth a follow, not a plan.
 - **Pavel Khegai, "Хегай Нетворк"** ([t.me/SFPavel](https://t.me/s/SFPavel), 6.7K subscribers): public Russian-language channel by a serial entrepreneur on startups in the US and a paid networking community (link in the channel bio). Posts are about AI, relocation and building a community; it is not a Bay Area-only group, so treat it as a network, not a local club.
 - **Facebook:** [Russian Speaking Bay Area](https://www.facebook.com/groups/1241694580479334/) and [Russian Business Owners Group in the Bay Area](https://www.facebook.com/groups/russianbusinessowners/) (active in Sep 2026). More small-business and family than AI founders.
-- **Russian Center of SF** ([russiancentersf.org](https://www.russiancentersf.org/local-events)): cultural festivals and an events calendar. **Sabantuy San Francisco** is run by the local Tatar community (a Sabantuy video is dated 3 Aug 2025), so it is a summer event, not available in Feb-Mar.
+- **Russian Center of SF** ([russiancentersf.org](https://www.russiancentersf.org/local-events)): cultural festivals and an events calendar. **Sabantuy San Francisco** is run by the local Tatar community (a Sabantuy video is dated 3 Aug 2025), so it is a summer event.
 - **Event feed for AI crowd (language-neutral):** [AI Tinkerers SF](https://sf.aitinkerers.org/), [Luma SF](https://luma.com/sf), Cerebral Valley. Russian speakers show up there without a label.
 
 ### Russian-speaking VCs
@@ -243,13 +238,6 @@ The name is DobryDom, Instagram [@dobrydomsf](https://www.instagram.com/dobrydom
 I could not verify any Bay Area programme run by Flint Capital, Gagarin or AVentures that is open to walk-in founders. Flint Capital (founder Dmitry Smirnov) describes itself as anchored in Boston and Tel Aviv (LinkedIn post, Sep 2025). Treat all three as **unverified** and approach them through a warm intro, not a form.
 
 **Hack Temple (hackt.com), Pavel Cherkashin.** The former head of GVA Capital and Mindrock Capitals now runs Hack Temple. It is not a physical space yet. It is an identity protocol for AI agents and people: an «Agent Passport» is an ed25519-signed mandate published in DNS («DKIM for agents», $25/year or a free track), and fourteen MIT-licensed tools sit around it. The site also promises «residencies and rituals for people who ship», but on 30 Oct 2026 those are marked «in preparation», with no address and no dates. Watch it if you build agents. If the residency opens, it is a Russian-speaking founder's door into the Valley. [Site](https://hackt.com/).
-
-### Best plan for Feb-Mar 2027
-
-1. Book an anchor now: Superhero Hotel ($2,400 for 4 weeks, Frontier Tower access) or an Accelr8 room (30+ days, $1,500-2,500) or Startup House Palo Alto.
-2. Join Mesto and the public Telegram chats, then ask for a DobryDom intro or a Russian-speaking founder dinner in the Valley.
-3. Send a short Instagram DM to @dobrydomsf in December asking whether a 4-week room or a visit opens in Feb-Mar (not done by me; no one was contacted).
-4. Add GOORT and the European Startup Embassy forms as backups.
 
 Not verified: DobryDom price and minimum stay; whether GOORT and the European Startup Embassy accept non-Ukrainian, non-CEE founders; Mesto's current signup terms; the quality of every public Telegram chat.
 

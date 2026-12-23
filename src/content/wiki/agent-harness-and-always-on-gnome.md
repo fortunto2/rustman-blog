@@ -3,12 +3,12 @@ type: concept
 title: "My agent harness, and a Gnome that never sleeps: an always-on Claude Code supervisor on a $5 VPS"
 description: "How I run my work through Claude Code agents: the harness that steers and checks them, the scheduled jobs that already run on my laptop, why they need a box that never sleeps, what that box costs in October 2026, where a week of agent usage actually went, and the rules I hand people who are starting with agents."
 created: 2026-10-31
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [harness-engineering, claude-code, agents, vps, self-hosting, scheduled-jobs, ovh, usage-limits, subagents, ops]
 publish: true
 github: fortunto2/solo-factory
 learned_from: "Sessions of 30-31 Oct 2026: VPS and agent-host price research (OVH, Hetzner, DigitalOcean, Lightsail, Oracle, Cloudflare Containers, exe.dev, Sprites and 15 others), cloud scheduled tasks docs, the box bootstrap in harness/box/, and a usage scan of ~45k Claude Code turns from local transcripts"
-index_line: "Post, 4 mermaid diagrams + glossary: my harness (feedforward rules/skills, sensors on edit/end of turn/commit, registry + standup) and the Gnome, a tmux+systemd supervisor Claude session with cron ticks (claude -p --resume) and a 15-min watchdog on a VPS. Hosts Oct 2026: OVH VPS-1 $4.54/mo (12 mo) 2vCPU/4GB, Hetzner CX unorderable + CPX22 EUR19.49, DO/Lightsail $24, exe.dev $15, Sprites/Blaxel sleep (kills tmux), CF Containers ~$34.50 ephemeral disk, routines hourly no local state. Usage scan: ~$1,830 API-equiv in 2.6 days; subagents 56% (forks $314), cache reads 52%; fixes CLAUDE_CODE_SUBAGENT_MODEL=sonnet + autoCompactWindow 400k. Starter rules: CLAUDE.md (9 of 10 chats, <500 lines) vs skill (weekly, a folder), new task = new chat, heartbeat + iteration brakes, skip-permissions only in a sandbox + PreToolUse hook, Cursor marketplace trojaned Claude Code extension 29 Oct (~11 h, SSH key)"
+index_line: "Post (31 Oct plan; update 24 Dec: the VPS never arrived, jobs run as launchd + 19 Orca automations + a small home container), 4 mermaid diagrams + glossary: my harness (feedforward rules/skills, sensors on edit/end of turn/commit, registry + standup) and the Gnome, a tmux+systemd supervisor Claude session with cron ticks (claude -p --resume) and a 15-min watchdog on a VPS. Hosts Oct 2026: OVH VPS-1 $4.54/mo (12 mo) 2vCPU/4GB, Hetzner CX unorderable + CPX22 EUR19.49, DO/Lightsail $24, exe.dev $15, Sprites/Blaxel sleep (kills tmux), CF Containers ~$34.50 ephemeral disk, routines hourly no local state. Usage scan: ~$1,830 API-equiv in 2.6 days; subagents 56% (forks $314), cache reads 52%; fixes CLAUDE_CODE_SUBAGENT_MODEL=sonnet + autoCompactWindow 400k. Starter rules: CLAUDE.md (9 of 10 chats, <500 lines) vs skill (weekly, a folder), new task = new chat, heartbeat + iteration brakes, skip-permissions only in a sandbox + PreToolUse hook, Cursor marketplace trojaned Claude Code extension 29 Oct (~11 h, SSH key)"
 feed: true
 cover: https://rustman.org/covers/agent-harness-and-always-on-gnome.webp
 ---
@@ -22,6 +22,8 @@ cover: https://rustman.org/covers/agent-harness-and-always-on-gnome.webp
 I run most of my work through Claude Code agents: code, research, mail, grant applications, posts like this one. Two things make that workable.
 
 The first is a **harness**: the rules, skills and checks around the agent, so that it does the right thing more often and cannot quietly claim it finished when it did not. The second is a set of **scheduled jobs** that run without me: an inbox sweep every hour, a morning and evening standup, a daily post for a Telegram channel, health checks.
+
+*Written on 31 October 2026; what runs now is in the update of 24 December near the end.*
 
 Those jobs live on my laptop today, and a laptop sleeps, travels and loses Wi-Fi. So I am moving them to a small server I call the **Gnome**: one long-lived Claude session in `tmux` under `systemd`, plus cron jobs and a watchdog, on a VPS that costs $54 a year.
 
@@ -248,16 +250,26 @@ I showed this setup to a researcher friend who is new to agents, and most of the
 
 The Gnome takes over the 13 jobs once the box is up: the inbox sweep, the standup, the channel post, the nightly indexes. Two more have joined the list since this post: the brain's nightly loop ([[company-brain]]) and a swarm coordinator for my own profile ([[project-swarm]]). The repo-only jobs, like answering new GitHub issues or a weekly link check of this wiki, move to cloud scheduled tasks triggered by GitHub events and the clock. The laptop goes back to being a laptop.
 
-## Update, 18 December 2026: what actually runs
+## Update, 24 December 2026: what actually runs
 
-The box never took over. Seven weeks later the jobs still run on the laptop, but not as `launchd`
-slots: they are **19 enabled automations in Orca**, the app I run my agent tabs in, each a
-scheduled agent run with a precheck. What changed is less the place than the shape of a job:
+The VPS never arrived, and on 11 December I dropped the order. The plan
+under What's next is off. Scheduled work runs in three layers, side by side:
+
+1. **`launchd` on the laptop**: the slot jobs and plain tickers from above (inbox sweep, standup,
+   calendar watch, syncs) still run.
+2. **Orca automations**: 19 enabled in Orca, the app I run my agent tabs in, each a scheduled agent
+   run, most with a precheck.
+3. **A small always-on container at home**: a research queue and public watchers. It is up but not
+   healthy: on 23 December one job failed and others could not do their work, and every run
+   still exited 0.
+
+What changed most is the shape of a job, in the Orca layer:
 
 - **A job is a pointer.** The prompt is one line, `Program: <file>.md, run it whole`; the method
   lives in that versioned file, so changing a job is a commit, not an edit in a settings screen.
-  Every program ends with the same last act (blockers to the registry, one line to a log, and the
-  questions for me asked as a short wizard in the run's own tab).
+  Every program ends with the same last act (blockers to the registry, one line to a log, and a
+  card for anything that needs me; a scheduled run never asks in its own tab, because nobody is there
+  and it blocks).
 - **A precheck decides whether to spend.** A shell command before the agent starts: exit 0 runs,
   anything else skips. Most are cheap "is there anything to do" tests (new replies, overdue checks).
   The token-heavy ones go through a quota gate that skips when the week's limit is past a cap:
@@ -269,15 +281,15 @@ scheduled agent run with a precheck. What changed is less the place than the sha
   precheck that only printed an error (a `cd` into a deleted folder) is *broken*, not "nothing to do".
   The second one had hidden a weekly job for a week.
 - **One board.** A `director` command (and a panel in Orca drawn from it) shows every automation,
-  its last runs, what it cost, and the open tabs it left. Its most expensive line is the weekly
-  memory pass, about $26 a run; see [[dream-weekly-pass]].
+  its last runs, what it cost, and the open tabs it left. On 18 December its most expensive line was
+  the memory pass, then weekly, about $26 a run; see [[dream-weekly-pass]].
 - **Production gets watched.** A shipped change gets a few days of checks, run every 30 minutes
   inside an automation that already runs that often: [[post-deploy-watches]].
 
 All of it lives in the shared core described in [[harness-registry]], so the client profile runs the
 same code with its own config. The Gnome's idea survived (scheduled agents, a log per run, a watchdog,
-a board), only the always-on box did not: a laptop that is open most of the day, plus a quota gate,
-turned out to be enough.
+a board). The VPS did not: a laptop that is open most of the day, a quota gate and a little
+hardware already at home carry the work.
 
 ## Glossary
 

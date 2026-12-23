@@ -3,6 +3,7 @@ type: catalog
 title: "Code-graph MCP servers, October 2026 — what the field converged on"
 description: "Fifteen code-graph and code-search tools for coding agents, measured on GitHub on 26 Oct 2026: nearly all of them ended up on tree-sitter plus SQLite FTS5 with embeddings optional or absent. What that means for building one, and which three are worth a look."
 created: 2026-10-26
+updated: 2026-12-24
 expires: 2027-04-26
 tags: [agents, code-graph, mcp, retrieval, tree-sitter, fts5, solograph, comparison]
 publish: true
@@ -23,7 +24,7 @@ Almost every tool that is growing landed on the same design:
 - **Embeddings optional or absent.** The pure-vector entrant (claude-context, Milvus + OpenAI keys) stopped being pushed to in July.
 - **Freshness as a feature.** A file watcher or a per-query sync, so the agent never reads a stale map.
 
-Solograph reached the same place from the other side: its vector search measured worse than plain FTS5 on every axis it was tested on (see the 0.7 section of [[project-solograph]]).
+Solograph reached the same place from the other side. Its session vector index had gone stale and found 0 of 39 known sessions, against 32 for FTS5, which syncs before each search; cold KB search took 14 s against 66 ms (see the 0.7 section of [[project-solograph]]). The first is a freshness failure and does not rank vectors against BM25.
 
 ## The table
 
@@ -42,7 +43,7 @@ Stars measured with `gh api` on 26 Oct 2026. GitHub no longer serves star histor
 | [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | 11k | markdown + JSON | none | yes + hooks | every query tops the graph up (~50 ms) | 6.7 |
 | [repowise-dev/repowise](https://github.com/repowise-dev/repowise) | 8k | graph + vectors | yes | yes | AGPL; measured its own call-edge precision (85.7%) | 8.3 |
 | [vitali87/code-graph-rag](https://github.com/vitali87/code-graph-rag) | 5k | SQLite (Memgraph optional) | optional | yes | moved off Memgraph to embedded SQLite | 1.5 |
-| [CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext) | 4k | FalkorDB Lite / Kuzu / Neo4j | not documented | yes | closest architectural twin of solograph; SCIP import | 1.1 |
+| [CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext) | 4k | FalkorDB Lite / Kuzu / Neo4j | not documented | yes | closest to solograph before 0.8; SCIP import | 1.1 |
 | [jgravelle/jcodemunch-mcp](https://github.com/jgravelle/jcodemunch-mcp) | 3k | local index | not documented | yes | symbol retrieval by byte offset; paid commercial licence, telemetry on by default | 0.8 |
 | [probelabs/probe](https://github.com/probelabs/probe) | 0.7k | none | none | yes | BM25 + AST on the fly, "agents don't need embedding search" | 0.1 |
 | [ast-grep/ast-grep-mcp](https://github.com/ast-grep/ast-grep-mcp) | 0.5k | none | none | yes, 4 tools | structural pattern search | 0.1 |
@@ -51,7 +52,7 @@ Stars measured with `gh api` on 26 Oct 2026. GitHub no longer serves star histor
 
 1. **colbymchenry/codegraph** — the cleanest version of the converged design: SQLite + FTS5, no vectors, a watcher that keeps it current, and real Swift/Kotlin/ObjC support. For one repo it does what solograph's graph does, better.
 2. **codebase-memory-mcp** — keeps Cypher-style queries on top of SQLite in a single binary. The answer to "I want a graph query language without running a graph DB".
-3. **Graphify** — fastest-growing, no embeddings at all. What to borrow from it is already in [[graphify-vs-solograph]]: edge provenance, a PreToolUse nudge towards the graph, rebuild on git events.
+3. **Graphify** — fastest-growing, no embeddings at all. What to borrow from it is in [[graphify-vs-solograph]]: edge provenance, a PreToolUse hook on file reads, and a rebuild on git events.
 
 Serena is a complement rather than a rival: LSP precision where tree-sitter guesses.
 

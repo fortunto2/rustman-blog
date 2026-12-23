@@ -3,7 +3,7 @@ type: concept
 title: "fff.nvim + Kovalenko #82 — memory-augmented file search and the retrieval layer for AI coding agents"
 description: "Dmitry Kovalenko's fff.nvim (MCP + Neovim fuzzy finder with frecency + query→file memory, sparse bigram index in Rust) and insights from his Hexlet podcast #82 on why retrieval, not models, will decide who wins the coding-agent market."
 created: 2026-04-22
-updated: 2026-04-22
+updated: 2026-12-24
 tags: [agents, mcp, search, rust, neovim, memory, token-efficiency, retrieval, lsp, benchmarks, harness]
 publish: true
 index_line: "fff.nvim + Kovalenko #82: file search as the retrieval layer. Sparse bigram index (15x smaller than trigrams), frecency+combo memory, definition inlining, git-status tags. Thesis: infrastructure wins, not models. LSP is the wrong abstraction for agents; measurement is the unsolved problem"
@@ -71,7 +71,7 @@ Kovalenko ripped `rust-analyzer` out of his OpenCode integration: *"Этот LSP
 
 Agents practically never walk the LSP symbol graph (hover, jump-to-def) — they grep text and read files. The one LSP strength — guaranteed renames — agents don't use either. The only observed use is the **lint-feedback loop**: after a TypeScript edit OpenCode runs the linter and feeds the errors back to the LLM, saving the round-trip for spawning a compile tool. If LSP survives in the agent stack, that's the niche.
 
-Contrast with [[codegraph-guide|CodeGraph]]: tree-sitter + FalkorDB structural queries are useful when the agent *needs* structure (who-calls-whom, dependency graphs). For "find this function body," plain text + frecency wins.
+Contrast with [[codegraph-guide|CodeGraph]]: tree-sitter gives symbol definitions across repositories (the FalkorDB call graph behind it was dropped in Oct 2026 after four months with no structural question). A call graph is worth it only when the agent *needs* structure. For "find this function body," plain text + frecency wins.
 
 ## Measurement is the unsolved problem
 
@@ -89,7 +89,7 @@ A side remark with implications. Node's `glob`, path utils, and file-system help
 
 The podcast's closing line: *"Выиграют не модели, а инфраструктура вокруг них."* File search sat untouched for a decade; now in three months Anthropic, Cursor, and OpenCode all started building their own indexing. The retrieval layer is where differentiation compounds: every token saved per tool-call scales to every user, every session, every run.
 
-For us specifically, this aligns the [[agent-mistake-fix-harness|harness loop]] with a concrete frontier: **the tool boundary is where most of our optimization budget should go**, not the prompt. [[project-solograph|Solograph]] already does this at the code-graph + vector layer; fff shows the same pattern at the fuzzy-search layer. [[agent-memory-architecture|Memory architecture]] is the general frame; fff is a procedural-memory instance of it.
+For us specifically, this aligns the [[agent-mistake-fix-harness|harness loop]] with a concrete frontier: **the tool boundary is where most of our optimization budget should go**, not the prompt. [[project-solograph|Solograph]] does this at the symbol and session-search layer (SQLite FTS5, no vectors since Oct 2026); fff shows the same pattern at the fuzzy-search layer. [[agent-memory-architecture|Memory architecture]] is the general frame; fff is a procedural-memory instance of it.
 
 ## When to reach for this vs alternatives
 
@@ -97,7 +97,8 @@ For us specifically, this aligns the [[agent-mistake-fix-harness|harness loop]] 
 |------|------|
 | Interactive human file browsing | [[tv-terminal-search|tv]] (no memory, but preview + channels) |
 | Agent file search with memory | **fff.nvim** |
-| Agent code structure queries (who calls whom) | [[codegraph-guide|CodeGraph]] / [[project-solograph|Solograph]] |
+| Agent code structure queries (who calls whom) | Grep in one repo, or a code-graph MCP ([[code-graph-mcp-landscape]]) |
+| Where a symbol is defined, across repositories | [[codegraph-guide|CodeGraph]] / [[project-solograph|Solograph]] |
 | Agent cross-session episodic memory | [[mempalace-agent-memory|MemPalace]] / Solograph `session_search` |
 | Human rename / jump-to-def in IDE | LSP (keep) |
 | Agent rename | regex + LLM + lint loop (LSP provides no real win here) |
@@ -108,7 +109,7 @@ For us specifically, this aligns the [[agent-mistake-fix-harness|harness loop]] 
 - [[agent-toolkit-landscape]] — fff as the tool/integration-layer example
 - [[tv-terminal-search]] — human-facing sibling; no learned ranking
 - [[token-efficient-web-requests]] — same thesis (save roundtrips), different boundary (HTTP vs filesystem)
-- [[codegraph-guide]] — structural code intelligence, complements fff's lexical search
+- [[codegraph-guide]] — symbol index across repositories, complements fff's file search
 - [[claude-code-anatomy]] — why context compaction resets the agent's working set and why the tool has to carry it
 - [[agent-benchmarks]] — why reproducibility matters more than headline numbers
 - [[harness-engineering-summary]] — the outer loop that makes any retrieval improvement compound

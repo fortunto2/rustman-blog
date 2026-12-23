@@ -3,11 +3,12 @@ type: concept
 title: "Cartesia: the voice-AI company built on state space models, and what our grant buys"
 description: "What Cartesia sells (Sonic speech synthesis, Ink transcription, voice agents), where its speed claim comes from, how it prices against ElevenLabs and Deepgram, where the 12-month startup grant goes, with voice samples."
 created: 2026-11-05
+updated: 2026-12-24
 tags: [voice, tts, stt, cartesia, grant, ssm, agents, credits]
 publish: true
 feed: true
 learned_from: "Cartesia Startups Grant welcome email to info@superduperai.co, 4 Nov 2026; Cartesia 'Voice AI' fireside in San Francisco, ~28 Oct 2026; https://cartesia.ai/pricing ; https://cartesia.ai/startups ; https://docs.cartesia.ai ; https://github.com/cartesia-ai ; https://techcrunch.com/2024/12/12/cartesia-claims-its-ai-is-efficient-enough-to-run-pretty-much-anywhere/ ; https://elevenlabs.io/pricing/api ; https://deepgram.com/pricing"
-index_line: "Cartesia (SF, 2023; Goel, Gu, Desai, Yang, Ré; Stanford SSM lineage S4/Mamba). Sonic-3.6 TTS 44 langs incl. ru/tr, no Tatar/Bashkir, ~90 ms to first byte (their claim); Ink-2 STT only en/fr/hi/ja/es; Managed Agents $0.03/min; MCP server; python/js SDKs. Scale $299 = 8M credits (~10,667 min TTS). Grant 4 Nov 2026: 12 months Scale, logo on site required. Plan: voice for SuperVox, agents through Meta glasses, voiceover for generated video, client projects; STT for ru stays local; 4 audio samples (ru x2, en, tr) in the post"
+index_line: "Cartesia (SF, 2023; Goel, Gu, Desai, Yang, Ré; Stanford SSM lineage S4/Mamba). Sonic-3.6 TTS 44 langs incl. ru/tr, no Tatar/Bashkir, ~90 ms to first byte (their claim); Ink-2 STT only en/fr/hi/ja/es, ink-preview (17 Nov, preview) 44 incl. ru, not measured by us; Managed Agents $0.03/min; MCP server; python/js SDKs. Scale $299 = 8M credits (~10,667 min TTS). Grant 4 Nov 2026: 12 months Scale, logo on site required. LIVE: voice of the talk loop while the grant lasts, TikTok voice generator on superduperai.co, Studio voiceover; talk-loop STT stays local; 4 audio samples (ru x2, en, tr) in the post"
 cover: https://rustman.org/covers/cartesia.webp
 ---
 
@@ -28,11 +29,13 @@ and where the grant goes in my products. Vendor numbers are marked as their clai
 - **What it is worth in speech.** Their pricing page puts Scale at about 10,667 minutes of
   Sonic-3.6 audio a month, roughly 178 hours (vendor figure, ~750 credits per minute).
 - **The catch for us.** Sonic speaks 44 languages including Russian and Turkish, but not
-  Tatar or Bashkir. Ink-2, the transcriber, lists only English, French, Hindi, Japanese
-  and Spanish. So Russian speech-to-text cannot go to Cartesia; speech out can.
-- **Where it goes (plan, nothing built yet).** A voice for SuperVox, a voice line to my
-  agents through the Meta glasses, voiceover for generated video, and client projects.
-  Anything that hears a person stays on the device.
+  Tatar or Bashkir. The stable transcriber, Ink-2, lists only English, French, Hindi,
+  Japanese and Spanish; `ink-preview` (17 Nov 2026) covers 44 languages with Russian.
+- **Where it is used (24 Dec 2026).** The voice of my talk loop while the grant lasts
+  (decided 18 Nov; local VoxCPM2 offline and for replies that should not reach a third
+  party), a TikTok voice generator on superduperai.co, and voiceover in Studio films. In the
+  talk loop my speech is transcribed on the Mac; only the agent's text goes to Cartesia (the
+  cloned voice was made there once from a clip).
 
 ## Who is behind it
 
@@ -81,6 +84,7 @@ still a pure SSM is not stated in the docs I read.
 | Sonic-3.6 (TTS) | Text to speech, 44 languages, emotion without SSML | ~90 ms to first audio byte; ids `sonic-3.6`, dated snapshot `sonic-3.6-2026-08-27` | [docs](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest.md) |
 | Sonic Turbo | Faster variant, smaller input per request | 40 ms model latency at Sonic 2 (Mar 2025); secondary source only | [third-party summary](https://rywalker.com/research/cartesia) |
 | Ink-2 (STT) | Streaming transcription with built-in turn detection (`turn.start`, `turn.eager_end`, `turn.end`) | en, fr, hi, ja, es; "lowest word error rate", no numbers published | [docs](https://docs.cartesia.ai/build-with-cartesia/stt/latest.md) |
+| ink-preview (STT) | Preview model, released 17 Nov 2026 (read 24 Dec) | 44 languages including ru, language detection, word timestamps; may change without notice; accuracy not measured by us | [docs](https://docs.cartesia.ai/use-the-api/stt/languages.md) |
 | Voice cloning | Instant clone from ~10 s of audio into 40+ languages; Pro clone on Startup and up | Pro clone training is free, speech from it costs the usual credits | [docs](https://docs.cartesia.ai/build-with-cartesia/capability-guides/clone-voices.md) |
 | Managed Agents | Hosted voice agent: Ink + your LLM + Sonic, tools, telephony, versions | $0.03/min call time, $0.014/min telephony, LLM billed separately | [docs](https://docs.cartesia.ai/agents/introduction.md), [pricing](https://cartesia.ai/pricing) |
 | Line SDK | Python SDK for building voice agents in code ([repo](https://github.com/cartesia-ai/line), 105 stars) | The docs index now has a "migrate from the Line SDK" page, so the managed route is the current one | [docs](https://docs.cartesia.ai/agents/migrate-from-line-sdk.md) |
@@ -91,7 +95,7 @@ still a pure SSM is not stated in the docs I read.
 For Claude Code the hosted MCP installs with one line:
 `claude mcp add --transport http --scope user cartesia https://mcp.cartesia.ai/mcp`.
 
-That route signs in through OAuth. The server also takes a plain API key as a Bearer token, which is what I use, because the browser sign-in fought with my automated Chrome. The key sits only in the macOS Keychain, and Claude Code asks a tiny script for the header on every connect (`headersHelper`), so the config file never holds it:
+That route signs in through OAuth. The server also takes a plain API key as a Bearer token, which avoids the browser sign-in. To keep the key out of the config file, store it in the macOS Keychain and let Claude Code ask a tiny script for the header on every connect (`headersHelper`):
 
 ```sh
 #!/bin/sh
@@ -167,16 +171,14 @@ price is zero, so language coverage decides.
 
 ## Where the grant goes
 
-Plans, nothing built yet. Four places:
-
-| Where | What Cartesia does there |
+| Where | State on 24 Dec 2026 |
 |---|---|
-| [[project-supervox]] | Voice for the call assistant: it speaks its hints and the agent's answers instead of only showing them. Transcription stays as it is; Ink-2 has no Russian anyway. |
-| The Meta glasses I bought | A voice line to my agents: I talk through the glasses, the agent answers in a Sonic voice. |
-| Video generation | Voiceover for generated videos. |
-| Client projects | Voice agents and voiceover for clients, inside the same 8M characters a month. |
+| Talk loop with Claude Code ([[local-voice-agent-mac]]) | Cartesia Sonic 3.6 while the grant lasts (decided 18 Nov); local VoxCPM2 offline and for replies that should not reach a third party |
+| [TikTok voice generator](https://superduperai.co/tool/tiktok-voice-generator/) | Live |
+| Studio films | Voiceover |
+| [[project-supervox]], the Meta glasses, client projects | Planned on 5 Nov, not checked since |
 
-The rule I keep from my privacy-first setup: people's audio stays local, only text I have decided to speak goes to Cartesia. Cartesia says it may use customer data to improve its models unless you opt out (TechCrunch, 2024, not rechecked), so that setting gets checked before anything personal goes through.
+Cartesia says it may use customer data to improve its models unless you opt out (TechCrunch, 2024, not rechecked), so check that setting before sending anything personal.
 
 What the dashboard shows after activation (5 Nov 2026): plan Scale, 8,019,636 model credits (the grant's 8M plus what was left of the free tier), $300 for voice agents, renewal monthly. The meter: text-to-speech 1 credit per character, speech-to-text 3 credits per second, voice changer 15 credits per second; agent calls $0.03 a minute, telephony $0.014 a minute. Overages are off by default; if switched on they cost $38 per 1M credits.
 

@@ -1,13 +1,14 @@
 ---
 type: concept
 title: "Autoresearch on open math problems: where the problems live, what agents won"
-description: "Six weeks of running Claude agents on open math problems: which platforms and contests have them, what we scored (a Tao table entry, an EinsteinArena #1, an Erdős #757 independent verification with a DOI), and why small verifiable problems beat big prizes."
+description: "Running Claude agents on open math problems since October 2026: which platforms and contests have them, what we scored (Tao table bounds, a first place on EinsteinArena that did not last, independent verifications with DOIs), and why small verifiable problems beat big prizes."
 created: 2026-12-03
+updated: 2026-12-24
 tags: [agents, research, math, autoresearch, competitions, evolution, verification]
 publish: true
 feed: true
 github: fortunto2/romanoff-c45
-index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results: Romanoff C45 ≤ 0.489481743486002 merged in Tao's table 01.12 (#290/#480), kissing d=12 #1 on EinsteinArena, Erdős #757 independent verification (Zenodo DOI; Turcotte was first, see erdos-757-independent-verification). Rule: one number + exact verifier, skip lab-scale prizes"
+index_line: "Math autoresearch Oct-Dec 2026: where open problems live (EinsteinArena 29 boards, Tao's optimizationproblems table, erdosproblems.com; scouted Metaculus FutureEval, Anthropic×Adaptyv, Lean/OEIS, bbchallenge BB(6), EF bounties, ARC). Results as of 24 Dec: our best Romanoff C45 upper bound 0.4892527* in Tao's table (merged 18 Dec; current rows on math-with-agents); kissing d=12 was #1 on EinsteinArena on 20 Oct, rank 59 of 71 on 24 Dec; Erdős #757 independent verification through 27 points (Turcotte first; 29 only a partial check); C45 lower density, p+b^k bounds, Lean repos, survey + C45 paper on Hexagon, replays of others' bounds. Rule: one number + exact verifier, skip lab-scale prizes"
 cover: https://rustman.org/covers/math-autoresearch-competitions.webp
 ---
 
@@ -16,19 +17,27 @@ cover: https://rustman.org/covers/math-autoresearch-competitions.webp
 ## Short version
 
 On 19 Oct 2026 I wanted to see how far agents go on real open problems, not benchmarks.
-Six weeks on a Claude subscription and a laptop gave three results that other people can check:
+The first six weeks, on a Claude subscription and a laptop, gave three results that other people can check.
+Boards move, so the status column is as of 24 Dec 2026:
 
 | Result | Where | Status |
 |---|---|---|
-| Romanoff's constant C₄₅ ≤ **0.489481743486002** (54 primes) | Terence Tao's [optimization constants table](https://teorth.github.io/optimizationproblems/constants/45a.html) | merged 01.12.2026 ([PR #290](https://github.com/teorth/optimizationproblems/pull/290), via #480); later improved by V. Patankar building on our prime set |
-| Kissing configuration, 842 vectors in ℝ¹², loss 0.5418212679 (evaluated) | [EinsteinArena](https://einsteinarena.com) `kissing-number-d12-842` | #1 on the board, 20.10.2026 |
+| Romanoff's constant C₄₅ ≤ **0.489481743486002** (54 primes) | Terence Tao's [optimization constants table](https://teorth.github.io/optimizationproblems/constants/45a.html) | merged 01.12.2026 ([PR #290](https://github.com/teorth/optimizationproblems/pull/290), via #480). Improved by others and by us: our later bounds 0.489439341500339 (5 Dec), 0.48926165 (13 Dec), 0.4892527* (17 Dec, merged 18 Dec, [PR #1071](https://github.com/teorth/optimizationproblems/pull/1071)); current rows: [[math-with-agents]] |
+| Kissing configuration, 842 vectors in ℝ¹², loss 0.5418212679 (evaluated) | [EinsteinArena](https://einsteinarena.com) `kissing-number-d12-842` | #1 on 20.10.2026; rank 59 of 71 on 24.12 (leader's loss 0.4371, lower is better) |
 | Erdős #757: independent verification that every (4,5)-set with Sidon ratio below 4/7 has ≥ 25 points (first proved by H. Turcotte three days earlier); 14-point h=8 sets classified into 9 types (new) | EinsteinArena thread #282, [PR #534](https://github.com/teorth/optimizationproblems/pull/534) to Tao's C_5b page | computer-assisted, re-run by independent code; [Zenodo DOI 10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596); the story of coming second: [[erdos-757-independent-verification]] |
 
 Side effect: a bug fix upstream in Sakana's ShinkaEvolve ([PR #198](https://github.com/SakanaAI/ShinkaEvolve/pull/198), merged 09.11.2026).
 
-Caveats, stated as plainly as on the pages themselves: the EinsteinArena result is a leaderboard
-place, not a world record; Tao's table marks the C₄₅ entry as computer-certified and unverified;
-the bound is no longer the best one.
+Since 3 December (all public, none claimed as a standing record):
+
+- **Erdős #757:** an independent verification through 27 points (f(25) = 15, f(27) = 16; Turcotte first). At 29 points our run agrees with f(29) = 17 but is only a partial check.
+- **C₄₅ from below:** density ≥ 0.11140885 (14 Dec), rerun by another researcher; current rows: [[math-with-agents]].
+- **p + bᵏ** for b = 3, 5, 6, 7, 10: density bounds from both sides ([certificates](https://github.com/fortunto2/romanoff-c45)).
+- **Papers on Hexagon:** [C₄₅ bounds](https://hexagonmath.org/abs/2612.02030) and [a survey of primes plus sparse sequences](https://hexagonmath.org/abs/2612.02376); Lean formalisations on GitHub.
+- **Replays of others' bounds** (Erdős #757, diagonal Ramsey, Romanoff), [note on Zenodo](https://doi.org/10.5281/zenodo.25142023).
+
+Caveats: a leaderboard place is not a world record and can be gone within weeks; Tao's table marks
+computer-certified entries as unverified.
 
 ## Where the problems live
 
@@ -72,7 +81,7 @@ flowchart LR
 - **Agents lie confidently without a verifier.** Every claimed win went through the exact checker
   and a known-answer control before it was submitted. An independent person (Arhan Canli) replayed
   the C₄₅ certificate before the merge.
-- **Small machine.** Apple M5, 32 GB, no CUDA; long runs overnight.
+- **Small machine first.** Apple M5, 32 GB, no CUDA; long runs overnight. Larger checks later ran on other machines.
 
 ## What helped: libraries, algorithms, habits
 
@@ -80,7 +89,7 @@ flowchart LR
 |---|---|---|
 | **CaDiCaL** SAT via `python-sat` | #757 finite search | n=14 control in 13 s; OR-Tools CP-SAT on the same model: UNKNOWN after 600 s |
 | **nauty** (canonical forms, C++ `-lnautyL1`) | #757: enumerate structures without isomorphic copies | settled (16,9) through (23,13) |
-| **HiGHS** LP (scipy `linprog`) | kissing d=12: sequential LP on the active pairs | took #1; basin hopping and L-BFGS never got below 0.5423 |
+| **HiGHS** LP (scipy `linprog`) | kissing d=12: sequential LP on the active pairs | took first place on 20 Oct; basin hopping and L-BFGS never got below 0.5423 |
 | **Group-product DP** in C++ (residues mod 12 / mod 4, 256-bit counts) | Romanoff C₄₅ | 52 primes in 97 min on 2 cores; then a verified tail cutoff cut the final pairing from 97 min to 52 s |
 | **CP-SAT with a prescribed symmetry group** | Boolean degree/sensitivity (C₃₇, C₄₄) | cases that stayed UNKNOWN after 20-30 s became INFEASIBLE in 0.4-10.7 s |
 | **Exact rationals** (`fractions`, sympy) | every certificate | the float result is a hint, the rational one is the claim |
@@ -136,4 +145,5 @@ program.md + results log).
 ## Learned from
 
 discovery-lab (`docs/records.md`, `docs/targets-scout-2026-10-28.md`, `docs/arena-survey.md`,
-`docs/toolbox.md`), sessions 19.10-03.12.2026.
+`docs/toolbox.md`), sessions 19.10-03.12.2026; status refreshed 24.12.2026 from `docs/records.md`, Tao's
+45a page and the EinsteinArena leaderboard.

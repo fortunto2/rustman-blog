@@ -34,7 +34,7 @@ This is the structural answer to the failure recorded in [[agent-mistake-fix-har
 
 ## Where it is immediately useful
 
-The `headless` bundle is a one-shot runner: `dsh --profile headless "task"` mounts no host, no HTTP server and no browser plugin, opens no listening port, writes the last assistant message to stdout and exits 0 on a completed turn or 1 otherwise. That is the shape a personal agent host wants, and it slots into the same architecture [[background-jobs-ladder]] describes.
+The `headless` bundle is a one-shot runner: `dsh --profile headless "task"` mounts no host, no HTTP server and no browser plugin, opens no listening port, writes the last assistant message to stdout and exits 0 on a completed turn or 1 otherwise. That is the shape a personal agent host wants, and it slots into the scheduled-jobs setup on [[infra-two-tools]].
 
 The `llm-pi-ai` adapter matters more than its name suggests: a route pi-ai does not ship can be declared outright, so an OpenAI-compatible gateway, a self-hosted server, or a model newer than the installed catalog is *configuration rather than a code change*. In-tree adapters are only `llm-deepseek` and that generic one — there is no Anthropic adapter — but any OpenAI-shaped endpoint is reachable today, including a Cloudflare AI Gateway.
 
@@ -51,4 +51,3 @@ And the repository contains its own `CLAUDE.md` and `.claude/`, which is the qui
 - [[agent-toolkit-landscape]] — belongs in the harness row, beside the executable-skills entries
 - [[agent-mistake-fix-harness]] — the drift-by-copy failure that layered patches make structurally impossible
 - [[claude-subscription-boundary]] — the credential-as-reference rule, reached separately for DirectorOS
-- [[background-jobs-ladder]] — where a headless one-shot runner fits in a personal automation stack

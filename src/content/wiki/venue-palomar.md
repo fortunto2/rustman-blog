@@ -1,33 +1,32 @@
 ---
 type: concept
-title: "Submitting Lean proofs to Palomar"
-description: "We requested registration for two Romanoff formalizations on 15 December 2026 (UTC)."
+title: "Registering Lean proofs on Palomar"
+description: "Two Romanoff formalizations were registered on the Palomar proof registry on 18 December 2026."
 created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
-index_line: "Palomar registration requested 15 December 2026 (UTC) for romanoff-profile-lean v1.1.2 (fnj7ilhwijv8, 9 statements) and pbk-profile-lean v1.0.2 (z25g50e5sn6c, 16 statements)."
+index_line: "Palomar registered 18 Dec 2026, trust high: PALOMAR-2026-12-18-000102 romanoff-profile-lean @6e2dc14 (not v1.1.2), -000185 pbk-profile-lean @75651cd = v1.0.2."
 cover_number: "2"
-cover_label: "Registrations pending"
+cover_label: "Registered entries"
 cover: https://rustman.org/covers/venue-palomar.webp
+updated: 2026-12-24
 ---
 
-# Submitting Lean proofs to Palomar
+# Registering Lean proofs on Palomar
 
 Palomar is a registry for formal proofs. A useful question for a reader is whether the theorem proved by the code says exactly what the submitted statement promises. A successful build by itself only tells us that Lean accepted the code it saw.
 
-## What we submitted
+## What was registered
 
-We submitted two GitHub repositories as maintainers on 15 December 2026. Each submission identifies a specific revision. The challenge file supplies statements for comparison against the proofs. In the base-two project Palomar compiles the challenge on its own, which is why the submitted version puts it in a single file.
+We submitted two GitHub repositories as maintainers on 15 December 2026, and both were registered on 18 December with trust level “high”. Each entry is pinned to a commit. The challenge file supplies statements for comparison against the proofs.
 
-| Public source | Submitted version | Statements | Submission ID |
-|---|---|---:|---|
-| [romanoff-profile-lean](https://github.com/fortunto2/romanoff-profile-lean) | v1.1.2 | 9 | `fnj7ilhwijv8` |
-| [pbk-profile-lean](https://github.com/fortunto2/pbk-profile-lean) | v1.0.2 | 16 | `z25g50e5sn6c` |
+| Public source | Registry entry | Pinned commit | Statements |
+|---|---|---|---:|
+| [romanoff-profile-lean](https://github.com/fortunto2/romanoff-profile-lean) | [PALOMAR-2026-12-18-000102](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000102&version=1) | `6e2dc14` | 9 |
+| [pbk-profile-lean](https://github.com/fortunto2/pbk-profile-lean) | [PALOMAR-2026-12-18-000185](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000185&version=1) | `75651cd` (v1.0.2) | 16 |
 
-We withdrew the earlier romanoff-profile-lean submission (`n27u39of7zxe`). The new pbk-profile-lean submission supersedes `hgdbm5vrr4qk`.
-
-Both reviews came back without blocking issues, and registration was requested on 15 December 2026 (UTC). **Both registrations are pending as of 16 December 2026.** The links lead to the submitted projects. There is no public registration number to cite for either one.
+The base-two entry is pinned to an earlier commit than the v1.1.2 release. Cite the commit in the entry when you mean the registered code.
 
 ## What can be checked today
 
-The first project compares nine statements, including a density bound of 0.4925. The second compares sixteen statements for other bases. Readers can build the repositories and inspect the hypotheses while the registrations are pending. [[work-lean-formalizations]] gives the commands and separates the formal statements from the stronger numerical estimates. For how the separate computations enter the paper, see [[work-romanoff-c45]].
+The first project compares nine statements, including a density bound of 0.4925. The second compares sixteen statements for other bases. Readers can build the repositories and inspect the hypotheses. [[work-lean-formalizations]] gives the commands and separates the formal statements from the stronger numerical estimates. For how the separate computations enter the paper, see [[work-romanoff-c45]].

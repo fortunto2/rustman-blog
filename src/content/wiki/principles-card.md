@@ -3,7 +3,7 @@ type: concept
 title: "A principles card: a few rules, each with the check that keeps it"
 description: "How I decide what to build and where time goes: eight principles that each name what checks them, four questions before a product or money call, and a weekly read of what grows, what stalls and what stopped."
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [principles, decisions, methodology, solopreneur]
 course_module: 4
 course_order: 3
@@ -43,6 +43,16 @@ that grinds (much time, no release) with the question to answer, what stopped (p
 opportunity nobody is looking at, money against the next checkpoint, time against output, the
 oldest finished draft to send today, and one improvement the agent made itself.
 
+## Before the card: STREAM
+
+The card replaced STREAM, a decision prompt built as six layers read in order, each resting on the
+one below: Scope (what is actually known), Time (horizon, second-order effects), Route (the action
+and its feedback loops), Exposure (what is at stake, can the worst case be survived), Audience
+(reputation), Meaning. Its working form was five checks that could not be skipped: what is known,
+how the system reacts, over what time, risk against reward, then act and write the decision down.
+The full prompt was archived on 2026-12-06: it carried personal context and no agent used its
+coaching modes. The public framework is the `solo:stream` skill; it may return later in some form.
+
 ## Exceptions
 
 - The card steers; it does not ban. A month of breadth with releases is fine; a month of time with
@@ -56,6 +66,5 @@ the first baseline covered four weeks of agent hours, commits and releases per d
 
 ## Learned from
 
-The STREAM decision prompt (coaching modes no agent ever used) and a set of aphorisms with no check
-were cut the same day; STREAM may return later in some form. The method behind the checks:
+A set of aphorisms with no check was cut the same day as the STREAM prompt. The method behind the checks:
 [[agent-practices-now]], [[every-task-is-a-loop]].

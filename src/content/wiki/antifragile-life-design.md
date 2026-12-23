@@ -8,7 +8,7 @@ tags: [antifragility, taleb, barbell, life-design, risk]
 publish: true
 source_path: "0-principles/stream-framework.md"
 sources: [stream-framework-summary]
-links: [stream-six-layers, decision-framework-5-steps]
+links: [principles-card]
 index_line: "Barbell across 5 life domains. 90% safe + 10% unlimited upside experiments"
 cover: https://rustman.org/covers/antifragile-life-design.webp
 ---
@@ -27,4 +27,4 @@ Taleb's antifragility applied not to investments but to **life design** across 5
 
 For startups: barbell = consulting (safe 90%) + solo products (10% with potential upside). Consulting funds experiments, experiments can become the main income.
 
-Links to [[stream-six-layers]] — antifragility lives in layer 4 (Exposure/Stakes). Links to [[decision-framework-5-steps]] — step 4 (risk/reward) evaluates exactly how antifragile a decision is.
+Links to [[principles-card]]: its first question, what makes this fail, is the downside check.

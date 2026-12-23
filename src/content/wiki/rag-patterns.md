@@ -3,6 +3,7 @@ type: summary
 description: "Reference catalog of 7 RAG patterns, each with when-to-use, trade-offs, and components."
 title: "RAG patterns — 7 approaches from vector to agentic"
 created: 2026-02-11
+updated: 2026-12-24
 tags: [rag, retrieval, llm, embeddings, vectors, knowledge-graph, solograph]
 publish: true
 source_path: "1-methodology/rag-patterns.md"
@@ -24,10 +25,10 @@ Reference catalog of 7 RAG patterns, each with when-to-use, trade-offs, and comp
 
 **Decision matrix:** small docs + budget → Classic Vector. Linked docs → Graph-Boosted. Long docs → Tree-Based. Need keywords + semantics → Hybrid. Complex multi-step → Agentic.
 
-**Our implementation (solograph):** BM25 over SQLite FTS5 with Russian and English stemming, plus optional 1-hop link expansion; every index checks its files before answering. Vectors went in Oct 2026, after FTS5 found 32 of 39 known sessions to their 0 ([[project-solograph]]). The LLM Wiki (index.md) sits above all of this as a compiled navigation layer.
+**Our implementation (solograph):** BM25 over SQLite FTS5 with Russian and English stemming, plus optional 1-hop link expansion; the knowledge base and session indexes check their files before answering, the symbol index is as fresh as its last scan. Vectors went in Oct 2026: the session index had gone stale and found 0 of 39 known sessions against FTS5's 32, and cold KB search took 14 s against 66 ms ([[project-solograph]]). That shows the cost of a reindex step, not that BM25 ranks better than fresh vectors. The LLM Wiki (index.md) sits above all of this as a compiled navigation layer.
 
 ## Connections
 
-- [[context-graphs-summary]] — knowledge graph in RAG = context graphs applied to document retrieval
+- [[decision-traces-compound|context graphs]] — knowledge graph in RAG = context graphs applied to document retrieval
 - [[privacy-as-architecture]] — offline RAG with MLX = privacy-first retrieval, no cloud dependency
 - [[solo-methodology]] — solograph started with patterns 1+2+6 and kept BM25 plus 1-hop link expansion

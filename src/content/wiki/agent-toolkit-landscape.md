@@ -3,7 +3,7 @@ type: catalog
 title: "Agent toolkit landscape — from prompt libraries to autonomous project managers"
 description: "Categorized comparison of AI agent toolkits: prompt libraries, executable skill systems, project managers, agent frameworks, memory systems, observability/evals, governance. Growing catalog."
 created: 2026-04-09
-updated: 2026-11-12
+updated: 2026-12-24
 expires: 2027-05-12
 tags: [agents, tools, comparison, solo-factory, skills, methodology, observability, evals, governance]
 publish: true
@@ -80,7 +80,7 @@ Pipeline-oriented tools that chain multi-step workflows. Skills read previous ou
 | Tool | Stars | Skills | Platform | Key Feature |
 |------|-------|--------|----------|-------------|
 | [Superpowers](https://github.com/obra/superpowers) | 263K | 15+ | Claude Code, Cursor, Copilot, Codex, Gemini CLI, OpenCode | Enforced 7-phase dev workflow, subagent-driven development |
-| [[project-solo-factory\|solo-factory]] | — | 50+ | Claude Code | Full startup pipeline: research → ship |
+| [[project-solo-factory\|solo-factory]] | — | 50+ | Claude Code (partly Codex) | Full startup pipeline: research → ship |
 | [gstack](https://github.com/garrytan/gstack) | 125K | 23 cmds + 8 tools | Claude Code | Garry Tan's (YC CEO) setup as **roles**, not stages: CEO, eng manager, designer, reviewer, QA lead (real browser), security officer (OWASP + STRIDE), release engineer |
 | [ECC](https://github.com/affaan-m/ECC) | 235K | — | Claude Code, Codex, OpenCode, Cursor | "Harness operating system": skills + instincts + memory + security (`ecc-agentshield`), distributed as a GitHub App and npm packages |
 | [[bmad-method\|BMAD-METHOD v6]] | — | 40+ | Claude Code | Agents-as-skills with menu dispatch, 3-layer TOML customization, CSV-driven help router |
@@ -97,17 +97,11 @@ Pipeline-oriented tools that chain multi-step workflows. Skills read previous ou
 
 **vs solo-factory:** Superpowers focuses on the development workflow (plan → code → test → review). solo-factory covers the full product lifecycle (research → validate → scaffold → build → deploy → launch → promote). Superpowers has better cross-platform support; solo-factory has business/marketing skills. Complementary — use Superpowers for code quality, solo-factory for product strategy.
 
-**solo-factory** — 76 executable skills (the phase counts below are from the 30-skill version):
-- **Analysis** (5): `/research`, `/swarm`, `/validate`, `/stream`, `/you2idea-extract`
-- **Development** (6): `/scaffold`, `/setup`, `/plan`, `/build`, `/deploy`, `/review`
-- **Promotion** (11): `/launch`, `/landing-gen`, `/content-gen`, `/video-promo`, `/reddit`, `/seo-audit`...
-- **Utility** (8): `/init`, `/factory`, `/pipeline`, `/retro`, `/audit`, `/memory-audit`...
-
-Pipeline: output of one skill is input to next. `/pipeline` chains automatically. Harness-aware — respects CLAUDE.md, runs tests, follows TDD.
+**solo-factory** — 76 executable skills across analysis, development, promotion and utility. The output of one skill is input to the next, and `/pipeline` chains them. Harness-aware: respects CLAUDE.md and runs tests.
 
 **When to use:** you're building a product solo and want the full cycle from idea to launch.
 
-**Limitation:** Claude Code only. Opinionated methodology (STREAM, S.E.E.D., harness engineering).
+**Limitation:** built for Claude Code first; Codex reads only part of the skills through `~/.agents/skills` (33 linked on 24 Dec 2026). Opinionated methodology (S.E.E.D., harness engineering). The tools I use day to day: [[agent-stack-now]].
 
 **Compound Engineering** (Every Inc, MIT) — 36 skills + 51 agents built on one belief: *each unit of engineering work should make the next unit easier*. Their ratio claim: **"80% of engineering is in planning and review, 20% is in execution"** — enforced by making planning and review actual commands (`/ce-ideate`, `/ce-brainstorm`, `/ce-plan`, `/ce-work`, `/ce-code-review`, `/ce-commit-push-pr`, `/ce-compound`) instead of steps you skip when tired.
 
@@ -240,8 +234,8 @@ Persistent memory that survives between sessions. See [[agent-memory-architectur
 
 | Tool | Stars | Storage | Key Feature |
 |------|-------|---------|-------------|
-| [[mempalace-agent-memory\|MemPalace]] | 27K | ChromaDB + SQLite KG | Spatial memory, 96.6% LongMemEval |
-| [[project-solograph\|Solograph]] | — | SQLite FTS5 + files | Symbol, KB and session search, no vectors, 5 MCP tools |
+| [[mempalace-agent-memory\|MemPalace]] | 27K | ChromaDB + SQLite KG | Spatial memory; 96.6% retrieval recall@5 on LongMemEval comes from raw verbatim storage, not the spatial layout |
+| [[project-solograph\|Solograph]] | — | SQLite FTS5 + files | Symbol, KB and session search, capture, mail, metrics and people search over MCP; no vectors |
 | [[graphify-vs-solograph\|Graphify]] | ~98K (unverified) | `graph.json` on disk | Deterministic tree-sitter graph, **no vector store**, every edge tagged EXTRACTED/INFERRED |
 | [OpenViking](https://github.com/volcengine/OpenViking) | 33K | `viking://` virtual FS | Unifies memory + RAG + skills; tiered L0/L1/L2 loading |
 | [QMD](https://github.com/tobi/qmd) | 20K | Local | BM25 + vector + LLM reranking search |
@@ -254,8 +248,7 @@ Persistent memory that survives between sessions. See [[agent-memory-architectur
 
 **Graphify** (Apache-2.0 OR MIT) — the retrieval-without-embeddings bet: *"Not a vector index. No embeddings, no vector store: a real graph you traverse."* Code is parsed locally by tree-sitter (36 grammars, 0 LLM credits), docs/PDFs go through your assistant's model, audio/video transcribe locally via faster-whisper. Leiden community detection splits the graph into subsystems. Outputs `graph.json` + `GRAPH_REPORT.md` + interactive `graph.html`. No telemetry.
 
-Two mechanics worth stealing regardless of which tool you keep — see [[graphify-vs-solograph]]:
-- **Git merge driver for the graph file** — two devs committing in parallel get their graphs union-merged instead of conflicting
+One mechanic worth stealing regardless of which tool you keep — see [[graphify-vs-solograph]]:
 - **PreToolUse hook that intercepts file reads** and nudges the agent toward a graph query; strict mode blocks the first raw read outright
 
 **OpenViking** (Volcengine, **AGPLv3** — study, don't embed) — mounts memory, RAG, and skills as one virtual filesystem the agent browses with `ls` / `tree` / `find` instead of querying an opaque vector store:
@@ -318,7 +311,7 @@ Cloud- and framework-agnostic (Semantic Kernel, AutoGen, LangGraph, CrewAI, …;
 
 **Important limit, stated by the project itself:** it operates at the application-middleware layer, *not* the OS kernel — so it composes with [[agent-sandboxing|VM/container isolation]] rather than replacing it. Middleware answers "which agent did this, and was it allowed?"; the VM answers "can it touch the host at all?"
 
-**When to use:** multiple agents sharing API keys, agents acting on customer data, or any deployment where "which agent did this?" must have an answer. For a single laptop with a single operator, [[agent-sandboxing|a VM]] is still the higher-leverage control.
+**When to use:** multiple agents sharing API keys, agents acting on customer data, or any deployment where "which agent did this?" must have an answer. For a single laptop with a single operator, [[agent-sandboxing|an OS sandbox or a VM]] is the higher-leverage control.
 
 ---
 
@@ -357,7 +350,7 @@ The [[agent-mistake-fix-harness|harness loop]] applies to all layers: agent mist
 ## See Also
 
 - [[project-solo-factory]] — our executable skill system
-- [[graphify-vs-solograph]] — Graphify vs our own code graph: what to steal, what to keep, when to switch
+- [[graphify-vs-solograph]]: Graphify vs our portfolio index, a code graph or cross-repo search
 - [[paperclip-agent-company]] — Paperclip in depth: the five mechanics to steal, and where "zero-human company" stops being true
 - [[agent-memory-architecture]] — memory layer deep dive (4 types, 3 loops, 5 systems)
 - [[harness-engineering-summary]] — the discipline that makes any toolkit reliable
@@ -370,6 +363,6 @@ The [[agent-mistake-fix-harness|harness loop]] applies to all layers: agent mist
 
 ---
 
-*Catalog is growing. Last updated: 2026-07-30.*
+*Catalog is growing.*
 
 **On star counts:** the numbers in this catalog are what the projects and aggregators claim, and in this ecosystem they're unreliable — Graphify shows up as 76K, 97K, and 98K across three sources on the same day. Treat stars as a rough signal of attention, never of quality. Judge by license, what runs locally, and whether the core is actually open.

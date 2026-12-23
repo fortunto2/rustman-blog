@@ -29,8 +29,8 @@ One index over every project in the registry: symbol definitions (functions, cla
 
 ## Connections
 
-- [[context-graphs-summary]] — the theory this started from; the measured result is that the agent's own history (sessions) is the part it uses
+- [[decision-traces-compound|context graphs]] — the theory this started from; the measured result is that the agent's own history (sessions) is the part it uses
 - [[decision-traces-compound]] — session search is the trajectory record that compounds
 - [[harness-engineering-summary]] — shared packages and duplicated concepts as architectural signals
 - [[solo-methodology]] — the code intelligence layer of the solo dev workflow
-- [[rag-patterns]] — lexical retrieval with freshness beat vectors on a stale index here
+- [[rag-patterns]] — here a lexical index that stays fresh replaced a vector index that had gone stale

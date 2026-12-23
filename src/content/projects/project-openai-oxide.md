@@ -45,7 +45,7 @@ The Rust crate is the single source of truth. Bindings for Node.js (napi-rs) and
 | **SIMD JSON** | Opt-in AVX2/NEON hardware-accelerated JSON parsing for large agent histories |
 | **Hedged Requests** | Send redundant requests, cancel the slower one -- trades tokens for lower tail latency |
 | **Webhook Verification** | HMAC-SHA256 signature verification with timestamp tolerance |
-| **HTTP Tuning** | gzip, TCP_NODELAY, HTTP/2 keep-alive, adaptive window, connection pooling -- all on by default |
+| **HTTP Tuning** | gzip, TCP_NODELAY, HTTP/2 keep-alive, adaptive window, connection pooling -- all on by default. Measured on gpt-5.4: streaming TTFT 5-10% faster, multi-turn 10-15%, function calling about 5%; [contributed to rust-genai](https://github.com/jeremychone/rust-genai/pull/177) |
 | **WASM** | Compiles to `wasm32-unknown-unknown` -- streaming + early-parsing work in Cloudflare Workers and browsers |
 
 ## Platform Support
@@ -150,4 +150,3 @@ All p<0.001 (Welch's t-test, 50 iterations). On today's API latency SDK overhead
 - [[schema-guided-reasoning]] -- typed Rust structs = SGR at compile time
 - [[cli-first-testing]] -- CLI-first: `cargo test` + integration tests against live API
 - [[portfolio-approach]] -- one crate in the Rust open source portfolio
-- [[token-efficient-web-requests]] -- HTTP transport optimizations (gzip, TCP_NODELAY, HTTP/2 tuning) [contributed upstream to rust-genai](https://github.com/jeremychone/rust-genai/pull/177)

@@ -1,22 +1,23 @@
 ---
 type: concept
 title: "YouTube channels from the terminal: upload and manage with the Data API"
-description: "How to upload to and manage several YouTube channels from a script with the YouTube Data API v3: Desktop OAuth client, one token per channel, the 10,000-unit daily quota, private-by-default uploads, and the 7-day token trap."
+description: "How to upload to and manage several YouTube channels from a script with the YouTube Data API v3: Desktop OAuth client, one token per channel, the separate upload quota, why a script should send private explicitly, and the 7-day token trap."
 created: 2026-11-07
 tags: [youtube, cli, oauth, api, video, agents]
 course_module: 6
 course_order: 3
 publish: true
 learned_from: "session 2026-11-07, OAuth Testing to Production; yt_upload.py and the youtube-publish skill"
-index_line: "How-to: upload/manage YouTube channels from terminal via Data API v3 (one Python script, OAuth Desktop client, --account NAME = token file per brand channel). Quota 10000 units/day, upload 1600 = 5-6 per day, reset midnight Pacific; unaudited API project uploads land private. Key trap: OAuth app in Testing = refresh token dies in 7 days; fix = Publish app after Branding"
+index_line: "How-to: upload/manage YouTube channels from terminal via Data API v3 (one Python script, OAuth Desktop client, --account NAME = token file per brand channel). Quota (Google docs, 2026-12-24): videos.insert own bucket 100/day at 1 unit; other calls share 10000 units (captions.insert 400, thumbnail/playlist/update 50), so ~10 films with two subtitle tracks a day; reset midnight Pacific. Unverified projects are no longer locked to private (2026-11-02) and omitted privacyStatus = public: send private explicitly. Trap: OAuth app in Testing = refresh token dies in 7 days; fix = Publish app after Branding"
 cover: https://rustman.org/covers/youtube-channels-from-terminal.webp
+updated: 2026-12-24
 ---
 
 # YouTube channels from the terminal
 
 ## Short version
 
-A single Python script talking to the YouTube Data API v3 covers upload, subtitles, thumbnail, playlist, publish, privacy and stats. Auth is a Desktop OAuth client plus one token file per channel (`--account NAME`). Budget: 10,000 quota units a day, an upload costs about 1600, so 5 to 6 uploads a day. Uploads from an unaudited API project arrive **private**. Publish the OAuth app (Testing to In production) or the token dies every 7 days.
+A single Python script talking to the YouTube Data API v3 covers upload, subtitles, thumbnail, playlist, publish, privacy and stats. Auth is a Desktop OAuth client plus one token file per channel (`--account NAME`). Budget: 100 uploads a day in their own quota bucket, and 10,000 units a day for everything else, which subtitle tracks use up first. Send `privacyStatus: private` explicitly: an upload without it is public. Publish the OAuth app (Testing to In production) or the token dies every 7 days.
 
 ## For a coding agent
 
@@ -78,14 +79,21 @@ Large files go up in resumable chunks, so a dropped connection continues rather 
 
 ### 5. Quota
 
-- 10,000 units a day per project, reset at **midnight Pacific time**.
-- Upload 1600, subtitle track about 400, thumbnail, playlist add, describe, publish about 50 each.
-- So 5 to 6 uploads a day. Plan a batch ahead and push the rest to tomorrow. Quota is per project, not per channel: two channels share it.
-- Need more? Apply for a quota extension and pass the API audit. The same audit lifts the private-only rule.
+Google's docs as read on 2026-12-24 ([quota costs](https://developers.google.com/youtube/v3/determine_quota_cost), [revision history](https://developers.google.com/youtube/v3/revision_history)):
 
-### 6. Uploads land private
+| Bucket | Daily default per project | What draws on it |
+|---|---|---|
+| Video uploads | 100 calls, 1 unit each | `videos.insert` |
+| Search | 100 calls | `search.list` |
+| Everything else | 10,000 units | `captions.insert` 400; thumbnail, playlist add, `videos.update` 50 each |
 
-A video uploaded through an API project that has not passed Google's audit is locked to **private**, whatever `--privacy` says. Publish separately: `publish ID` (50 units) or flip it in Studio. For a family archive this is the wanted mode.
+- An upload used to cost about 1600 of the 10,000 units (lowered in December 2025, moved to its own bucket in June 2026). Do not split a batch across days for it.
+- The limit that bites now is subtitles: a film with two tracks, a thumbnail, a playlist add and a publish is about 950 units, so about 10 such films a day.
+- Reset at **midnight Pacific time**. Quota is per project, not per channel: two channels share it. More needs a quota extension request.
+
+### 6. Private first is your choice, not YouTube's
+
+Until November 2026 an upload from an unverified API project was locked to private whatever the request said. The lock is gone (revision history, entry of 2026-11-02), and an omitted `status.privacyStatus` defaults to **public** ([videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert)). So the script has to default to `private` itself; look at the video, then `publish ID` (50 units).
 
 ## Key lesson: Testing status kills the token in 7 days
 
@@ -114,8 +122,7 @@ Personal use stays unverified: the consent screen shows "Google hasn't verified 
 
 ## Numbers
 
-- Quota 10,000 units/day; upload 1,600; captions ~400; small calls 50.
-- 5 to 6 uploads/day.
+- 100 uploads a day (own bucket); 10,000 units a day for the rest; captions 400; small writes 50 (docs, 2026-12-24).
 - Testing token: 7 days. Production: no weekly expiry.
 - Unverified app: 100 users.
 

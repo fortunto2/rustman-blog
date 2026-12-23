@@ -3,7 +3,7 @@ type: concept
 description: "One of three harness engineering components. The idea: agent context is not chat history — it's a continuously improved knowledge base in the repository."
 title: "Context engineering — context as code"
 created: 2026-04-07
-updated: 2026-11-19
+updated: 2026-12-24
 tags: [context, agents, claude-md, progressive-disclosure, harness]
 publish: true
 source_path: "1-methodology/harness-engineering.md"
@@ -86,7 +86,7 @@ RTK (`rtk-ai/rtk`) is the fourth route and the one running here: a hook that rew
 - [[agent-mistake-fix-harness]] — context engineering is the lightweight fix mechanism (vs linters/tests)
 - [[solo-methodology]] — CLAUDE.md structure directly implements this pattern
 - [[token-efficient-web-requests]] — context engineering for external data: Accept header, html2text, truncation
-- [[agent-patterns-stream2]] — skills lazy-load vs MCPs eager-load: 150 skills = ok, 10 MCPs = context full
+- [[agent-patterns-stream2]]: how skills and MCP tools load now (both deferred; skill descriptions are budgeted and dropped on overflow)
 - [[claude-code-anatomy]] — concrete implementation: five-layer lazy-degradation compaction pipeline (budget → snip → microcompact → collapse → auto-compact)
 - [[inline-agent-memory]] — context inside the code itself: AI-NOTE / AI-TODO / AI-ASK comments as a grep-discoverable memory layer below CLAUDE.md and docs/
 - [[commerce-agent-blueprint]] — supplies the missing threshold: instructions touching a third or more of traffic go in the system prompt, the rest become skills (loading a skill costs a turn)

@@ -32,5 +32,4 @@ These pages are what I measured getting real features to run that way, mostly in
 
 - [[swift6-callback-isolation]]: the Swift 6 crash when a framework callback inherits main-actor isolation
 - [[superduper-analytics]]: every app and site measured on one self-hosted counter, no cookies
-- [[posthog-cross-platform]]: the analytics setup it replaced, and why
 - [[kmp-sync-strategy]]: offline-first sync between Android and iOS

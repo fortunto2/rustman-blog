@@ -3,24 +3,42 @@ type: hub
 title: "Hackathons"
 description: "Every hackathon and agent competition I built at, ran a hub for, watched or judged, from Supabase in Lisbon in November 2025 to Cal Hacks 13.0 in October 2026: what was built, how it went, and the lessons that repeat."
 created: 2026-10-26
+updated: 2026-12-24
 tags: [hub, hackathon, competition, agents, validation]
 course_module: 4
 course_order: 4
 publish: true
-index_line: "Hub: 10 hackathons/competitions Nov 2025 → Oct 2026 + 2 studied (ERC, ERC3), each with its own write-up. Supabase Lisbon 2nd (SuperStoryboard); BitGN PAC1 17 → 74/104 + Gazipaşa hub; 8 events 3-25 Oct 2026 in California: Hack-Nation (AI Apprentice), Neon (Life2Film Director), Cyberdefense 3rd (ScreenShield), OC Lightning (BroCheck on Jev), super{set} (ConsentShield on Laya), Stanford Cleantech (Crew Air, no finals), Cal Hacks 13.0 judge, Dell x NVIDIA GB10 observer. Patterns: model reads/code decides, brake outside the model, say what you measured and what existed before, simple on the day wins, lock the story + something live, demo must outlive the weekend's keys, bring the asset nobody else has, read the other teams before your slot"
+index_line: "Hub: 10 hackathons/competitions Nov 2025 → Oct 2026 + 2 studied (ERC, ERC3), each with its own write-up. Supabase Lisbon 2nd (SuperStoryboard); BitGN PAC1 17 → 74/104 + Gazipaşa hub; 8 events 3-25 Oct 2026 in California: Hack-Nation (AI Apprentice), Neon (Life2Film Director), Cyberdefense 3rd (ScreenShield), OC Lightning (BroCheck on Jev), super{set} (ConsentShield on Laya), Stanford Cleantech (Crew Air, no finals), Cal Hacks 13.0 judge, Dell x NVIDIA GB10 observer. Patterns: model reads/code decides, brake outside the model, say what you measured and what existed before, simple on the day wins, lock the story + something live, demo must outlive the weekend's keys, bring the asset nobody else has, read the other teams before your slot. Results table (24 Dec 2026): days, placement, users (none recorded), code carried in, demo alive; a hackathon tests the demo, not demand"
 cover: https://rustman.org/covers/hackathons.webp
 ---
 
 # Hackathons
 
 A hackathon gives me what a month of solo work does not. The deadline forces a demo that works end to
-end. A jury, mentors and the other teams test the idea in one evening, which is the cheapest
-[[startup-validation]] I know. And the people building in the same space are in one room. In October
+end. A jury, mentors and the other teams react to the idea in one evening, a cheap first test in
+[[startup-validation]], though not evidence of demand: no write-up here records a user gained. And the
+people building in the same space are in one room. In October
 2026 I did eight in 23 days in California: six as a builder with a public repo, one as an observer,
 one as a judge.
 
 Every event below has its own write-up: the event, the problem, what was built, the result as far as
 it was recorded, and what the other teams did when I kept notes on them.
+
+## Results
+
+As of 24 December 2026. "Carried in" is what existed before the event. "Answers" means the page loads,
+not that every function was re-tested.
+
+| Event (entered) | Time spent | Placement | Users or leads | Carried in | Demo |
+|---|---|---|---|---|---|
+| Supabase Lisbon, Nov 2025 | not recorded | 2nd | none recorded | not recorded | video |
+| BitGN PAC1, Apr 2026 | 13 days of building (30 Mar-11 Apr, by repo history), then a weekend after | not recorded (17/104 on the day) | none recorded | sgr-agent core | none hosted |
+| Hack-Nation, 3-4 Oct | about 18 h, 2 people | not recorded | none recorded | not stated | taken down 22 Dec |
+| Neon, 4 Oct | 1 day | not recorded | none recorded | video engine, renderer, editing rules | taken down 22 Dec; video |
+| Cyberdefense, 9 Oct | 1 day | 3rd of 78 | none recorded | sgr-agent core | install from repo, video |
+| OC Lightning, 21 Oct | 50-minute build, 3 people | not recorded | none recorded | not stated | [answers](https://bro.rustman.org), served from a laptop |
+| super{set}, 22 Oct | 1 day | not recorded | none recorded | ScreenShield OCR and detectors, Laya port | [answers](https://fortunto2.github.io/consentshield/), recorded results |
+| Stanford Cleantech, 23-24 Oct | 24 h, 2 people | no finals | none recorded | airq-core Rust engine | [answers](https://airsignal.app/crew) |
 
 ## 2025
 
@@ -100,8 +118,8 @@ up how they kept the model away from decisions. Awards had not been announced wh
 Write-up: [[dell-nvidia-gb10-hackathon-2026]].
 
 **Studied, not entered.** Two of Rinat Abdullin's competitions, read from their results:
-[[enterprise-rag-challenge]] (100 annual reports; the top 3 all used structured outputs, #2 and #3 no
-vector database) and [[erc3-agents-competition]] (103 agent tasks; simple ReAct with composite tools
+[[enterprise-rag-challenge]] (100 annual reports; #1 and #3 describe structured outputs, #2 and #3 used
+no vector database) and [[erc3-agents-competition]] (103 agent tasks; simple ReAct with composite tools
 beat multi-agent setups).
 
 ## Patterns across hackathons
@@ -168,9 +186,10 @@ Sources: [[stanford-cleantech-hackathon-2026]], [[cal-hacks-13-2026]],
 ### The demo has to outlive the weekend's keys
 
 Judges open links after you leave, and free tiers run out first. AI Apprentice hit Gemini's 20
-requests per model per key per day around 2 a.m., so it rotates five models over two keys, takes the
-visitor's own keys, and replays a recorded run labelled as a replay. Life2Film Director's hosted demo
-uses the visitor's OpenAI key and has no server key to drain. BroCheck caps the shared key per IP per
+requests per model per key per day around 2 a.m., so it rotated five models over two keys, took the
+visitor's own keys, and replayed a recorded run labelled as a replay. Life2Film Director's hosted demo
+used the visitor's OpenAI key and had no server key to drain. Keys are not the only thing that ends a
+demo: both of these hosted demos were taken down on 22 December 2026 with their hosting account. BroCheck caps the shared key per IP per
 day, and its site is served from a laptop, so it is down whenever the laptop is. ConsentShield keeps a
 static page with recorded results that needs no Mac. ScreenShield's judges asked for exactly this, an
 easy install, and got a Homebrew formula the same night.

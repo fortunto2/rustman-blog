@@ -35,7 +35,7 @@ which idea, if any, I took from it. The category map is [[agent-toolkit-landscap
 
 - [[code-graph-mcp-landscape]]: 15 code-graph tools, nearly all ended on tree-sitter plus SQLite FTS5
 - [[graphify-vs-solograph]]: tree-sitter graphs with no embeddings, against my own index
-- [[mempalace-agent-memory]]: local memory scoring 96.6% on LongMemEval
+- [[mempalace-agent-memory]]: local memory reporting 96.6% retrieval recall@5 on LongMemEval (not QA accuracy)
 - [[fff-agent-file-search]]: fuzzy file search with frecency, over MCP
 - [[promptql-context-wiki]]: what makes an agent accurate on company data
 - [[semantica-decision-provenance]]: a graph that answers a regulator's "why" months later

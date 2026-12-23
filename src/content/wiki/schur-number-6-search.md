@@ -1,7 +1,7 @@
 ---
 type: concept
 title: "Schur number S(6): one day and $1.5 of SAT toward 539"
-description: "A first round of SAT search for a Schur 6-colouring of 1..539: the record moved twice while we picked the problem, the symmetric family cannot reach 539, 18 frame families came back UNSAT, and what to run next."
+description: "A first round of SAT search for a Schur 6-colouring of 1..539, paused; the lower bound has since reached 545, so the next target is 546."
 created: 2026-12-04
 tags: [agents, research, math, sat, schur, ramsey, modal, autoresearch]
 publish: true
@@ -9,8 +9,9 @@ feed: true
 github: fortunto2/schur-6
 related: [math-autoresearch-competitions, erdos-757-independent-verification, cheap-compute-cpu-gpu]
 learned_from: 48463094-34aa-4bb1-9220-c0d03718c616
-index_line: "Schur S(6) round 1, 2026-12-04 (paused, repo fortunto2/schur-6). Record moved 537 (Chen-Zhu-Long, arXiv 2610.31362) -> 538 (McKenna, Nov 2026, Lean) before we started; Chen's 24.5 h multi-LLM evolve run found no 539. Measured: McKenna's 538 not palindromic, not sum-free mod 539; lemma: palindromic sum-free mod N impossible when 3|N, so no symmetric 539. 33 kissat jobs on Modal (1 core, 2 h cap): Chen 537 reproduced in 210-231 s; 18 frame families mod 540 UNSAT (uncertified); McKenna prefix 250-450 -> 539 UNSAT in 0.1 s; palindromic 538/540 timeout. ~20 core-h, ~$1.5. Next: cube-and-conquer on palindromic families, DRAT for the UNSATs"
+index_line: "Schur S(6): lower bound now 545 (Onur Eser, 12 Dec 2026), target 546. Our round 1 (4 Dec, paused, fortunto2/schur-6) aimed at 539, now moot: lemma that palindromic sum-free mod N is impossible when 3|N; Chen 537 reproduced in 210-231 s; 18 frame families mod 540 UNSAT (uncertified); ~20 core-h, ~$1.5 on Modal."
 cover: https://rustman.org/covers/schur-number-6-search.webp
+updated: 2026-12-24
 ---
 
 # Schur number S(6): one day and $1.5 of SAT toward 539
@@ -19,15 +20,20 @@ A side quest from [[math-autoresearch-competitions]]. I picked it on lefttosolve
 SAT harness for it in an afternoon, spent about $1.5 of Modal on a first round, and paused it.
 No 539. This page is for whoever wants to pick it up, me included.
 
+**Update, 24 December 2026: the target is gone.** Onur Eser published a colouring of 1..545 on
+12 December, listed on [BeatArXiv](https://beatarxiv.org/problems/schur-k6/) on 19 December, so
+S(6) ≥ 545. A check of the [witness](https://raw.githubusercontent.com/beatarxiv/beatarxiv/main/papers/schur-k6/submissions/eser_545.json)
+found no monochromatic x + y = z. The next target is 546. What follows is the record of round 1.
+
 ## The problem
 
 Colour the integers 1..n with 6 colours so that no colour contains x, y and x + y (x = y
 allowed). S(6) is the largest n for which this works. S(5) = 160 (Heule, 2017, by SAT with a
-checked proof). For six colours only bounds are known, and the lower bound is a single
+checked proof). For six colours only bounds are known, and a lower bound is a single
 colouring anyone can check in a millisecond. That makes it a good agent problem: a cheap exact
 verifier and a number that either goes up or does not. A 539 would also give R_6(3) >= 541.
 
-## The record moved twice before we started
+## The record moved twice before we started, and again after
 
 - **536**: Fredricksen and Sweet, 2000, symmetric sum-free partitions.
 - **537**: Chen, Zhu and Long, arXiv:2610.31362 (22 Oct 2026). All 131 of their colourings are
@@ -35,6 +41,7 @@ verifier and a number that either goes up or does not. A 539 would also give R_6
 - **538**: A. McKenna, November 2026, with a Lean 4 proof (doi:10.5281/zenodo.23937655).
 - Chen et al. then ran a 24.5-hour evolve campaign for 539: 8 islands of Claude, GPT and
   Gemini, 1676 programs. They found 1021 colourings of length 538, all close to McKenna's, and no 539.
+- **545**: Onur Eser, 12 December 2026, by a partial colouring reflected modulo 546 and then repaired.
 
 lefttosolve still listed 537 when I looked. **Read the sources, not the problem page**: I
 retargeted from 538 to 539 after an hour, before writing any search code.
@@ -64,14 +71,12 @@ about $1.5 including restarts.
 The UNSATs carry no checked DRAT certificate yet, so they are leads, not theorems. The
 palindromic families are the real open question: two hours on one core is not enough to settle them.
 
-## What I would run next
+## If you pick it up
 
-- **Cube-and-conquer on the two palindromic families** on 32-64 cores (`schur cube gen/run`;
-  the log resumes after a kill). This would give a symmetric 538 that McKenna missed, a
-  symmetric 540 (and with it a 539), or a certified "none". My guess is $10-30.
-- **DRAT/LRAT for the 18 frame UNSATs** before anyone cites them.
-- **Near-symmetric families**: sum-free mod 540 except for a few allowed broken triples, which
-  is McKenna's actual shape.
+The runs planned after round 1 (cube-and-conquer on the palindromic 538 and 540 families, then
+certificates toward 539) are moot. The 18 frame UNSATs stay uncertified leads. For n = 546 the
+symmetric family has N = 547, which 3 does not divide, so the lemma above does not rule it out.
+Start from the 545 witness and its repair method.
 
 ## What carried over from earlier rounds
 

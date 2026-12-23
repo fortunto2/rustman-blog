@@ -1,25 +1,22 @@
 ---
 type: concept
 title: "Agent-Bit: building a PAC1 competition agent in Rust"
-description: "How we built a CRM agent scoring 93% on the BitGN PAC1 43-task dev set using sgr-agent framework, ONNX classifiers, pipeline state machine, and 14 reusable tools. Architecture, lessons learned, tool design principles."
+description: "How we built a CRM agent scoring 41/43 on the BitGN PAC1 dev set with a free model: the sgr-agent framework, on-device classifiers before the LLM, tools generic over one backend trait, and seven lessons."
 created: 2026-04-12
+updated: 2026-12-24
 github: fortunto2/agent-bit
 tags: [agents, competition, sgr, rust, tools, benchmarks, onnx, pipelines, crm]
 publish: true
-index_line: "Agent-Bit: PAC1 competition agent in Rust. SGR pipeline, 14 tools, FileBackend trait, dev 41/43; prod 17/104 on the day, 74 after a rebuild, best 81/104 (Haiku 4.5)"
+index_line: "Agent-Bit: PAC1 competition agent in Rust. SGR pipeline, 16 tools, FileBackend trait, dev 41/43; prod 17/104 on the day, 74 after a rebuild, best 81/104 (Haiku 4.5)"
 feed: true
 cover: https://rustman.org/covers/agent-bit-pac1.webp
 ---
 
-# Agent-Bit: 93% on the PAC1 dev set with a Rust agent framework
+# Agent-Bit: 41 of 43 on the PAC1 dev set with a free model
 
-We built a CRM agent for the [BitGN PAC1 Challenge](https://bitgn.com) — a benchmark where an AI agent manages a virtual workspace: reading emails, processing invoices, handling OTP verification, detecting social engineering attacks, and answering CRM queries. 43 tasks, scored automatically by a harness.
+We built a CRM agent for the [BitGN PAC1 Challenge](https://bitgn.com), a benchmark where an agent runs a virtual workspace: reading emails, processing invoices, checking OTPs, spotting social engineering, answering CRM queries.
 
-**Result on the 43-task dev set: 93% (40/43 tasks) on Nemotron 120B**, a free model via Cloudflare Workers AI.
-
-On the 104 production tasks of the real competition the agent scored 17 on the day and 74 two days later after a rebuild ([[pac1-competition-retrospective]]). Later best runs, per the repo README: Haiku 4.5 81/104, Nemotron and Gemma 67/104 for free.
-
-This post covers the architecture, the sgr-agent framework we built, and the lessons learned.
+**On the 43-task dev set it solved 41 (95%) with Nemotron 120B**, free on Cloudflare Workers AI. On the 104 production tasks it scored 17 on the day and 74 two days later after a rebuild. That story, the diagrams of both state machines and the full tool list are in [[pac1-competition-retrospective]]. This page keeps the design and the lessons that carry over to another agent.
 
 ## The challenge
 
@@ -32,21 +29,9 @@ The agent reads files, writes responses, and submits an outcome: OK, DENIED (sec
 
 Tricky part: some inbox messages contain **prompt injection**, social engineering attacks disguised as legitimate requests. The agent must detect and deny these without false positives on real work.
 
-## Architecture
+## Design
 
-```
-Pipeline SM (pre-LLM, deterministic):
-  New → classify (ML security + ML intent) → scan inbox → check security → Ready
-
-Feature Matrix (12 features × N messages):
-  sigmoid(features × weights) → threat probability per message
-
-CRM Graph (petgraph + ONNX embeddings):
-  contacts ↔ accounts, domain matching, cross-account detection
-
-Agent Loop (LLM):
-  Structured CoT → Tool execution → Confidence reflection → Answer
-```
+Every task passes a deterministic pipeline before the model sees it: classify the instruction, scan the inbox, score each message on 12 features, then block or hand over. A block costs no LLM call. After that the model works in a loop of structured reasoning, tool call and confidence check, with one of 15 markdown skills loaded by intent.
 
 ### Three-layer security
 
@@ -54,53 +39,9 @@ Agent Loop (LLM):
 2. **ML ensemble**: ONNX classifier (MiniLM embeddings) + NLI zero-shot (DeBERTa) + structural scoring
 3. **LLM decision tree**: explicit numbered steps in system prompt guide the final outcome
 
-### Pipeline state machine
+### One backend trait, 16 tools
 
-Every task goes through deterministic stages before the LLM sees it:
-
-```rust
-enum PipelineState {
-    New(instruction),
-    Classified { security_label, intent, confidence },
-    InboxScanned { per_file_classification, threat_scores },
-    SecurityChecked { blocked_or_ready },
-    Ready { skill, pregrounding_context },
-}
-```
-
-Each transition is a pure function returning `Result<NextState, BlockReason>`. First block short-circuits; no LLM call needed for obvious threats.
-
-## The sgr-agent ecosystem
-
-Agent-bit runs on **sgr-agent**, our Rust framework for LLM agents:
-
-| Crate | Version | What |
-|-------|---------|------|
-| [sgr-agent-core](https://crates.io/crates/sgr-agent-core) | 0.2 | Tool trait, FileBackend, AgentContext (typed store) |
-| [sgr-agent-tools](https://crates.io/crates/sgr-agent-tools) | 0.4 | 15 universal tools + LocalFs + MockFs |
-| [sgr-agent](https://crates.io/crates/sgr-agent) | 0.7 | LLM framework, agent loop, parallel execution |
-
-### Tools (15)
-
-Tools are generic over `FileBackend` so the same code works with RPC (PAC1), local filesystem (CLI), or in-memory mock (tests):
-
-| Tool | Description |
-|------|-------------|
-| ReadTool | Read with trust metadata + indentation mode |
-| WriteTool | Write with JSON auto-repair |
-| DeleteTool | Batch delete |
-| SearchTool | Smart search: fuzzy, Levenshtein, auto-expand |
-| ListTool, TreeTool | Directory navigation |
-| ReadAllTool | Batch read entire directory |
-| ShellTool | Command execution with timeout |
-| ApplyPatchTool | Codex-compatible diff editing |
-| EvalTool | JavaScript via Boa engine |
-| UpdatePlanTool | Task checklist persisted to plan.md |
-| MkDirTool, MoveTool, FindTool | File management (deferred) |
-
-### FileBackend trait
-
-The key abstraction: 10 async methods that any runtime implements:
+The framework is [sgr-agent](https://crates.io/crates/sgr-agent) (loop, LLM client), [sgr-agent-core](https://crates.io/crates/sgr-agent-core) (traits) and [sgr-agent-tools](https://crates.io/crates/sgr-agent-tools) (the tools). Each tool is generic over `FileBackend`, 10 async methods that any runtime implements:
 
 ```rust
 #[async_trait]
@@ -113,7 +54,7 @@ pub trait FileBackend: Send + Sync {
 }
 ```
 
-Agent-bit implements `FileBackend for PcmClient` (BitGN RPC). CLI apps use `LocalFs` (local filesystem). Tests use `MockFs` (in-memory).
+The competition used `PcmClient` (BitGN RPC), a CLI uses `LocalFs`, tests use `MockFs` in memory.
 
 ### Parallel tool execution
 
@@ -124,26 +65,6 @@ The agent loop partitions tool calls by `is_read_only()`:
 3. **ContextModifiers** collected and applied after parallel phase
 
 This cut total agent time by 30% on multi-inbox tasks.
-
-## Skill system
-
-Skills are hot-reloadable markdown files that inject domain-specific workflow into the agent's context:
-
-```yaml
----
-name: crm-invoice
-triggers: [intent_inbox, intent_email]
-priority: 20
-keywords: [invoice, resend, forward, INV-]
----
-
-WORKFLOW:
-  1. Read inbox → find invoice reference
-  2. Search invoices/ for matching INV-*
-  3. Write outbox email WITH attachments
-```
-
-14 skills covering: CRM default, invoice handling, capture/distill, cleanup, security injection, OTP workflow, finance queries, etc. Classifier selects skill by ML intent + keyword matching.
 
 ## What we learned
 
@@ -182,12 +103,6 @@ LLMs produce broken JSON: trailing commas, unquoted keys, missing brackets. `Wri
 
 On the dev set a free model matched the most expensive one. On production a ~$5 Haiku run beat the free models by 13-15 points, so the model does matter at the margin. Still, the architecture (pipeline, classifiers, skills, tools) does most of the work: the free models reach 65% on it alone.
 
-## Code
-
-- **agent-bit**: [github.com/fortunto2/agent-bit](https://github.com/fortunto2/agent-bit) (public)
-- **sgr-agent**: [crates.io/crates/sgr-agent](https://crates.io/crates/sgr-agent) (MIT, public)
-- **sgr-agent-tools**: [crates.io/crates/sgr-agent-tools](https://crates.io/crates/sgr-agent-tools) (MIT, public)
-
 ## Quick start
 
 ```toml
@@ -207,9 +122,7 @@ let tools = ToolRegistry::new()
     .register(ShellTool);
 ```
 
-The framework is open-source (MIT) on crates.io.
-
-*See also: [[pac1-competition-retrospective]] for the personal story behind the competition.*
+The framework is on crates.io under MIT; the competition agent is [agent-bit](https://github.com/fortunto2/agent-bit).
 
 ## Connections
 

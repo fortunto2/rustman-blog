@@ -69,26 +69,11 @@ Temporal server (:7233)
         -> deploy_cloudflare
 ```
 
-### VPS Management
-
-```bash
-# SSH tunnels for Temporal UI + gRPC
-ssh -f -N -L 8082:localhost:8082 -L 7233:localhost:7233 google
-
-# Manual trigger
-ssh google 'docker exec you2idea-worker python3 -c "..."'
-
-# Deploy file changes
-scp deploy/docker-compose.yml google:~/you2idea-cron/
-ssh google 'cd ~/you2idea-cron && docker compose up -d --build'
-```
-
 ### Persistent Volumes
 
 | Host path | Purpose |
 |-----------|---------|
 | `./data/sources/` | solograph source store `search.db` (SQLite, ~180 MB) |
-| `./data/wrangler/` | Wrangler OAuth tokens |
 | `./data/vtt/` | ~750 VTT subtitle files |
 
 ## Development

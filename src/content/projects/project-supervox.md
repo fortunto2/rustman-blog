@@ -3,6 +3,7 @@ type: project
 title: "SuperVox — voice pipeline toolkit for Rust"
 description: "Voice-powered productivity TUI: live call assistant with real-time subtitles, post-call analysis, agent chat with history. STT, VAD, TTS in Rust."
 created: 2026-03-01
+updated: 2026-12-24
 tags: [project, open-source, rust, voice, tui, ai, stt]
 project_type: tool
 publish: true
@@ -17,8 +18,12 @@ cover: https://rustman.org/covers/project-supervox.webp
 Voice-powered productivity TUI. Live call assistant + post-call analysis + agent chat. All in Rust.
 
 ```bash
-cargo install supervox
+brew install fortunto2/tap/supervox   # Apple silicon Mac, release 0.7.2 (2026-03-20)
 ```
+
+It is not on crates.io (checked 2026-12-24). Building the current source needs
+[rust-code](https://github.com/fortunto2/rust-code) checked out at `../../shared/rust-code`
+relative to the clone, so a fresh clone alone does not build.
 
 ## Modes
 
@@ -58,7 +63,7 @@ Rust 2024 edition. OpenAI Realtime API for STT. macOS system audio capture (`sys
 - [GitHub](https://github.com/fortunto2/supervox)
 - [[project-rust-code]] — same TUI approach (ratatui + Rust)
 - [[schema-guided-reasoning]] — structured outputs for call analysis
-- [[privacy-as-architecture]] — audio stays local, `--local` for full offline
+- [[privacy-as-architecture]] — recordings are stored locally; live transcription uses OpenAI unless you run `--local` (Ollama and Whisper)
 
 ## With Claude Code
 

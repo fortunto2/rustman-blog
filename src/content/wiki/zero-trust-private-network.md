@@ -28,7 +28,7 @@ It is for a solo builder or a very small team with a few machines at home and a 
 | Biggest trap | An Access policy that is quietly wider than you think (see "The policy trap") |
 | Lock-in | Total. If Cloudflare is down or changes the free plan, this is all down with it |
 
-Two earlier posts use these pieces without explaining them: [[own-searxng-for-agents]] (the search I publish and share) and [[agent-harness-and-always-on-gnome]] (the always-on VPS that reaches my home Mac). This one is the layer underneath.
+Two earlier posts use these pieces without explaining them: [[own-searxng-for-agents]] (the search I publish and share) and [[agent-harness-and-always-on-gnome]] (the plan for an always-on agent host). This one is the layer underneath.
 
 Everything below is marked. **Measured** means I saw it happen on my own account in October or November 2026. **Docs** means I am repeating Cloudflare's documentation and did not test it myself.
 

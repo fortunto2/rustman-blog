@@ -57,7 +57,7 @@ Three roles in the broader harness:
 
 1. **Memory layer** — captures what `CLAUDE.md` is too high-level to mention and what a knowledge graph is too far away to retrieve. The comment lives at the call site.
 2. **Self-decomposition mechanism** — `AI-TODO` lets the agent split a task it can't finish in one pass. This is exactly the *one-change-per-cycle* discipline from [[agent-patterns-stream2|fixed/mutable partition]], but written into the code rather than a plan file.
-3. **Question channel** — `AI-ASK → AI-NOTE` is a structured way for the agent to escalate without breaking flow. Connects to [[agent-self-discipline|drift detector]]: the agent that asks instead of guessing avoids "permission mode" while still flagging genuine ambiguity.
+3. **Question channel** — `AI-ASK → AI-NOTE` is a structured way for the agent to escalate without breaking flow. Connects to [[agent-practices-now|drift detector]]: the agent that asks instead of guessing avoids "permission mode" while still flagging genuine ambiguity.
 
 ## Implementation — already in solo-factory
 
@@ -80,7 +80,7 @@ The `llm_under_hood` post uses `AICODE-` instead of `AI-`. Functionally equivale
 - [[agent-memory-architecture]] — extends the 4-type taxonomy: this is procedural memory persisted *at the call site* rather than in a separate store
 - [[context-engineering]] — `CLAUDE.md` is the table of contents; inline comments are the footnotes pinned to the actual lines
 - [[agent-mistake-fix-harness]] — when the agent misreads a piece of code, fix is often a one-line `AI-NOTE:` rather than a CLAUDE.md addition. Locality wins
-- [[agent-self-discipline]] — `AI-TODO` enforces one-commit-one-task by externalising the next step instead of carrying it in working memory
+- [[agent-practices-now]] — `AI-TODO` enforces one-commit-one-task by externalising the next step instead of carrying it in working memory
 - [[agent-patterns-stream2]] — same spirit as Teaching → Skill extraction: capture the agent's learning *outside* the model, into the artefact
 - [[writing-claude-md]] — complementary: `CLAUDE.md` documents the convention; the comments themselves carry the per-file knowledge
 

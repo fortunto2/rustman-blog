@@ -3,6 +3,7 @@ type: concept
 title: "Webwright — code-as-action for browser agents (Microsoft Research)"
 description: "Microsoft's Webwright (2.4k★, Apr 2026) flips the browser-agent paradigm: the agent writes Playwright scripts in a terminal, the browser is disposable, the workspace (code + logs + screenshots) is the persistent state. ~1.5k LoC, SOTA on Online-Mind2Web (86.7%) and Odysseys long-horizon (60.1%, +15.6 over prior SOTA)."
 created: 2026-05-27
+updated: 2026-12-24
 tags: [agents, browser-automation, harness-engineering, microsoft, playwright, code-as-action, plugins]
 publish: true
 source_url: "https://github.com/microsoft/CUAWright"
@@ -79,12 +80,12 @@ This is the [[skills-standard]] pattern paying off in real life: one folder, fou
 
 The key contrast: [[vercel-agent-browser]] solves the same surface problem (browser primitives for LLMs) but in the opposite direction. Vercel's bet is *make the browser session better* — stable `@e1` refs, content boundaries, a persistent daemon. Webwright's bet is *make the browser session disposable* — keep the code, throw the browser away.
 
-Both can be right depending on the task. Short, stateful interactions (logged-in dashboards, multi-tab workflows where session continuity matters) favour Vercel's daemon model. Long-horizon, repeatable, parameterisable tasks (book a flight, scrape this listing, fill this form for 500 records) favour Webwright's script model. For a persistent Chrome + CDP setup, Vercel's primitives map naturally; Webwright would be the layer on top when we want a reusable script as the deliverable.
+Both can be right depending on the task. Short, stateful interactions (logged-in dashboards, multi-tab workflows where session continuity matters) favour Vercel's daemon model. Long-horizon, repeatable, parameterisable tasks (book a flight, scrape this listing, fill this form for 500 records) favour Webwright's script model. In our setup Webwright is the pick when a reusable script is the deliverable; the other browser tools are on [[agent-stack-now]].
 
 ## Connections
 
 - [[vercel-agent-browser]] — opposite stance: stable refs + persistent daemon. Webwright says throw the browser away, keep the code. Both rewrite browser primitives for LLMs, just in opposite directions
-- A persistent logged-in Chrome over CDP is the natural base for it. Webwright's loop could sit on top: agent writes a script against our authenticated Chrome instance, script becomes the reusable artifact
+- [[agent-stack-now]]: where Webwright sits among the browser tools we run
 - [[hermes-agent]] — Webwright ships as a Hermes skill out of the box. Same `skills/webwright/` folder, no duplication
 - [[skills-standard]] — the SKILL.md cross-host pattern is what makes one folder install into Claude Code, Codex, OpenClaw, and Hermes simultaneously
 - [[claude-code-anatomy]] — same minimal-harness aesthetic: ~1.5k LoC, flat loop, run-artifacts on disk. Webwright is "Claude Code's design philosophy applied to web automation"

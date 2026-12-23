@@ -1,20 +1,21 @@
 ---
 type: concept
-description: "Enterprise RAG Challenge results: structured outputs beat vector search, top agents use router+SO+CoT patterns, no embeddings needed for top-3."
+description: "Enterprise RAG Challenge results: the winner used dense retrieval, second and third used no embeddings."
 title: "Enterprise RAG Challenge — what actually wins in production RAG"
 created: 2026-04-08
+updated: 2026-12-24
 tags: [rag, agents, structured-output, sgr, competition, patterns]
 publish: true
 source_url: "https://abdullin.com/erc/"
-index_line: "ERC results: structured outputs beat vector search, top-3 no embeddings, router+SO+CoT patterns win"
+index_line: "ERC Round 2: #1 (123.7) used FAISS + OpenAI embeddings with LLM reranking; #2 (121.6) and #3 (117.5) used no embeddings; #1 and #3 describe Structured Outputs / CoT, #1 adds a router"
 cover: https://rustman.org/covers/enterprise-rag-challenge.webp
 ---
 
 Rinat Abdullin's Enterprise RAG Challenge: teams build AI systems to answer 100 questions about 100 annual reports (largest PDF: 1047 pages). Real production RAG, not toy demos.
 
-## Key finding: structured outputs beat vector search
+## Key finding: embeddings are optional for a top result
 
-Top-3 all use Structured Outputs as core pattern. #2 and #3 have **no vector database at all** — they use query expansion + LLM search instead of embeddings. The winning architecture is not "better embeddings" but better reasoning.
+#1 and #3 describe Structured Outputs / CoT; the #2 write-up does not mention them. The winner retrieved with embeddings (FAISS and OpenAI) and reranked with an LLM. #2 and #3 used **no vector database at all**: query expansion plus LLM search, or ontologies. So embeddings are optional for a top result, not beaten.
 
 **Top-1 (Ilia Rice, score 123.7):** Dense retrieval + Router pattern + LLM reranking + Custom Chain-of-Thought with Structured Outputs + Self-Consistency with Majority Vote. Model: o3-mini. 49 minutes to build.
 
@@ -45,7 +46,7 @@ Top-3 all use Structured Outputs as core pattern. #2 and #3 have **no vector dat
 
 ## Implications for agent architecture
 
-The challenge proves that **SGR (Schema-Guided Reasoning) is the foundation** of winning RAG. Not better embeddings, not bigger models — structured reasoning patterns:
+My reading, not something the challenge tested: **SGR (Schema-Guided Reasoning)** is a strong base for this kind of RAG, as #1 and #3 show. The steps:
 
 1. Define output schema first (what do we need to extract?)
 2. Route query to appropriate strategy (what kind of question is this?)
@@ -60,7 +61,7 @@ This maps directly to the tool calling pipeline: schema defines the contract, co
 
 - [[schema-guided-reasoning]] — SGR is the core winning pattern: schemas first, then reasoning
 - [[tool-calling-four-layers]] — structured outputs in RAG = same constrained decoding from tool calling layer 3
-- [[rag-patterns]] — challenge validates: hybrid > pure vector, agentic > single-pass
+- [[rag-patterns]] — challenge validates: dense retrieval plus LLM reranking won, two no-embedding pipelines came close
 - [[context-engineering]] — router pattern = context engineering for retrieval: right context for right query
 - [[harness-engineering-summary]] — winning teams iterate fast (49 min to solution) because harness is solid
 - [[sgr-deep-dive]] — deep dive into SGR patterns used by ERC winners

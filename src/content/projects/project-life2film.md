@@ -3,12 +3,12 @@ type: project
 description: "AI platform that turns everyday moments into meaningful montages. Rust core (video-analyzer, 18 crates), an iPhone app live since August 2026 and Life2Film Studio, an agent-first video editor for Mac. The original dream since 2014; the first, web version had 1M+ registrations by 2021."
 title: "Life2Film — turn everyday moments into meaningful montages"
 created: 2014-01-01
-updated: 2026-12-19
+updated: 2026-12-24
 tags: [creative, project, ios, life2film, video, ai, montage, flagship, rust, wasm]
 project_type: app
 publish: true
 source_url: "https://life2film.com"
-index_line: "Life2Film: the original dream (2014), video montage with on-device AI; iOS live since 13 Aug 2026, Studio for Mac 0.4 (agent-first editor), the one product I work on since 14 Nov 2026; Rust core 18 crates"
+index_line: "Life2Film hub (video theme): iPhone app live since 13 Aug 2026, Studio for Mac 0.4; free = films up to 1 min plus year-period films at any length, longer needs any Pro purchase (since 24 Nov 2026); chat agent = Apple on-device, our model (Pro Monthly/Yearly, one-time free allowance) or own key; map of engine evidence, craft, guides, video-model pages"
 cover: https://rustman.org/covers/project-life2film.webp
 ---
 
@@ -16,7 +16,7 @@ cover: https://rustman.org/covers/project-life2film.webp
 
 AI platform that automatically creates beautiful films from your everyday videos — selecting worthy moments, matching music, preserving memories and emotions.
 
-**Status, December 2026:** Life2Film is the one product I work on (since 14 November). The iPhone app is live, Life2Film Studio for Mac is the agent-first editor where Claude reads the film and proposes cuts, and my own travel films are cut with it: [[creative-video-with-claude]], [[creative-video-agent-cut]].
+**Status, December 2026:** Life2Film is the product that comes first. The iPhone app is live, Life2Film Studio for Mac is the agent-first editor where Claude reads the film and proposes cuts, and my own travel films are cut with it: [[creative-video-with-claude]], [[creative-video-agent-cut]].
 
 > "Start collecting experiences, not money. You are the sum of your experiences... Only your memories and impressions don't lose their value"
 
@@ -34,82 +34,41 @@ AI watches your videos, finds the best moments, adds music, and creates a film. 
 
 **Fractal Hypervideo** — combine multiple videos into one. Daily films → monthly → yearly. Dive into any moment infinitely deep, like a time machine for your life.
 
-## Architecture
+## Free and Pro (iPhone app, December 2026)
 
-**Core: video-analyzer** — Rust workspace with 18 crates. Frame-level video analysis engine; the main ones:
+- **Free:** a film up to one minute, and a film of a year (the year or last-twelve-months period) at any length.
+- **Pro:** a longer film of a day, a month or custom dates needs any Pro purchase (since 24 November 2026). Pro can also turn off the two-second Life2Film card at the end.
+- **Chat agent (optional):** runs on Apple's on-device model, on our model with Pro Monthly or Yearly (every install gets a one-time free allowance), or with your own API key. What a cloud model receives: [Where your footage actually goes when you edit on your phone](https://life2film.com/blog/where-your-footage-goes/).
 
-| Crate | What it does |
-|-------|-------------|
-| `va-domain` | Core types, timeline, segments |
-| `va-scene` | Scene detection, shot boundaries |
-| `va-audio` | Audio analysis, beat detection |
-| `va-features` | Visual features, quality scoring |
-| `va-director` | AI montage decisions, story structure |
-| `va-project` | Project management, export |
-| `va-studio-ffi` | What the native Studio window reads from the core: a timeline in film time |
-| `va-clap-host` | Runs a CLAP audio plugin offline: a WAV in, a WAV out |
-| `va-afm` | Apple's on-device foundation model as an LLM client |
-| `va-stt` | Speech-to-text |
-| `va-otio` | OpenTimelineIO integration |
-| `va-wasm` | WebAssembly build for browser |
-| `va-gui-dioxus` | Desktop GUI (Dioxus/Rust) |
+## Product and engine
 
-**Platforms** (as of Dec 2026):
-1. **iOS** — live in the [App Store](https://apps.apple.com/app/id6761656888) since 13 Aug 2026 (1.32 on sale in December); Android later
-2. **Mac** — [Life2Film Studio](https://life2film.com/studio/), the agent-first video editor (0.4, since Nov 2026): a native timeline editor that plays a film from the original files, where Claude or another agent reads the film, looks at frames and proposes cuts you accept. Sound runs through live CLAP plugins ([[project-superduper-dsp]]). The earlier Studio (0.3, Dioxus) did the analysis and the montage on the Mac
-3. **Web** — an earlier WASM/web version existed and is retired; the `va-wasm` crate remains in the engine
+1. **iPhone:** [Life2Film](https://apps.apple.com/app/id6761656888), live in the App Store since 13 August 2026. Android later.
+2. **Mac:** [Life2Film Studio](https://life2film.com/studio/) 0.4, a free agent-first timeline editor for Apple Silicon (`brew install --cask fortunto2/tap/life2film-studio`). Claude or another agent reads the film, looks at frames and proposes cuts you accept ([how to connect](https://life2film.com/studio/agent/)). Sound runs through live CLAP plugins ([[project-superduper-dsp]]). The earlier 0.3 did the analysis and montage on the Mac.
+3. **Core:** `video-analyzer`, a Rust workspace of 18 crates (scene, audio and beat analysis, frame quality, a director that plans the montage, OpenTimelineIO, speech-to-text), bridged to Swift. The analysis core is also [life2film-engine on npm](https://www.npmjs.com/package/life2film-engine) as WebAssembly. An earlier web version is retired.
+
+## What the evidence says about the engine
+
+- Shots: a phone day is takes, not cuts, so shot detectors find almost nothing ([[shot-detection-phone-footage-no-cuts]]).
+- Beats: in August 2026 the montage's DSP tracker scored F 0.08 on downbeats; a ported neural model reached 0.846 on eight excerpts and the iPhone montage does not use it yet ([[on-device-beat-tracking-downbeats]]).
+- On-device agent: Apple's 3B model got 11 of 24 plans right as free text and 24 of 24 with a schema and a code check, tuned; the held-out batch started at 2 of 8 ([[apple-on-device-agent-sgr]]).
+- Learned taste: a one-day agent prototype showed one learned rule and never measured that the second cut is better ([[neon-personal-agents-life2film-director-2026]]).
 
 ## Vision
 
-From [life2film.com/about](https://life2film.com/about):
-
-- **Life Calendar** — 90 years × 52 weeks = 4,680 cells. Each recorded week fills a cell. How many of your weeks have you preserved?
-- **Collaborative editing** — group vacation? Everyone uploads, AI creates one combined film
-- **LifeGO** — geotag gamification: filming in rare locations yields higher rewards
-- **Creator ecosystem** — Creator, Director, Editor, Musician, Sponsor, Moderator roles
-
-## Why Rust
-
-The original Life2Film (2014) was Python + Yahoo's [hecate](https://github.com/yahoo/hecate) for video analysis. Rewrote it in Rust and got:
-
-- **100x more convenient** — direct FFmpeg API access, frame processing in memory, entire pipeline in one binary
-- **One binary, every platform** — compile to iOS, Android, desktop, or WASM for browser. Same core algorithm everywhere
-- **Rust + Swift = Apple must-have** — Rust core for performance, Swift for native UI and Apple APIs
-- **DDD finally works** — strict types, ownership, algebraic data types. What I was forcing with Pydantic in Python is native in Rust
-
-Cross-platform bridges: WASM for web, [PyO3](https://pyo3.rs/) for Python, [UniFFI](https://mozilla.github.io/uniffi-rs/) for Swift/Kotlin/C#.
-
-> "Rust — the programming language and my short name (Rust'am). With agents, the more typed and strict the language, the better. Python is for humans — but IDEs aren't needed anymore."
+From [life2film.com/about](https://life2film.com/about): a **Life Calendar** (90 years × 52 weeks, one cell per recorded week), collaborative films from a group's clips, and **Fractal Hypervideo**, where daily films combine into monthly and yearly ones you can dive into, like a time machine for your life. Also in that vision: **LifeGO**, geotag gamification
+where filming in rare places earns more, and a creator ecosystem with Creator, Director, Editor,
+Musician, Sponsor and Moderator roles.
 
 ## The Story
 
-The first version, a website started in 2014, passed 1M registrations by 2021, nearly all from search, but the technology wasn't ready, and that version closed in 2021. The dream never left: Life2Film is rewritten from scratch around the same idea, as a mobile-first app. SuperDuperAI is the second chapter. Now AI can do what was impossible then: understand video content, detect emotions, match music, create meaningful edits automatically.
+The first version, a website started in 2014, passed 1M registrations by 2021, nearly all from search, but the technology wasn't ready, and that version closed in 2021. It was Python plus Yahoo's [hecate](https://github.com/yahoo/hecate). Life2Film is rewritten from scratch in Rust around the same idea, mobile first: one core for every platform, Swift for the native UI, and a strict type system that agents work well with. SuperDuperAI is the second chapter. More: [[origin-story]].
 
-## Stack
+> "Rust — the programming language and my short name (Rust'am). With agents, the more typed and strict the language, the better. Python is for humans — but IDEs aren't needed anymore."
 
-- **Core:** Rust (video-analyzer workspace, 18 crates)
-- **Mobile:** Swift (iOS), Kotlin (Android planned)
-- **Mac:** Life2Film Studio, a native app over the Rust core (`va-studio-ffi`)
-- **Web:** the earlier WASM version is retired; `va-wasm` stays in the engine
-- **AI:** on-device where possible ([[apple-on-device-ai]])
+## Map of the video pages
 
-## Links
-
-- **[Life2Film Studio](https://life2film.com/studio/)** — the free agent-first editor for Apple Silicon: `brew install --cask fortunto2/tap/life2film-studio`. How to connect Claude or any MCP host: [life2film.com/studio/agent](https://life2film.com/studio/agent/)
-- [[creative-video-with-claude]] — how I cut nine days in Chicago with it and Claude, step by step
-- [life2film-engine on npm](https://www.npmjs.com/package/life2film-engine) — the analysis core (beats, shots, frame quality) as WebAssembly, to build into your own code
-- [life2film.com](https://life2film.com)
-- [About — full vision](https://life2film.com/about) — Life Calendar, ecosystem, Fractal Hypervideo
-- [[origin-story]] — the personal story behind Life2Film
-- Guides from the site: [The automatic montage tools that came and went](https://life2film.com/blog/automatic-montage-tools/), [Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music](https://life2film.com/blog/auto-beat-sync-apps/), [Cut video to the beat automatically, free in the browser (or by hand)](https://life2film.com/blog/cut-video-to-the-beat/), [What each Life2Film preset does: Just a film, Summary, Reels, Travel, Chronicle, Birthday, New Year, Vlog](https://life2film.com/blog/life2film-presets/), [Where your footage actually goes when you edit on your phone](https://life2film.com/blog/where-your-footage-goes/), [GoPro Quik alternatives for iPhone: what each one actually does](https://life2film.com/blog/gopro-quik-alternative-iphone/), [Google Photos stuck on Processing video? Fixes, and how to make a highlight video](https://life2film.com/blog/google-photos-highlight-video/), [Travel recap video: how to make one from a week of phone clips, with the days in order](https://life2film.com/blog/travel-recap-video-app/), [How to make a year in review video on iPhone: the recap, the chronicle, and the one for Instagram](https://life2film.com/blog/year-in-review-video-iphone/), [How to make your own Memories video on iPhone, and what Photos will not let you change](https://life2film.com/blog/make-your-own-memories-video-iphone/), [Baby's first year video montage: how to make one from the clips you already have](https://life2film.com/blog/baby-first-year-video-montage/), [Birthday video montage from the clips on your phone: ideas, structure, and the one-tap version](https://life2film.com/blog/birthday-video-montage-from-your-phone/), [Christmas video montage from your phone: three ways, from one tap to a full edit](https://life2film.com/blog/christmas-video-montage/), [Edit video with an AI assistant: Claude Code, ChatGPT and Codex](https://life2film.com/guides/edit-video-with-ai-agents/), [How to edit video with Claude Code, step by step](https://life2film.com/guides/edit-video-with-claude-code/), [Can ChatGPT edit video? Yes, with Codex on your computer](https://life2film.com/guides/edit-video-with-chatgpt-codex/)
-- [[project-superduperai]] — the company behind it
-- [[privacy-as-architecture]] — on-device video processing, your memories stay yours
-- [[filmcraft-agent-built-editor]] — an open Premiere-class editor written by agents in a month; why breadth is no longer the moat and judgment is
-- [[weviscut-script-to-video-agent]] — Tencent's open 9B editing agent: one tool call per step over a shared state, and training data recovered from finished videos
-- [[claude-subscription-boundary]] — why the in-app LLM key has to be BYOK on an API key, not a Claude subscription login
-- [[neu-wave-ai-film-festival-2026]]: at the Neu Wave AI Film Festival (Santa Monica, Oct 2026) the shortage the stage named was directors, not generators, which is the layer Life2Film works on
-- [[la-tech-week-video-agents-live-worlds-2026]]: two LA Tech Week evenings on 15 Oct 2026, agents that assemble a finished ad and live models that generate a world, with story and editing still the bottleneck
-- [[offline-dream-instanternity-stanford-2026]]: Ljubljana philosophers at Stanford, Oct 2026; Kolenc answered my question (we are both authors and spectators of our lives, the stored gap breeds anxiety), Simoniti on the shot the story cannot explain and endings inside or outside time
-- [[shot-detection-phone-footage-no-cuts]]: sixteen detectors and TransNetV2 on two hand-labelled phone days; zero cuts found at the beach, because a phone day is takes, not edits
-- [[apple-on-device-agent-sgr]]: Apple's on-device 3B as the Life2Film agent: 11 of 24 plans right as free text, 24 of 24 with one schema and a code check (tuned; held-out batch started at 2 of 8)
-- [[on-device-beat-tracking-downbeats]]: the montage's DSP beat tracker found downbeats at F 0.08; Beat This! ported to the iPhone reaches 0.846 on eight excerpts, and the app does not use it yet
+- **How films are made:** [[auto-montage-principles]], [[creative-video-with-claude]], [[creative-video-agent-cut]], [[creative-video-transcribe]], [[creative-video-sound]], [[creative-video-shipping]], [[creative-video-reverse-and-html]], [[code-driven-explainer-video-stack]], [[rive-for-video-motion]], [[creative-skills]], [[filmcraft-agent-built-editor]], [[weviscut-script-to-video-agent]]
+- **Guides:** [What each Life2Film preset does: Just a film, Summary, Reels, Travel, Chronicle, Birthday, New Year, Vlog](https://life2film.com/blog/life2film-presets/), [Cut video to the beat automatically, free in the browser (or by hand)](https://life2film.com/blog/cut-video-to-the-beat/), [Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music](https://life2film.com/blog/auto-beat-sync-apps/), [The automatic montage tools that came and went](https://life2film.com/blog/automatic-montage-tools/), [Where your footage actually goes when you edit on your phone](https://life2film.com/blog/where-your-footage-goes/), [GoPro Quik alternatives for iPhone: what each one actually does](https://life2film.com/blog/gopro-quik-alternative-iphone/), [Google Photos stuck on Processing video? Fixes, and how to make a highlight video](https://life2film.com/blog/google-photos-highlight-video/), [How to make your own Memories video on iPhone, and what Photos will not let you change](https://life2film.com/blog/make-your-own-memories-video-iphone/), [Travel recap video: how to make one from a week of phone clips, with the days in order](https://life2film.com/blog/travel-recap-video-app/), [How to make a year in review video on iPhone: the recap, the chronicle, and the one for Instagram](https://life2film.com/blog/year-in-review-video-iphone/), [Baby's first year video montage: how to make one from the clips you already have](https://life2film.com/blog/baby-first-year-video-montage/), [Birthday video montage from the clips on your phone: ideas, structure, and the one-tap version](https://life2film.com/blog/birthday-video-montage-from-your-phone/), [Christmas video montage from your phone: three ways, from one tap to a full edit](https://life2film.com/blog/christmas-video-montage/), [Edit video with an AI assistant: Claude Code, ChatGPT and Codex](https://life2film.com/guides/edit-video-with-ai-agents/), [How to edit video with Claude Code, step by step](https://life2film.com/guides/edit-video-with-claude-code/), [Can ChatGPT edit video? Yes, with Codex on your computer](https://life2film.com/guides/edit-video-with-chatgpt-codex/)
+- **Generative video models:** [Seedance AI: From 1.0 to 2.6, Prompts and Pricing (2026)](https://superduperai.co/blog/seedance-ai), [[seedance-2-5-prompting]], [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026), [[ai-film-cost-higgsfield-2026]], [Kling 2.1 in 2026: Length, Audio, Price, and What Replaced It](https://superduperai.co/blog/kling-2-1), [Hailuo AI in 2026: MiniMax H3, Hailuo 02 and 2.3 Guide](https://superduperai.co/blog/hailuo-ai), [Veo 3 Prompts: How to Use Veo 3 and 3.1 (2026 Guide)](https://superduperai.co/blog/veo3), [Midjourney Video Prompts (2026): V1 Guide, Length, Cost](https://superduperai.co/blog/midjourney-v1-video), [GPT Image 1 Is Retired: GPT Image 2 and 2.5 Guide (2026)](https://superduperai.co/blog/gpt-image-1), [Google Imagen 4 vs Nano Banana: Specs and What Replaced It](https://superduperai.co/blog/google-imagen-4)
+- **Events:** [[la-tech-week-video-agents-live-worlds-2026]], [[neu-wave-ai-film-festival-2026]], [[offline-dream-instanternity-stanford-2026]]
+- **Around it:** [[project-superduperai]], [[privacy-as-architecture]], [[apple-on-device-ai]], [[claude-subscription-boundary]]

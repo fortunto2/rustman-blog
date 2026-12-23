@@ -3,12 +3,12 @@ type: concept
 title: "How my agent stack fits together: harness, memory, brain, swarm"
 description: "The map of the system I run my work through: a harness that steers and checks Claude Code, a registry of open topics, solograph as the memory any agent searches, a brain that agents write back to and a nightly loop reads, swarm for many coding agents behind a test gate, and an always-on box; what each piece owns, how a topic id links them, and the reading order of the series."
 created: 2026-11-18
-updated: 2026-12-10
+updated: 2026-12-24
 tags: [agents, harness, claude-code, codex, agent-memory, company-brain, swarm, solograph, registry, architecture, series]
 publish: true
 feed: true
 learned_from: "session 20221b3e (17-18.11.2026): unifying brain, swarm and the registry across two profiles; harness-core README; the five posts of the series"
-index_line: "Series entry, Nov 2026: how the pieces fit. Harness (feedforward: CLAUDE.md, rules, 60+ skills; sensors on edit / end of turn / commit, 11 of 24 planted defects caught), registry (harness-core, Python: topic = unit of work, ball + next, standup, digest, hooks), solograph (Rust, one binary: KB + sessions + symbols in 68 projects, 5 read tools + brain_start + capture), brain (capture into 3-inbox, nightly loop after the 07:00 digest, report only when something needs deciding; 28 of 366 searches re-asked), swarm (Go: workers in worktrees, a test gate decides, 12 of 14 tasks merged), the always-on box. Three owners, no shared DB: swarm owns task state, the registry owns intent and whose move, the brain owns knowledge; a topic id links them (hook + hourly reconcile). Two profiles (personal, client), same code, separate stores. Reading order: overview → harness + Gnome → registry → solograph → wiki loop → brain → swarm"
+index_line: "Series entry, Nov 2026: how the pieces fit. Harness (feedforward: CLAUDE.md, rules, 60+ skills; sensors on edit / end of turn / commit, 11 of 24 planted defects caught), registry (harness-core, Python: topic = unit of work, ball + next, standup, digest, hooks), solograph (Rust, one binary: KB + sessions + symbols in 68 projects; 5 core search tools + brain_start + capture, plus mail, metrics and people search), brain (capture into 3-inbox, nightly loop after the 07:00 digest, report only when something needs deciding; 28 of 366 searches re-asked), swarm (Go: workers in worktrees, a test gate decides, 12 of 14 tasks merged), the always-on box. Three owners, no shared DB: swarm owns task state, the registry owns intent and whose move, the brain owns knowledge; a topic id links them (hook + hourly reconcile). Two profiles (personal, client), same code, separate stores. Reading order: overview → harness + Gnome → registry → solograph → wiki loop → brain → swarm"
 cover: https://rustman.org/covers/agent-stack.webp
 ---
 
@@ -54,7 +54,7 @@ flowchart TB
 | solograph | one index any agent searches: wiki, notes, every past session, symbols in 195 projects | the index (derived, rebuildable) | Rust | [[solograph-rebuilt-one-binary]] |
 | Brain | agents write decisions and findings back; a nightly loop reads what went wrong | knowledge | wiki + Python | [[company-brain]] |
 | swarm | many coding agents in parallel; only tested code reaches `main` | task state | Go | [[project-swarm]] |
-| Always-on box | runs what must not stop when the laptop sleeps: today the client profile's swarm coordinator; my personal box is ordered, not up | uptime | Linux server | [[agent-harness-and-always-on-gnome]] |
+| Always-on box | runs what must not stop when the laptop sleeps: today the client profile's swarm coordinator; the VPS I ordered for myself never arrived (order dropped on 11 December) | uptime | Linux server | [[agent-harness-and-always-on-gnome]] |
 
 How settled each piece is matters when you read the rest: the harness and solograph have run my
 work for months, the registry since 22 October 2026; the brain and swarm are from November and I
@@ -148,8 +148,8 @@ sequenceDiagram
 - **During work.** On a prompt that leans on earlier work, a hook nudges the agent to search
   past sessions and the wiki first. Every edit is syntax-checked in under a second. A turn
   cannot end while lint, types or tests are red on the files it touched.
-- **Many tasks at once.** A batch of independent tasks with tests behind them goes to swarm.
-  Workers run in their own worktrees; the gate decides; each transition lands in the topic.
+- **Many tasks at once.** A batch of independent tasks with tests behind them goes to swarm
+  (the other ways to hand work out, and what each costs: [[agent-stack-now]]). Workers run in their own worktrees; the gate decides; each transition lands in the topic.
 - **Before the context runs out.** A hook reminds the agent to capture what the next session
   will need: one note per subject, titled the way someone would search for it.
 - **Night.** Indexes rebuild, the reconcile runs hourly, and the loop starts again. For my own

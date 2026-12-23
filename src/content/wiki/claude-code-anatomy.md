@@ -68,11 +68,11 @@ This sequential graduation maximizes working memory while minimizing cache inval
 
 Authorization runs on **deny-first** logic: explicit declarative rules → trust mode (strict planning → auto-execution) → optional ML classifier for intent safety. Action executes only if `G(A_t, S_t) = 1`. Permissions are deliberately **not serialized across session resumption** — safety-critical state is ephemeral by design.
 
-The paper's uncomfortable finding: **~93% of permission prompts are approved by users.** The gate exists but approval fatigue compromises it. Deterministic guardrails solve the machine-side problem but create a [[agent-self-discipline|human discipline]] problem. Any serious harness design has to account for this — more prompts ≠ more safety once fatigue saturates.
+The paper's uncomfortable finding: **~93% of permission prompts are approved by users.** The gate exists but approval fatigue compromises it. Deterministic guardrails solve the machine-side problem but create a [[agent-practices-now|human discipline]] problem. Any serious harness design has to account for this — more prompts ≠ more safety once fatigue saturates.
 
 ## Extension mechanisms ranked by token cost
 
-The paper maps four extension tiers by their default context footprint — matching our own [[agent-patterns-stream2|lazy-load vs eager-load]] observation:
+The paper maps four extension tiers by their default context footprint — close to our own notes on [[agent-patterns-stream2|how skills and MCP tools load]]:
 
 - **Hooks** — zero default context (fire on event, bring nothing into the prompt)
 - **Skills** — minimal instruction sets (lazy-load on trigger)
@@ -94,7 +94,7 @@ Claude Code's bet: trust the model's local reasoning, constrain only *execution*
 
 ## Validated on our own stack
 
-We hit the same 98.4/1.6 ratio independently building [[agent-bit-pac1|Agent-Bit for PAC1]]. Our Rust `sgr-agent` framework scored 93% on BitGN with **Nemotron 120B (free)** — beating GPT-5.4 ($54/day, 77%) — because the architecture carries the weight, not the model:
+We came to the same conclusion independently, building [[agent-bit-pac1|Agent-Bit for PAC1]]. Our Rust `sgr-agent` framework solved 41 of 43 dev tasks on BitGN with **Nemotron 120B (free)**, the same score as the paid GPT-5.4, because the architecture carries the weight, not the model:
 
 - **Pipeline state machine before the LLM** (classify → scan inbox → security check → ready) blocks 100% of obvious threats with zero tokens. Mirrors Claude Code's deny-first gate, just earlier in the loop
 - **Trust metadata on `read()`** (`[path | trusted/untrusted]`) is the micro-equivalent of the deny-first permission model — annotation gives the LLM a safety hint without blocking reasoning
@@ -124,12 +124,12 @@ The architectural tension: **immediate capability amplification vs long-term pre
 - [[context-engineering]] — the five-layer compaction is a concrete implementation of "context as code, not chat history"
 - [[writing-claude-md]] — CLAUDE.md is the root node of the seven-component architecture; this paper shows what sits behind it
 - [[agent-toolkit-landscape]] — paper explicitly frames Claude Code against LangGraph, SWE-Agent, OpenHands, Aider. Different safety bets
-- [[agent-patterns-stream2]] — the hook/skill/plugin/MCP tiering by token cost matches the lazy-load/eager-load observation
-- [[agent-self-discipline]] — 93% approval = the human drift problem; deterministic gates do not solve discipline
+- [[agent-patterns-stream2]]: how skills and MCP tools load now (both deferred; skill descriptions are budgeted and dropped on overflow)
+- [[agent-practices-now]] — 93% approval = the human drift problem; deterministic gates do not solve discipline
 - [[agent-sandboxing]] — worktree isolation + deny-first is the execution-level equivalent of VM sandboxing
 - [[agent-mistake-fix-harness]] — fixing the harness when an agent fails assumes the harness is 98.4% of the system. Now measured
 - [[decision-traces-compound]] — append-only JSONL transcripts are the memory substrate for trace-based learning
-- [[agent-bit-pac1]] — our independent validation: 93% on PAC1 with Nemotron 120B (free) because the Rust harness does 80% of the work. Same deny-first + tool tiering + Unix-like backend abstraction
+- [[agent-bit-pac1]] — our independent validation: 41/43 on the PAC1 dev set with Nemotron 120B (free) because the Rust harness does 80% of the work. Same deny-first + tool tiering + Unix-like backend abstraction
 - [[pac1-competition-retrospective]] — competition retrospective: architecture beats model — same lesson the Claude Code paper measures
 - [[fff-agent-file-search]] — Kovalenko's retrieval-layer thesis: compaction wipes the agent's working set, so the tool (not the model) has to carry frecency/combo/git context
 - [[conductor-parallel-agents]] — if the model is 1.6% of the system, multiplying model instances costs almost nothing; Conductor productizes that insight as a Mac GUI

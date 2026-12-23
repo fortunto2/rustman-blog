@@ -7,10 +7,9 @@ tags: [project, open-source, python, cli, seo, analytics]
 course_module: 6
 course_order: 2
 project_type: tool
-updated: 2026-10-27
+updated: 2026-12-24
 publish: true
 source_url: "https://github.com/fortunto2/seo-cli"
-pypi: seo-cli
 github: fortunto2/seo-cli
 index_line: "SEO CLI: 23 commands for GSC, GA4, Bing, IndexNow, agent-readiness and superduper-analytics traffic. All sites in one terminal"
 cover: https://rustman.org/covers/project-seo-cli.webp
@@ -22,10 +21,13 @@ All search engine data in one terminal. 23 commands covering launch, indexing, a
 
 ![SEO CLI dashboard](/images/projects/seo-cli-dashboard.png)
 
+Install from a checkout. There is no PyPI package (checked 2026-12-24), so do not `pip install seo-cli`.
+
 ```bash
-pip install seo-cli
-# or
-uv tool install seo-cli
+git clone https://github.com/fortunto2/seo-cli.git
+cd seo-cli
+uv venv && uv pip install -e .
+cp config.example.yaml config.yaml   # add your credentials and sites
 ```
 
 ## Commands

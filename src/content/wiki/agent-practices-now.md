@@ -3,7 +3,7 @@ type: catalog
 title: "How I run coding agents now: the harness and workflow practices I use today"
 description: "One instruction for anyone who works with coding agents: the files, loops and rules that make agent work measurable, self-improving and cheap to supervise, each with the command to start and the number that says it works."
 created: 2026-12-11
-updated: 2026-12-17
+updated: 2026-12-24
 expires: 2027-03-11
 tags: [harness, agents, autoresearch, memory, methodology, workflow, claude-code, catalog]
 course_module: 1
@@ -11,7 +11,7 @@ course_order: 1
 publish: true
 cover_number: "47 of 55"
 cover_label: "attempts that moved their number in the first 24-hour run"
-index_line: "LIVING page, rewritten in place (review by expires): THE single instruction for building an agent harness + workflow, superseding scattered pages. 10 blocks in order: program files + one CLAUDE.md layer; sensors + Stop gate (11/24 planted defects); registry topic=ball+next, self-closing items (--next required, 21-day nudge, 45-day drop); one memory layer any harness plugs into (Rinat: rent the harness, own the memory); every multi-attempt task a loop (metric, fixed evaluator, ledger, keep/revert, Karpathy); hourly fresh-session run (precheck, 45-min goal ticks, ideas.jsonl self-improvement; first 22 ticks: 55 attempts, 47 improved, ~0.3% of a week per tick); END.md last act + tab cleanup; outcomes before output (analytics pass every 4th tick); weekly Dream (session fan-out on Haiku, verify memory, methodology) + retro (corrections per 100 msgs, preamble tokens); entropy down; human attention is the bottleneck (max 5 waiting, one morning digest). Start in one afternoon: program + ledger + cron. Retired: evolve log, separate mirror, long single sessions, plans written once, pings per event"
+index_line: "LIVING page, rewritten in place (review by expires): THE single instruction for building an agent harness + workflow, superseding scattered pages. 10 blocks in order: program files + one CLAUDE.md layer; sensors + Stop gate (11/24 planted defects); registry topic=ball+next, self-closing items (--next required, 21-day nudge, 45-day drop); one memory layer any harness plugs into (Rinat: rent the harness, own the memory); every multi-attempt task a loop (metric, fixed evaluator, ledger, keep/revert, Karpathy); autonomous run in fresh sessions (precheck, 45-min goal ticks, ideas.jsonl self-improvement; hourly in the trial, daily since 22 Dec; first 22 ticks: 55 attempts, 47 improved, ~0.3% of a week per tick); END.md last act + tab cleanup; outcomes before output (one analytics pass a day); nightly Dream (session fan-out on Haiku; Sunday full pass: memory, methodology) + weekly retro (corrections per 100 msgs, preamble tokens); entropy down; human attention is the bottleneck (max 5 waiting, one morning digest). Start in one afternoon: program + ledger + cron. Retired: evolve log, separate mirror, long single sessions, plans written once, pings per event"
 learned_from: "every-task-is-a-loop, rent-the-harness-own-the-memory, self-improving-harness, run-24h ledger 10-11 Dec 2026"
 cover: https://rustman.org/covers/agent-practices-now.webp
 ---
@@ -42,7 +42,7 @@ flowchart LR
     R[("📋 Registry<br/>ball + next")]:::store
     M[("🧠 Memory<br/>capture · search")]:::store
     I["💡 ideas.jsonl<br/>one program edit"]
-    D(["🌙 Weekly Dream"])
+    D(["🌙 Nightly Dream"])
     H(["☕ Morning digest"]):::human
     P --> T
     T --> L & R & M
@@ -144,9 +144,9 @@ feedback loop (a loss built from installs, retention and failures; every change 
 date) is the reference implementation. A batch of test-gated tasks can go to [[project-swarm]], whose
 gate, not the worker, decides what merges.
 
-### 6. The hourly run: fresh sessions, one goal per tick
+### 6. The autonomous run: fresh sessions, one goal per tick
 
-**What:** a scheduler starts a fresh session every hour on one program (`run.md`); the session reads
+**What:** a scheduler starts a fresh session on a fixed schedule on one program (`run.md`); the session reads
 the queue and the ledger tail, works up to 45 minutes toward one goal (one kept attempt that moved the
 item's number), writes the ledger, and touches a `.tick-done` marker.  Two lanes alternate (product, then harness) so no lane starves.
 
@@ -154,7 +154,7 @@ item's number), writes the ledger, and touches a `.tick-done` marker.  Two lanes
 next tick puts that change to an outside critic (another model family, reading the repo) and commits it only on its go, recording `applied` with the sha.
 Never through this route: the precheck, the budget cap, an item's evaluator, past ledger lines.
 
-**Guards in the precheck:** an end time, a weekly usage cap (skip at 60%), and "previous tick has not
+**Guards in the precheck:** an end time, a weekly usage cap, and "previous tick has not
 finished" (no `.tick-done` since the last go).
 
 **Start:** `run.md`, `ledger.jsonl`, and a cron or Orca automation with the precheck.
@@ -163,35 +163,37 @@ finished" (no `.tick-done` since the last go).
 10-11 Dec 2026: 22 ticks, 55 attempts, 47 improved their number, 52 kept, 29 program ideas, about
 0.3% of a weekly subscription per tick.
 
-**How I do it:** an Orca automation every 2 hours (`harness/automations/run.md`, precheck `run-precheck`)
-on the Mac, after a 24-hour trial; any other recurring loop is made by one command, `new-loop <name>`,
-which writes its brief (goal, metric, evaluator, scope, stop) on the same program; a long parallel task gets its own Orca worktree. Before this the
-always-on box ran ticks with `claude -p --resume` ([[agent-harness-and-always-on-gnome]]); it still
-hosts the research queue. Codex is the backup runtime, reached through swarm on the same
-subscription.
+**How I do it:** an Orca automation on the Mac (`harness/automations/run.md`, precheck `run-precheck`):
+hourly in the 24-hour trial, then every 2 hours, and once a day at 12:05 since 22 Dec 2026. Any other recurring loop is made by one command, `new-loop <name>`,
+which writes its brief (goal, metric, evaluator, scope, stop) on the same program; a long parallel task gets its own Orca worktree. A small always-on
+container at home still runs a research queue and public watchers beside it
+([[agent-harness-and-always-on-gnome]]). Codex (GPT-6.3 Astra, a separate subscription) has been the default worker for whole
+tasks since 22 Dec 2026, see [[agent-stack-now]].
 
 ### 7. Last act: END.md, and closing the tabs
 
 **What:** every scheduled job ends the same way: each thing that waits on the human becomes a registry
-item with `ball=human` and his one action; one line goes to `runs/automations/<job>.jsonl`
+item with `ball=human` and his one action; one line goes to `runs/<job>/ledger.jsonl`
 (`blocked`, `found`, `changed`), even when nothing happened. A cleanup closes the tabs of finished
-runs (keep the newest 4 of the hourly run, 1 of other jobs), saving each tab's last screen first as a
+runs (keep the newest 2 of an autonomous run, 1 of other jobs), saving each tab's last screen first as a
 fallback for a run that died before its last act.
 
 **Start:** one `END.md` file and one sentence appended to every job's prompt pointing at it.
 
-Questions he must answer go last, as a short multiple-choice form in the session; the bot message is the backup.
+A scheduled run never asks a question in its own tab, where nobody is and the run blocks. Each decision
+becomes a card (director flag plus a bot message), and the orchestrator chat asks the queued cards as one
+short form when he is there.
 
 **Works when:** nothing the human needs lives only on a screen, and he never clears tabs by hand.
 
-**How I do it:** `harness/automations/END.md`, pointed at by all 13 Orca automations; `run-tidy`
-(called from the precheck every hour) closes finished tabs through the Orca CLI and copies each
+**How I do it:** `harness/automations/END.md`, pointed at by every enabled Orca automation; `run-tidy`
+(called from the loops' precheck before a tick) closes finished tabs through the Orca CLI and copies each
 tab's last 300 lines to `runs/closed-tabs/` first.
 
 ### 8. Outcomes before output
 
 **What:** code numbers (lines, seconds, stale counts) are proxies. A tick reads the product bets whose
-deadline passed before starting new work; every second tick is an analytics pass, started from a script that lists every
+deadline passed before starting new work; once a day the run makes an analytics pass, started from a script that lists every
 move over 20% and matched against a file of known traffic shapes (bots, a moved source) before any explanation: the last 24 hours
 against the same weekday a week ago, per product loss term, and a check that the run's own deploys
 show up in the events. A move over 20% with n of at least 20 becomes an item with its evidence.
@@ -205,20 +207,21 @@ dropped), plus store reports through `asc`; a daily analytics loop keeps the bet
 (`hypotheses.jsonl`, read in a session through solograph `hypotheses`), and the analytics-dig skill
 is the recipe the pass follows.
 
-### 9. Weekly Dream and weekly retro
+### 9. Nightly Dream and weekly retro
 
-**Dream** turns sessions into memory and checks what memory claims:
+**Dream** turns sessions into memory every night and, once a week, checks what memory claims:
 
-- *Pass 0, new insights:* one cheap-model subagent per interactive session since a cursor (at most 60).
+- *Pass 0, new insights (every night):* one cheap-model subagent per interactive session since a cursor (at most 60).
   Each returns only durable items with the session id and the person's exact words: decisions with
   reasons, corrections, project facts, failed approaches with why. An organizer drops what memory
   already holds; a contradiction keeps both sides marked `CONFLICT`. The cursor moves only when every
   session in the window was covered. Taken from Anthropic's dreaming cookbook (about $8 for 50 long
   sessions there).
-- *Pass 1, verify memory:* each note against its sources; certain fixes applied after a backup,
+- *Pass 1, verify memory (Sunday):* each note against its sources; certain fixes applied after a backup,
   merges and CLAUDE.md edits stay proposals.
-- *Pass 2, methodology:* a document practice contradicts gets `status: superseded` with "practice
-  now: ..."; this page, the other *-now pages and the course module on current practice are reconciled with the live programs.
+- *Pass 2, methodology (Sunday):* a document practice contradicts gets `status: superseded` with "practice
+  now: ...". The living pages and the course belong to a separate daily wiki loop; Dream only files an
+  item when a program changed.
 
 **Retro** measures the harness: corrections per 100 messages (ours fell 7.2 to 6.3), preamble tokens,
 the improve queue (it must not grow week over week), and one autoresearch experiment on the preamble
@@ -226,8 +229,8 @@ the improve queue (it must not grow week over week), and one autoresearch experi
 
 See [[agent-workflows-verify-dream-limits]], [[self-improving-harness]].
 
-**How I do it:** two Orca automations on Sunday, `dream.md` (18:00) and `retro.md` (19:00), each a program
-file; Dream runs the `solo:dream` workflow and writes `harness/mirror/dream-<date>.md`, the retro
+**How I do it:** two Orca automations, each a program file: `dream.md` daily at 05:00 (the full run on
+Sunday) and `retro.md` on Sunday at 19:00. Dream runs the `solo:dream` workflow and writes `harness/mirror/dream-<date>.md`, the retro
 measures with `harness/bin/preamble --quick` and drains `solo improve`. A personal weekly mirror,
 separate from both, carries energy and rhythm.
 
@@ -277,6 +280,9 @@ Dates are commits or the "Replaced" rows of the other `*-now` pages.
 | 2026-12-10 | plans written once as documents | a registry topic that closes itself (`--next` required, 21-day nudge, 45-day drop) | items opened and never closed: 982 open, median 40 days |
 | 2026-12-10 | one 25-minute attempt per tick | 45-minute ticks with a goal that a number moves | ticks ended early without moving anything |
 | 2026-12-10 | a ping per event, results only on the agent's screen | END.md (registry + one jsonl line), one morning digest, at most 5 items waiting | the human had become the queue; closed tabs lost findings |
+| 2026-12-22 | the autonomous run every 2 hours | once a day, with the analytics pass on that tick | schedule change in `run.md` |
+| 2026-12-22 | Dream once a week, Sunday 18:00 | nightly at 05:00, the full run on Sunday | owner's call: dream at night, start the day fresh |
+| 2026-12-20 | a scheduled run asks its questions as a form in its own tab | a card; the orchestrator chat asks the queued cards | nobody is at that tab, so the run blocked and was marked failed |
 | 2026-12-11 | wiki pages that restated the harness rules | this page; deep pages keep the measurements | readers met two versions |
 
 ## Official docs this is built on
@@ -294,8 +300,8 @@ Dates are commits or the "Replaced" rows of the other `*-now` pages.
 
 ## How this page is kept
 
-- Weekly, Dream's methodology pass reconciles this page with the live programs and the week's ledger
-  and retro numbers: drift fixed, numbers updated, a dropped practice moved to "Evolution".
+- A daily wiki loop reconciles this page with the live programs: drift fixed, numbers updated, a
+  dropped practice moved to "Evolution". Dream files an item for it when a program changed.
 - A program change that changes the method updates this page in the same commit.
 - `expires` is checked by `scripts/wiki_expiry.py --check`; red means rewrite in place, then move
   `updated` and `expires`.
@@ -306,5 +312,5 @@ The method was assembled over November-December 2026 from two months of measured
 ([[every-task-is-a-loop]]), six months of Rinat Abdullin's channel ([[rent-the-harness-own-the-memory]]),
 a self-improving-harness paper mapped onto our loops ([[self-improving-harness]]), and the first
 24-hour autonomous run (10-11 Dec 2026: 21 of 23 hourly ticks moved their number, 56 of 60 attempts kept,
-~0.33% of a laptop week per tick, so the permanent loop runs every 2 hours). How the pieces are wired in our own stack:
+~0.33% of a laptop week per tick, so the permanent loop started at every 2 hours). How the pieces are wired in our own stack:
 [[agent-stack]].

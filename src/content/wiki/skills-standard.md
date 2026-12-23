@@ -165,7 +165,7 @@ From a month of sessions with developers and analysts writing their first skills
 - [[ruflo-orchestration]] — skills + plugins + MCP combined into a swarm OS
 - [[project-solo-factory]] — concrete example of a 76 skill startup pipeline
 - [[hermes-agent]] — skills as runtime artifacts (auto-generated, not just hand-written)
-- [[agent-patterns-stream2]] — skills lazy-load vs MCPs eager-load — why this matters for context budget
+- [[agent-patterns-stream2]]: how skills and MCP tools load now (both deferred; skill descriptions are budgeted and dropped on overflow)
 - [[design-md-spec]] — sibling convention: DESIGN.md for visual identity, AGENTS.md for repo-local agent instructions
 - [[agent-native-builder]] — Builder.io ships SKILL.md skills (Claude Code / Cursor / Copilot) alongside its runtime — frameworks now bundle a thin skill layer to hook into whatever harness you already run
 

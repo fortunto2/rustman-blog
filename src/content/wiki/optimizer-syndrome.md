@@ -8,7 +8,7 @@ tags: [decision-making, psychology, satisficing, happiness]
 publish: true
 source_path: "0-principles/stream-framework.md"
 sources: [stream-framework-summary]
-links: [decision-framework-5-steps, ikigai-micro-joys]
+links: [principles-card, ikigai-micro-joys]
 index_line: "Maximizers are less happy (Schwartz). Satisfice for low-stakes. Set limits upfront"
 cover: https://rustman.org/covers/optimizer-syndrome.webp
 ---
@@ -23,4 +23,4 @@ For an optimizer-entrepreneur, this is a trap: the same skill that helps optimiz
 3. Irreversibility reduces doubt — burn bridges deliberately
 4. Ban upward comparison after making a decision
 
-Links to [[decision-framework-5-steps]] — the framework is structured satisficing: completed 5 steps → decided → move on. Links to [[ikigai-micro-joys]] — searching for the "perfect ikigai" = optimizer syndrome in action.
+Links to [[principles-card]]: it is structured satisficing, four lines and then decide. Links to [[ikigai-micro-joys]] — searching for the "perfect ikigai" = optimizer syndrome in action.

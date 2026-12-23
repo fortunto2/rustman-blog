@@ -1,12 +1,14 @@
 ---
 type: concept
 title: "MCP Events: letting a server tell the agent that something happened"
-description: "What the MCP Events extension (SEP-3415) defines, which clients speak it, and why for us it is a design shape to copy now, not a feature Claude Code can use yet."
+description: "What the MCP Events extension (SEP-3415) defines, which clients speak it, and why Claude Code's beta support reaches an open terminal session but not a scheduled headless job."
 created: 2026-11-21
+updated: 2026-12-24
+expires: 2027-03-24
 tags: [mcp, events, polling, webhooks, channels, harness, claude-code, gnome]
 publish: true
 learned_from: "https://github.com/modelcontextprotocol/ext-events (specification/beta/events/events.mdx, merged 20 Nov 2026), SEP-3415, anthropics/claude-code#101434, the tg-jobs.sh loop read on 21 Nov 2026"
-index_line: "MCP Events ext (io.modelcontextprotocol/events, SEP-3415, Beta since 20 Nov 2026, needs protocol rev 2026-07-28): server lists event types (events/list: name, inputSchema, payloadSchema, delivery[]), client subscribes; occurrence {eventId, name, timestamp, data, cursor}; 3 modes per event type: poll (events/poll, cursor + nextPollMs, SDK calls LLM only when events[] non-empty), push (events/stream, SSE/stdout), webhook (events/subscribe, client-supplied whsec_ secret, TTL refresh, Standard Webhooks, retries, 410 = stop). At-least-once with durable cursor, dedupe by eventId. Claude Code 2.1.330: no client support, open request #101434 (routines from connector events); ChatGPT webhook mode since 2026-09-29; Mastra, opencode, lobehub have clients. For us: the tick (30-min empty cron turns, 288 calwatch + 288 ask polls/day) is the target; today build it as a channel with event-shaped payloads"
+index_line: "MCP Events ext (io.modelcontextprotocol/events, SEP-3415, Beta since 20 Nov 2026, needs protocol rev 2026-07-28): server lists event types (events/list: name, inputSchema, payloadSchema, delivery[]), client subscribes; occurrence {eventId, name, timestamp, data, cursor}; 3 modes per event type: poll (events/poll, cursor + nextPollMs, SDK calls LLM only when events[] non-empty), push (events/stream, SSE/stdout), webhook (events/subscribe, client-supplied whsec_ secret, TTL refresh, Standard Webhooks, retries, 410 = stop). At-least-once with durable cursor, dedupe by eventId. Claude Code v2.1.345+: public beta (checked 24 Dec 2026) behind CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1, Pro/Max/Ultra sign-in, local interactive terminal only, Code Mode off, server on 2026-07-28; headless claude -p gets none; #101434 (routine triggers) closed NOT_PLANNED 7 Dec; ChatGPT webhook mode since 2026-09-29; Mastra, opencode, lobehub have clients. For us: the tick (30-min empty cron turns, 288 calwatch + 288 ask polls/day) is the target; cron jobs still need a poll or a channel (a channel server must stay on the pre-2026-07-28 handshake)"
 cover: https://rustman.org/covers/mcp-events.webp
 ---
 
@@ -40,7 +42,7 @@ How it differs from what Claude Code has today:
 
 The point is not a new transport. A channel is a text message with no schema, no replay and no dedupe, and it works only while a session is open. Events is a typed, resumable subscription that survives a client that was off.
 
-Does Claude Code speak it? **No evidence that it does.** Claude Code 2.1.330 (this Mac) has no `events/*` handling that I could find; the changelog and docs say nothing, and the open request [anthropics/claude-code#101434](https://github.com/anthropics/claude-code/issues/101434) asks for it, webhook mode first, as a routine trigger ("ChatGPT has supported MCP Events (webhook mode) since 2026-09-29"). Clients that do implement it, found by code search: Mastra, opencode, lobehub; the reference Python SDK lists it as "not yet implemented" in its examples. Treat support as absent until the changelog says otherwise.
+Does Claude Code speak it? **Yes, in public beta, checked 24 Dec 2026** ([docs](https://code.claude.com/docs/en/mcp); not tried live here). It needs v2.1.345 or later, `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`, a claude.ai Pro, Max or Ultra sign-in, a local interactive terminal session with Code Mode off, no LLM gateway, and a server you add yourself on revision 2026-07-28 (claude.ai connectors are not supported). A subscription ends with the session or `/clear`, and Claude stops after 20 responses without a message from you. So a headless `claude -p` job from cron still gets no events. The request to start cloud routines from them, [anthropics/claude-code#101434](https://github.com/anthropics/claude-code/issues/101434), was closed on 7 Dec 2026 as not planned (inactivity). Other clients found by code search on 21 Nov: Mastra, opencode, lobehub; ChatGPT has had webhook mode since 2026-09-29.
 
 ## Where it fits for us
 
@@ -77,20 +79,20 @@ What polls on a timer in our stack (read from `control-bot/bin/tg-jobs.sh`, `har
 
 Ranked candidates:
 
-1. **The orchestrator tick.** Replaces a 30-minute model turn that mostly finds nothing with subscriptions: "a job in tg-jobs.log went BAD" and "a calendar event starts in under an hour". Saves the empty turns (the only recurring token cost in the list that buys nothing) and cuts latency from up to 30 min to the poll interval. Blocker: the client. Claude Code does not run an events loop, so nothing would wake the session. **Do now instead:** a small channel server that polls the log and the calendar itself and emits a message only on change, with `eventId` and a cursor in the payload. It works today, and moving to real Events later changes who owns the loop, not the payload.
-2. **Gnome job completion.** The gnome MCP (research queue, status, inbox) is a natural event source: `research.done {topic, path}` instead of a session tailing status. Replaces polling `gnome_status`. Saves the wait-and-check turns on the Mac side; a long research run is hours. Blocker: same client gap, plus the server must be on the 2026-07-28 revision.
+1. **The orchestrator tick.** Replaces a 30-minute model turn that mostly finds nothing with subscriptions: "a job in tg-jobs.log went BAD" and "a calendar event starts in under an hour". Saves the empty turns (the only recurring token cost in the list that buys nothing) and cuts latency from up to 30 min to the poll interval. An interactive terminal session can now subscribe (beta), if the log and calendar sit behind an events server of our own. The alternative is a small channel server that polls them and emits only on change, with `eventId` and a cursor; on the current client runtime it must stay on the older handshake (`MCP_PROTOCOL_NEGOTIATION=legacy`), because a channel server that negotiates 2026-07-28 is not registered.
+2. **Gnome job completion.** The gnome MCP (research queue, status, inbox) is a natural event source: `research.done {topic, path}` instead of a session tailing status. Replaces polling `gnome_status`. Saves the wait-and-check turns on the Mac side; a long research run is hours. Blocker: the server must be on the 2026-07-28 revision, and only an open terminal session would hear it.
 3. **agent-inbox (GitHub issues).** Replaces the 5-minute `ask` poll (288 runs a day, no model cost, up to 5 min of latency) with a GitHub webhook into the trip-watchdog Worker that already queues his bot messages. Be blunt: this needs no MCP Events. GitHub already speaks webhooks and we already have the receiver; the extension adds nothing until the consumer is an MCP client. Do it as plain webhooks if 5 minutes ever hurts.
-4. **Routines on connector events (#101434).** The case where Events pays off for us without owning a machine: a cloud routine that wakes on an event from a connector instead of an hourly schedule. Blocker: not built, and not ours to build. Watch the issue.
+4. **Routines on connector events (#101434).** The case where Events pays off for us without owning a machine: a cloud routine that wakes on an event from a connector instead of an hourly schedule. Blocker: not built, and the request is closed.
 
 Not candidates: calwatch (no model cost, and Google Calendar would need an event-emitting MCP server first; push channels from Google need a public URL with renewal, more moving parts than a 5-minute poll that costs nothing), solograph (a read-only index, nothing happens that a session needs to hear about), the Telegram bridge (already a push channel).
 
-Answer in one line: **not yet.** The client support is missing, so no job should wait for it. Copy the shape (typed occurrence, stable `eventId`, a cursor that survives restart, "empty means silent") into channels we write now, and revisit when #101434 closes or the Claude Code changelog mentions `events/poll`.
+Answer in one line: **for an open terminal session, try it; for scheduled jobs, not yet.** Either way keep the shape: a typed occurrence, a stable `eventId`, a cursor that survives restart, "empty means silent".
 
 ## Exceptions
 
 - A webhook subscription is soft state with a TTL: a Mac that sleeps misses the refresh and the subscription lapses, which is why the spec leans on cursor replay. Emit-only event types lose events across a server restart.
 - Out-of-order and duplicate events are expected; an agent that needs the truth reads state with a tool, not the payload.
-- The spec is Beta and says breaking changes are rare, not never. Everything above about client support is a snapshot of 21 Nov 2026.
+- The spec is Beta and says breaking changes are rare, not never. Claude Code support above is a snapshot of 24 Dec 2026, the job table one of 21 Nov 2026.
 
 ## Numbers
 

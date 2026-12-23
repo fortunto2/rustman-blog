@@ -56,7 +56,7 @@ The engineering claims are more valuable than the branding. Five mechanics worth
 
 3. **Goal ancestry carried on every task.** Tasks hold company → project → goal → parent links, so an agent always sees the *why*, not just a title. Our skills pass artifacts forward but never the chain of intent — this is a concrete upgrade to [[project-solo-factory|the pipeline]].
 
-4. **DB-backed heartbeat queue with coalescing**, plus persistent agent state across heartbeats and automatic recovery of orphaned runs. Compare with the [[background-jobs-ladder|cron→Workers→Prefect ladder]]: this is rung two done properly, and it beats a pile of systemd timers.
+4. **DB-backed heartbeat queue with coalescing**, plus persistent agent state across heartbeats and automatic recovery of orphaned runs. Compare with the [[infra-two-tools|cron→Workers→Prefect ladder]]: this is rung two done properly, and it beats a pile of systemd timers.
 
 5. **Portable company templates.** Export/import orgs, agents, and skills with **secret scrubbing and collision handling** — the same idea as our stack templates, but for an entire org definition. Also: config changes are revisioned and bad ones roll back.
 
@@ -75,7 +75,7 @@ The honest read: a real architectural trend (org-level orchestration is genuinel
 Two things, neither of which is "fire yourself":
 
 - **Multi-company isolation on one deployment** — every entity is company-scoped with separate data and audit trails. That's a [[portfolio-approach|portfolio of small bets]] with one control plane, which maps directly onto how we run several projects at once.
-- **Cost as a first-class primitive.** Budgets, throttling, and cost events per agent turn "how much did this experiment burn?" into a number on a dashboard instead of a surprise invoice — relevant to [[kill-iterate-scale|kill/iterate/scale thresholds]], which need per-project cost to be decidable.
+- **Cost as a first-class primitive.** Budgets, throttling, and cost events per agent turn "how much did this experiment burn?" into a number on a dashboard instead of a surprise invoice — relevant to [[startup-validation|kill/iterate/scale thresholds]], which need per-project cost to be decidable.
 
 Install is a single command (`npx paperclipai onboard --yes`, Node 20+, pnpm 9.15+), self-host only, no account required, two deployment modes (trusted local or authenticated). A "Clipmart" template marketplace — content agencies, trading desks, dev shops — is announced but not shipped.
 
@@ -87,6 +87,5 @@ Install is a single command (`npx paperclipai onboard --yes`, Node 20+, pnpm 9.1
 - [[conductor-parallel-agents]] — the layer below: many agents in worktrees, no org
 - [[company-brain]] — the opposite bet: no org chart for agents, one shared memory in the middle and humans at the edge
 - [[project-solo-factory]] — our pipeline: skills as the unit, not roles
-- [[background-jobs-ladder]] — heartbeats vs the scheduling ladder
-- [[agent-self-discipline]] — limits and drift, the manual version of budget enforcement
+- [[agent-practices-now]] — limits and drift, the manual version of budget enforcement
 - [[harness-engineering-summary]] — approval gates and audit as harness, not prompt

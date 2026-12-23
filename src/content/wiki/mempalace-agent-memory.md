@@ -1,18 +1,19 @@
 ---
 type: concept
 title: "MemPalace — spatial memory architecture for AI agents"
-description: "Open-source local-first memory system: 96.6% on LongMemEval, palace metaphor (wings/rooms/halls), ChromaDB + SQLite knowledge graph, 19 MCP tools."
+description: "Open-source local-first memory system: 96.6% retrieval recall@5 on LongMemEval, palace metaphor (wings/rooms/halls), ChromaDB + SQLite knowledge graph, 19 MCP tools."
 created: 2026-04-09
+updated: 2026-12-24
 tags: [memory, agents, tools, mcp, rag, open-source]
 publish: true
 source_url: "https://github.com/MemPalace/mempalace"
-index_line: "MemPalace: spatial memory for AI agents (wings/rooms/halls), 96.6% LongMemEval, ChromaDB + knowledge graph, 19 MCP tools"
+index_line: "MemPalace: spatial memory for AI agents (wings/rooms/halls), ChromaDB + SQLite knowledge graph, 19 MCP tools (Apr 2026). 96.6% is LongMemEval retrieval recall@5, not QA accuracy; its +34% palace boost was retracted 7 Apr 2026 (ordinary metadata filtering)"
 cover: https://rustman.org/covers/mempalace-agent-memory.webp
 ---
 
 # MemPalace — Spatial Memory for AI Agents
 
-Open-source, local-first AI memory system that scored 96.6% on LongMemEval benchmarks. No cloud, no subscriptions, MIT license. 27K+ GitHub stars as of April 2026.
+Open-source, local-first AI memory system that reports 96.6% retrieval recall@5 on LongMemEval. No cloud, no subscriptions, MIT license. 27K+ GitHub stars as of April 2026.
 
 ## The Problem
 
@@ -29,7 +30,7 @@ Memory organized via spatial metaphor — intuitive and structurally filterable:
 - **Drawers** — verbatim source files
 - **Tunnels** — cross-wing connections for shared topics
 
-This structure enables progressive filtering: searching all closets gives 60.9% recall, narrowing to wing+room jumps to 94.8%.
+Wing and room are metadata filters on the vector store, useful and standard.
 
 ## Layered Context Loading
 
@@ -48,11 +49,16 @@ Temporal entity-relationship triples in SQLite. Supports historical queries, inv
 
 ## Specialist Agents
 
-Each agent gets its own wing + diary. Domain-specific memory without cross-contamination. The diary pattern (`mempalace_diary_write`) captures decision rationale — exactly what [[context-graphs-summary]] calls "decision traces."
+Each agent gets its own wing + diary. Domain-specific memory without cross-contamination. The diary pattern (`mempalace_diary_write`) captures decision rationale — exactly what [[decision-traces-compound|context graphs]] calls "decision traces."
 
-## Evaluation: 96.6% on LongMemEval
+## Evaluation: what 96.6% on LongMemEval means
 
-Tested on 22,000+ memories. Key insight: structural filtering (wing → hall → room) is more important than embedding quality. Raw verbatim storage beats compressed formats (AAAK dialect scored only 84.2%).
+96.6% is retrieval recall@5 in raw mode (500 questions, no LLM calls), not answer accuracy. The project's own [history file](https://github.com/MemPalace/mempalace/blob/main/docs/HISTORY.md) records the corrections:
+
+- **7 April 2026:** the "+34% palace boost" was retracted. It compared unfiltered search with wing and room metadata filtering. The 60.9% to 94.8% recall figures this page used to quote are that same comparison.
+- **14 April 2026:** the remaining uses of the 34% claim were removed, and so were competitor tables that mixed retrieval recall with QA accuracy.
+
+An independent analysis ([arXiv 2604.21284](https://arxiv.org/abs/2604.21284), April 2026) attributes the score mainly to verbatim storage plus ChromaDB's default embedding model (all-MiniLM-L6-v2), not to the palace hierarchy. The compressed AAAK dialect scored 84.2% against raw mode's 96.6%.
 
 ## Integration
 
@@ -76,7 +82,7 @@ Not a replacement — a complementary architecture. Our tools focus on code inte
 
 ## Key Takeaways
 
-1. **Structure beats embeddings** — spatial hierarchy (wing/room/hall) improves recall by 34% over flat vector search
+1. **The palace is metadata filtering**: the headline score comes from verbatim text and the embedding model, not from wings and rooms
 2. **Verbatim > compression** — raw storage outperforms lossy encoding (96.6% vs 84.2%)
 3. **Progressive loading** — L0→L3 layers prevent context pollution, same principle as [[context-engineering]]
 4. **Temporal validity** — knowledge graph with `valid_from`/`ended` implements [[decision-traces-compound]] half-life naturally
@@ -85,8 +91,7 @@ Not a replacement — a complementary architecture. Our tools focus on code inte
 ## Links
 
 - [GitHub: milla-jovovich/mempalace](https://github.com/MemPalace/mempalace) — MIT, 27K+ stars
-- [[context-graphs-summary]] — the theory behind agent trajectories
 - [[decision-traces-compound]] — why capturing decision rationale compounds
 - [[context-engineering]] — progressive disclosure and context budgeting
-- [[rag-patterns]] — 7 RAG approaches, MemPalace adds spatial filtering as 8th pattern
+- [[rag-patterns]] — 7 RAG approaches
 - [[codegraph-guide]] — our complementary code intelligence layer

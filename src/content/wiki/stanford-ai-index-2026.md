@@ -69,4 +69,4 @@ $285.9B flowing into AI means more tools, cheaper inference, more competition am
 
 The talent drain (-89%) and PhD-to-academia shift means less competition from big labs hiring everyone. More researchers publishing, more open models. Good for [[portfolio-approach|small bets strategy]].
 
-53% adoption in 3 years means the market exists. The question is which niche. [[seed-niche-scoring]] helps pick.
+53% adoption in 3 years means the market exists. The question is which niche. [[startup-validation|S.E.E.D. scoring]] helps pick.

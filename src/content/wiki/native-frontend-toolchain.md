@@ -50,7 +50,7 @@ The toolchain split is instructive. Microsoft chose **Go** for TSGO because it's
 port of the existing `tsc` codebase (structural sharing, GC semantics that match TS's graph).
 The lint/bundle layer — **oxc/Oxlint**, **Rspack/Rsbuild**, Biome — is **Rust**. Given a real
 choice between equivalent native tools, prefer **Rust over Go** (our house rule, consistent with
-the Rust-heavy stack — see [[awesome-rust]]). The oxc project is even building a Rust React
+the Rust-heavy stack — see [awesome-rust](https://github.com/rust-unofficial/awesome-rust)). The oxc project is even building a Rust React
 Compiler to replace the Babel plugin, so the whole velocity stack trends Rust.
 
 Caveat on maturity (as of mid-2026): **Oxlint** and **Rsbuild** are production-ready; **TSGO**
@@ -70,5 +70,5 @@ project with an OpenAPI backend, **codegen the client** instead of hand-writing 
 - [[fff-agent-file-search]] — same "infrastructure > models" thesis, applied to agent retrieval
 - [[schema-guided-reasoning]] — codegen-from-schema is the frontend face of schema-first
 - [[cli-first-testing]] — "compilation as integration test" is the cheapest CLI-first gate
-- [[awesome-rust]] — the Rust-over-Go preference and where to find native tool alternatives
+- [awesome-rust](https://github.com/rust-unofficial/awesome-rust) — the Rust-over-Go preference and where to find native tool alternatives
 - [[harness-engineering-summary]] — the meta-loop: a slow tool is a harness defect, fix the tool

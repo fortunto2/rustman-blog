@@ -3,11 +3,11 @@ type: catalog
 title: "Local models I use now: one current pick per job"
 description: "The models that run on my Mac or phone today, one pick per job, rewritten in place when a better one replaces it; dated benchmark notes link here when they expire."
 created: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-24
 expires: 2027-03-06
 tags: [local-llm, on-device, models, mac, catalog]
 publish: true
-index_line: "LIVING page, rewritten in place (review by expires): current local model per job. TTS VoxCPM2 4-bit; STT mlx-whisper large-v3, GigaAM v3 (RU), Parakeet v3; denoise DeepFilterNet 3; stems Demucs; beats Beat This! (Core ML w8); tool picking Needle 45M / Apple FM; local LLM: none in daily use, candidate Qwen4 35B A3B on a 64 GB Mac mini. Laptop M5 32 GB: no model >10 GB"
+index_line: "LIVING page, rewritten in place (review by expires): current local model per job. TTS VoxCPM2 4-bit; STT mlx-whisper large-v3, GigaAM v3 (RU), Parakeet v3; denoise DeepFilterNet 3; stems Demucs; beats: Rust DSP in the app (Beat This! Core ML is a candidate, only a benchmark reads it); tool picking Apple FM (Needle never run here); local LLM: none in daily use, candidate Qwen4 35B A3B on a 64 GB Mac mini. Laptop M5 32 GB: no model >10 GB"
 cover: https://rustman.org/covers/local-models-now.webp
 ---
 
@@ -32,9 +32,8 @@ to Kaggle.
 | Live speech to text | GigaAM v3 int8 (Russian), Parakeet v3 (other languages) | Mac CPU | [[local-voice-agent-mac]] |
 | Denoise | DeepFilterNet 3 | Mac | [[local-voice-agent-mac]] |
 | Stems (strip music, keep voice) | Demucs | Mac (mps) | [[creative-video-sound]] |
-| Beats and downbeats | Beat This! (Core ML w8, 20 MB) | iPhone CPU | [[on-device-beat-tracking-downbeats]] |
+| Beats and downbeats | DSP detector in Rust (downbeats weak: F 0.080) | iPhone, Mac | [[on-device-beat-tracking-downbeats]] |
 | On-device text, structured output | Apple Foundation Models | iPhone, Mac | [[apple-on-device-ai]] |
-| Tool picking only | Needle 45M (14 MB) | anywhere | [[needle-tiny-tool-model]] |
 | General local LLM | none in daily use | | candidate below |
 
 ## Candidates (not adopted yet)
@@ -42,6 +41,8 @@ to Kaggle.
 | Job | Model | Why not yet | Notes |
 |---|---|---|---|
 | On-device image understanding (scene captions, OCR, signs) | VisionPsy2-850M (Tether QVAC, Apache 2.0, fine-tune of Qwen3.5-0.8B; GGUF to 4-bit, 490M variant) | Not run on our photos. The "beats models 5x larger" claim is an in-house eval with an LLM judge, and it ties Qwen3.5-2B (69.30 vs 69.25), losing on reasoning and perception | Vendor: iPhone 17 first token 0.22 s, 98 tok/s, ~1.2 GB RAM. huggingface.co/qvac/VisionPsy2-850M |
+| Beats and downbeats | Beat This! (Core ML w8, 20 MB; downbeat F 0.857) | Converted and timed on an iPhone, but the montage does not use it yet (checked 24.12.2026) | [[on-device-beat-tracking-downbeats]] |
+| Tool picking only | Needle 45M (14 MB) | Never run on my hardware; the numbers are the vendor's | [[needle-tiny-tool-model]] |
 | Local LLM for agents and private reading | Qwen4 35B A3B (Magnitude or llama.cpp) | Mac mini 64 GB not bought; laptop has no room | [[local-moe-ssd-offload]] |
 
 ## Replaced or rejected

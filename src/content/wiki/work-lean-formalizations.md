@@ -6,15 +6,16 @@ created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
 github: fortunto2/romanoff-profile-lean
-index_line: "9 Romanoff and 16 general-base statements. Palomar pending for both. Stronger decimals outside Lean."
+index_line: "9 Romanoff and 16 general-base statements. Palomar registered 18 Dec: -000102 and -000185. Stronger decimals outside Lean. G. Du: conditional Lean lower bound 0.10834 (21 Dec)."
 cover_number: "0.4925"
 cover_label: "Lean upper bound"
 cover: https://rustman.org/covers/work-lean-formalizations.webp
+updated: 2026-12-24
 ---
 
 # Which Romanoff bounds does Lean prove?
 
-Lean can check a theorem about a calculation without running the largest instance of that calculation. This distinction matters for [[work-romanoff-c45]]. The bound **0.4925** has a kernel-checked proof. The stronger **0.48926165** depends on a separate numerical certificate.
+Lean can check a theorem about a calculation without running the largest instance of that calculation. This distinction matters for [[work-romanoff-c45]]. The bound **0.4925** has a kernel-checked proof. The stronger numerical bounds, such as our **0.4892527**, depend on separate certificates.
 
 ## Nine statements for base two
 
@@ -34,4 +35,6 @@ In either repository start with
 lake build
 ```
 
-In the general-base repository `lake env lean Audit.lean` lists the axioms. The comparison checks used Lean’s default kernel, nanoda and con-ron. These are software checks. Both submissions passed preflight on 15 December 2026 and both [[venue-palomar]] registrations remain pending as of 16 December. There is no registry approval to cite for either project.
+In the general-base repository `lake env lean Audit.lean` lists the axioms. The comparison checks used Lean’s default kernel, nanoda and con-ron. These are software checks. Both projects were registered on [[venue-palomar]] on 18 December 2026, with trust level “high”: PALOMAR-2026-12-18-000102 (base two) and PALOMAR-2026-12-18-000185 (other bases).
+
+On the lower side, G. Du registered a conditional Lean bound of 0.10834 on 21 December. It is weaker than the numerical lower bounds on Tao’s table.

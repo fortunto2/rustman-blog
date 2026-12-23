@@ -3,10 +3,10 @@ type: concept
 title: "Parallel coding-agent orchestrators — Conductor and the 2026 ecosystem"
 description: "Conductor, Superset, Emdash, Claude Squad, Parallel Code, ccswarm, Vibe Kanban, Agent Orchestrator: the category of tools that run many Claude Code / Codex / Gemini CLI agents in isolated git worktrees. Addy Osmani's 'conductors to orchestrators' frame: the shift from human dirigent to autonomous planner."
 created: 2026-04-22
-updated: 2026-11-12
+updated: 2026-12-24
 tags: [agents, orchestration, claude-code, codex, worktree, parallelism, melty-labs, superset, emdash]
 publish: true
-index_line: "Parallel coding-agent orchestrators: Conductor (Melty Labs YC S24), Superset (Apache-2.0, agent-agnostic), Emdash (MIT, YC W26, cross-platform + SSH), Claude Squad, Parallel Code, Composio Agent Orchestrator, ccswarm, Vibe Kanban. Addy Osmani's \"conductors to orchestrators\" frame: from human dirigent to autonomous planner"
+index_line: "Parallel coding-agent orchestrators (April 2026 survey): Conductor (Melty Labs YC S24), Superset, Emdash, Claude Squad, Parallel Code, Composio Agent Orchestrator, ccswarm, Vibe Kanban; Addy Osmani's conductors-to-orchestrators frame. Our pick since Nov 2026 is Orca (see agent-stack-now)"
 cover: https://rustman.org/covers/conductor-parallel-agents.webp
 ---
 
@@ -40,7 +40,7 @@ This is the same shift that Symphony (OpenAI) and GSD-2 bet on, framed as *teams
 
 - The [[claude-code-anatomy|98.4%-infrastructure thesis]] predicts this: if the model is 1.6% of the system, multiplying model instances costs almost nothing compared to the harness that contains them. The hard part is the containment (worktrees, diff review, merge), not the generation — exactly what Conductor productizes.
 - Dmitry Kovalenko flagged it in [[fff-agent-file-search|podcast #82]]: *"все ссутся по кондактору сейчас"*. A signal the idea is cresting beyond early adopters.
-- The gap vs our [[project-solo-factory|solo-factory]] flow: we chain skills sequentially for a single agent. Conductor chains **agents concurrently**. These compose: one Conductor lane could run `/research` → `/validate` → `/scaffold` while another lane builds a different project entirely. Worth trying for multi-project portfolio work ([[portfolio-approach]]).
+- The gap vs our [[project-solo-factory|solo-factory]] flow: we chain skills sequentially for a single agent. Conductor chains **agents concurrently**. These compose: one lane runs `/research` → `/validate` → `/scaffold` while another builds a different project ([[portfolio-approach]]). We do this in Orca ([[agent-stack-now]]).
 - Complement, not competitor, to [[project-rust-code]]'s local agent — Conductor is the orchestrator shell, the agents inside are still Claude Code / Codex.
 
 ## The tradeoff to watch
@@ -82,7 +82,7 @@ Today's products are mostly conductor-shaped (Conductor, Superset, Emdash — yo
 - **Want the agent to plan and fix CI itself (less human in the loop)** → Composio Agent Orchestrator.
 - **Team workflow with explicit cards** → Vibe Kanban.
 
-For our own setup: Superset looks the closest match — agent-agnostic (we run Claude Code + Codex + our own Rust agent), open-source, cross-platform. Worth a spike on one real project before committing.
+For our own setup the choice is made: parallel sessions run in [Orca](https://github.com/stablyai/orca) worktrees, not in any tool from this April table. The current pick and the rule for when to use a worktree at all: [[agent-stack-now]].
 
 ## See Also
 

@@ -29,7 +29,7 @@ Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Re
 - [[dev-principles-summary]] — SGR is a core section of dev principles
 - [[apple-on-device-ai]] — @Generable = native SGR in Swift
 - [[context-engineering]] — schemas ARE context: agent reads them first to understand domain
-- [[enterprise-rag-challenge]] — ERC winners validate SGR: structured outputs beat vector search
+- [[enterprise-rag-challenge]]: the winner used dense retrieval plus LLM reranking; #2 and #3 used no embeddings
 - [[tool-calling-four-layers]] — tool calling uses the same constrained decoding as SGR structured outputs
 
 **Practical:** use `/sgr` skill in solo-factory to design SGR pipelines. Rust: `sgr-agent` crate. Python: [sgr-agent-core](https://github.com/vamplabAI/sgr-agent-core).

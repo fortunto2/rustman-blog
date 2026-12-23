@@ -19,7 +19,7 @@ cover: https://rustman.org/covers/ai-music-licences-for-app-catalogues.webp
 **The rule:** a catalogue of tracks that your users pick for their own videos is, legally, a *music library*
 handed to third parties. Several vendors allow "commercial use" yet forbid exactly that. Before comparing
 price or quality, search the vendor's terms for **"music library"**, **"individual use"** and **"train"**.
-Part of [[music-ai]]; the first case was the Life2Film catalogue (see [[ace-music-v1]]).
+Part of [[music-ai]]; the first case was the Life2Film catalogue.
 
 | Source | Catalogue for app users | Conditions that bite |
 |---|---|---|

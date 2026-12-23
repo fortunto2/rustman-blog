@@ -3,9 +3,11 @@ type: concept
 title: "What I changed in my Claude Code setup after the Opus 5.5 and Sonnet 5.5 posts"
 description: "Anthropic's September 2026 claude.dev posts on effort, cost and evals, read against a real setup: effort dropped from xhigh to high, always-loaded rules cut from 37.7 KB to 16 KB, subagents moved to Sonnet 5.5."
 created: 2026-09-30
+updated: 2026-12-24
+expires: 2027-03-24
 tags: [claude-code, effort, cost, context-engineering, harness, evals]
 publish: true
-index_line: "Opus/Sonnet 5.5 field notes: effort is a verification dial, every CLAUDE.md line is resent per turn, rules 37.7→16 KB, build-eval/hillclimb"
+index_line: "Opus/Sonnet 5.5 field notes (Sep 2026; settings changed since, see the 24 Dec update: per-model entries decide, Opus 5.6 is at xhigh, Opus 5.5 and Sonnet 5.6 at medium, Haiku 5.5): effort is a verification dial, every CLAUDE.md line is resent per turn, rules 37.7→16 KB, build-eval/hillclimb"
 feed: true
 cover: https://rustman.org/covers/claude-5-5-effort-and-cost.webp
 ---
@@ -26,6 +28,8 @@ I had `effortLevel: "xhigh"` as my global default since the Opus 5 days. Two fac
 I went to `high` rather than their recommended medium. Most of my sessions end at a verification gate (a Stop hook that runs lint, types and tests, see [[harness-engineering-summary]]). The post itself puts "verification is important" at high. For sketches I drop to `/effort low`. The loop they describe matches mine: interview me for the spec, implement on low, review, verify on high.
 
 Their back-of-envelope rule is worth keeping. High adds roughly 20K thinking tokens to a task, about $0.40 on Opus 5.5, which is what a ten-turn retry costs. So high pays off when it saves one retry and is wasted when medium would have finished anyway.
+
+**Update, 24 Dec 2026.** The `high` above is gone. The global key now says `medium`, but Claude Code ignores that key in user settings for Opus 5.5 and later ([model config](https://code.claude.com/docs/en/model-config)), so the per-model entries decide: Opus 5.5 and Sonnet 5.6 at medium, Opus 5.6 at `xhigh`. My model setting is `opus`, which on the Anthropic API now means Opus 5.6, so a session with no override runs at the level this section argues against. Check `modelSettings`, not the top key. The Haiku override moved to Haiku 5.5 and subagents to Sonnet 5.6. Current picks: [[cloud-models-now]].
 
 ## Every line of CLAUDE.md is resent on every turn
 

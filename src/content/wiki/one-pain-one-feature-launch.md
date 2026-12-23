@@ -29,7 +29,7 @@ Connection to barbell: each product is a small bet (10% bucket). Limited downsid
 
 ## Connections
 
-- [[manifest-summary]] — origin: manifesto principle #5
+- [the manifesto](/wiki/manifest/) — origin: manifesto principle #5
 - [[antifragile-life-design]] — product as barbell bet: days of work vs potential business
-- [[decision-framework-5-steps]] — step 4 (risk/reward) evaluates the asymmetry of each launch
+- [[principles-card]]: the four questions before each launch
 - [[startup-validation]] — validation framework determines if the pain is worth one feature

@@ -3,6 +3,7 @@ type: project
 description: "TUI coding agent with structured agent loop, fuzzy search, tmux background tasks, skills, MCP support. Alternative to Claude Code in Rust."
 title: "rust-code — AI terminal coding agent in Rust"
 created: 2026-03-15
+updated: 2026-12-24
 tags: [project, open-source, rust, agents, tui, mcp]
 project_type: library
 publish: true
@@ -16,6 +17,8 @@ cover: https://rustman.org/covers/project-rust-code.webp
 # rust-code
 
 Terminal coding agent written in Rust. Ratatui TUI, SGR-driven agent loop with typed tool execution, fuzzy navigation, session persistence, MCP support, and autonomous BigHead mode.
+
+**Status (2026-12-24):** public and installable, but quiet: the last release is 0.6.6 and the last commit on GitHub is from 2026-08-22.
 
 ```bash
 brew install fortunto2/tap/rust-code     # Homebrew (macOS)

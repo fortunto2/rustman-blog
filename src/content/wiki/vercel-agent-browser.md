@@ -3,6 +3,7 @@ type: concept
 title: "Vercel agent-browser — CDP in Rust with accessibility refs for LLMs"
 description: "Vercel Labs' agent-browser (30k ★) is a native Rust CLI that rethinks browser-automation primitives for AI agents: accessibility-tree refs (@e1, @e2) instead of CSS selectors, content boundaries against prompt injection, batch mode, and a persistent daemon — no Node.js, no Playwright."
 created: 2026-04-22
+updated: 2026-12-24
 tags: [agents, browser-automation, cdp, rust, cli, vercel, accessibility, prompt-injection]
 publish: true
 index_line: "Vercel Labs' agent-browser (30k★): native Rust CLI + CDP. Accessibility-tree refs (@e1) instead of CSS, content boundaries against prompt injection, persistent daemon, batch mode. Browser automation rewritten for LLMs"
@@ -59,12 +60,12 @@ This is the same concern [[token-efficient-web-requests]] raises for web fetchin
 
 | Need | Tool |
 |------|------|
-| Persistent logged-in Chrome profile, personal agent | a real Chrome over CDP (Playwright + `connect_over_cdp`) |
+| Your own logged-in Chrome, personal agent | `chrome-devtools-mcp` on the real Chrome |
 | Ephemeral automation in an agent workflow, want ref-based UI interaction | **agent-browser** |
 | MCP integration into Claude Code / Cursor | Playwright MCP (still the path if you want MCP specifically) |
 | Cloud-native scaled browser fleet | Browserless / Browserbase / Kernel — agent-browser lists integrations |
 
-The clean split: `browser-automation-cdp` = "my Chrome on my Mac mini, logged into everything, agent reuses"; `agent-browser` = "the tool shape an LLM would design for itself if it could."
+The clean split: a real Chrome is "logged into everything, the agent reuses it"; `agent-browser` is "the tool shape an LLM would design for itself". Which one we run: [[agent-stack-now]].
 
 ## Why this pattern generalizes
 
@@ -79,7 +80,7 @@ The common thread: **the AI-native rewrite wins when the old tool was designed f
 
 ## See Also
 
-- A persistent logged-in Chrome driven over CDP with Playwright is the complement: same protocol, different use case
+- [[agent-stack-now]]: the browser tools we run today
 - [[agent-toolkit-landscape]] — where agent-browser sits (integration layer)
 - [[fff-agent-file-search]] — parallel rewrite at the file-search layer
 - [[design-md-spec]] — parallel rewrite at the design-system layer

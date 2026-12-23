@@ -3,13 +3,13 @@ type: concept
 title: "AI Apprentice: a voice agent that asks an expert why, built overnight at Hack-Nation"
 description: "Hack-Nation 7 (3-4 Oct 2026, ElevenLabs challenge): a voice apprentice that stores each expert rule as her words plus a machine check, and why its 23-of-23 eval, one scripted case with a model playing the expert, proves less than it looks."
 created: 2026-10-26
+updated: 2026-12-24
 event_date: 2026-10-03
 github: fortunto2/ai-apprentice
-demo_url: "https://ai-apprentice-nu.vercel.app"
 tags: [hackathon, voice, elevenlabs, screen-understanding, agents, guardrails, evals]
 publish: true
 learned_from: "~/startups/hackathons/hacknation-ai-apprentice (README.md, CLAUDE.md, docs/plan.md, docs/pitch.md, docs/demo-script.md, docs/challenge-01-elevenlabs.txt, app/eval/cases); https://github.com/fortunto2/ai-apprentice"
-index_line: "Post: Hack-Nation 7 (3-4 Oct 2026, Stanford hub Palo Alto, ElevenLabs challenge 01), AI Apprentice, ~18 h, team of 2, with a self-critique. Keep: each guardrail twice, expert's quote + `when → must` check → tutor stops the save, agent export stops a queue at an unknown supplier; pause gate in code (3 s idle, VAD, ≥40 s since last question, 3-5 per 10 min). Weak: eval 23/23 is one case (sabine-invoicing) with Gemini playing the expert; sandbox ERP posts structured state to the checker; PII masked in Gemini's output, so changed frames leave the browser first unless the on-screen mask is on. Capture: tab frame every 1.5 s, 64×36 gray diff ≥1.2% → Gemini returns events. Gemini free tier 20 req/model/key/day → 5 models × 2 keys, BYOK, labelled recorded fallback. Placement not recorded"
+index_line: "Post: Hack-Nation 7 (3-4 Oct 2026, Stanford hub Palo Alto, ElevenLabs challenge 01), AI Apprentice, ~18 h, team of 2, with a self-critique. Keep: each guardrail twice, expert's quote + `when → must` check → tutor stops the save, agent export stops a queue at an unknown supplier; pause gate in code (3 s idle, VAD, ≥40 s since last question, 3-5 per 10 min). Weak: eval 23/23 is one case (sabine-invoicing) with Gemini playing the expert; sandbox ERP posts structured state to the checker; PII masked in Gemini's output, so changed frames leave the browser first unless the on-screen mask is on. Capture: tab frame every 1.5 s, 64×36 gray diff ≥1.2% → Gemini returns events. Gemini free tier 20 req/model/key/day → 5 models × 2 keys, BYOK, labelled recorded fallback; hosted demo taken down 22 Dec 2026. Placement not recorded"
 feed: true
 cover: https://rustman.org/covers/hack-nation-ai-apprentice-2026.webp
 ---
@@ -118,7 +118,7 @@ judges who would open it later. A full capture run needs about 30 Gemini request
 rotates over five models and two keys, and a Keys button lets a visitor paste their own ElevenLabs and
 Gemini keys, stored only in their browser. From 01:50 PT I stopped running smoke tests so the remaining
 quota went to the judges, and watched production until the deadline: every page answered 200 for four
-hours.
+hours. The hosted demo was taken down on 22 December 2026; the repo remains.
 
 ## How this was put together
 
@@ -133,5 +133,4 @@ user's corrections become durable rules for a video agent: the same idea pointed
 procedure. Masking personal data on the device, before anything leaves it, became the whole product in
 [[superset-hackathon-consentshield-2026]]. Every event: [[hackathons]].
 
-Links: [repo](https://github.com/fortunto2/ai-apprentice) · [live demo](https://ai-apprentice-nu.vercel.app) ·
-[architecture page](https://ai-apprentice-nu.vercel.app/architecture) · related: [[schema-guided-reasoning]].
+Links: [repo](https://github.com/fortunto2/ai-apprentice) · related: [[schema-guided-reasoning]].

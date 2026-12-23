@@ -3,6 +3,7 @@ type: concept
 title: "Semantica — the graph is for the audit, not the recall"
 description: "An MIT graph layer that sits under the LLM and answers a regulator's 'why' months later. Its useful idea for a solo builder is the split: retrieval graphs optimise for finding, provenance graphs optimise for reconstructing a decision."
 created: 2026-08-25
+updated: 2026-12-24
 tags: [agents, knowledge-graph, provenance, observability, context-engineering, enterprise]
 publish: true
 source_url: "https://github.com/semantica-agi/semantica"
@@ -22,7 +23,7 @@ Notably, the reasoning layer is deterministic and needs no LLM. The graph is inf
 
 For a solo builder the platform is oversized — this is aimed at regulated industries with compliance exposure, and adopting it would be adopting an ontology practice, not a library. But the distinction it draws is real and transferable:
 
-**A retrieval graph and a provenance graph answer different questions.** Retrieval optimises for *finding the right thing now* — which is what [[project-solograph]]'s code graph and vector indexes do, and what the tiering borrowed in [[graphify-vs-solograph]] makes cheaper. Provenance optimises for *reconstructing why something happened, later* — a different shape, different write path, different cost.
+**A retrieval graph and a provenance graph answer different questions.** Retrieval optimises for *finding the right thing now* — which is what [[project-solograph]]'s FTS5 indexes do (its code graph and vectors were removed in Oct 2026). Provenance optimises for *reconstructing why something happened, later* — a different shape, different write path, different cost.
 
 Conflating them is the common mistake, and it usually shows up as a retrieval store quietly failing at forensics: you can find the document the agent read, but not establish that this is why it did what it did.
 
@@ -32,9 +33,8 @@ Cheap version for one person: the session log already is a provenance store if n
 
 ## Links
 
-- [[context-graphs-summary]] — the concept this productises
 - [[decision-traces-compound]] — why traces are the compounding asset
-- [[project-solograph]] — our graph, built for retrieval; the contrast is the point
-- [[graphify-vs-solograph]] — where tiered loading was already borrowed from a neighbour in this space
+- [[project-solograph]]: our retrieval index, no graph; the contrast is the point
+- [[graphify-vs-solograph]]: a graph built for retrieval, compared with our index
 - [[deepseek-harness]] — the cheap invariant that gives provenance without a graph
 - [[agent-toolkit-landscape]] — belongs in the observability/governance rows

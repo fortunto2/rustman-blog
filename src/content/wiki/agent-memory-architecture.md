@@ -3,7 +3,7 @@ type: methodology
 title: "Agent Memory Architecture: From Working Memory to Compound Learning"
 description: "4 memory types, 3 operational loops, 5 systems compared. From dict-based v1 to spatial palaces and knowledge graphs."
 created: 2026-04-09
-updated: 2026-11-19
+updated: 2026-12-24
 tags: [agents, memory, architecture, methodology, rag, context-engineering]
 course_module: 2
 course_order: 2
@@ -41,16 +41,16 @@ The agent's scratchpad during a task: messages, intermediate results, current pl
 Durable knowledge about the world, the user, the domain. Timeless or slowly changing. Retrieved by similarity or entity lookup.
 
 - **[[schema-guided-reasoning|SGR]]**: Dict-based, no external DB. `memory["semantic"] = { ... }` loaded into system prompt at init. Summarize, don't dump.
-- **OpenClaw**: `bank/world.md` for objective facts, `bank/entities/*.md` for entity pages. Markdown source of truth + derived SQLite/FTS5 index. Inspired by [Hindsight](https://arxiv.org/abs/2404.00498) and [MemGPT/Letta](https://arxiv.org/abs/2310.08560).
-- **[[mempalace-agent-memory|MemPalace]]**: `hall_facts` corridor within each wing. Verbatim storage (96.6% on [LongMemEval](https://arxiv.org/abs/2410.10813)) beats compression (84.2%).
+- **OpenClaw**: `bank/world.md` for objective facts, `bank/entities/*.md` for entity pages. Markdown source of truth + derived SQLite/FTS5 index. Inspired by [Hindsight](https://arxiv.org/abs/2512.12818) and [MemGPT/Letta](https://arxiv.org/abs/2310.08560).
+- **[[mempalace-agent-memory|MemPalace]]**: `hall_facts` corridor within each wing. Verbatim storage retrieves better than its compressed dialect: 96.6% against 84.2% R@5 on [LongMemEval](https://arxiv.org/abs/2410.10813) (retrieval recall, not answer accuracy).
 - **Moltis**: Hybrid search (vector + FTS5 keyword), with optional LLM reranking (70% LLM score + 30% original).
 - **[[project-solograph|Solograph]]**: `kb_search` over the knowledge base: SQLite FTS5, BM25, Russian and English stemming. Facts, principles, patterns stored as markdown files.
 
-**Key insight**: Structure beats embeddings for retrieval. MemPalace's spatial hierarchy (wing > room > hall) improves recall by 34% over flat vector search. Solograph dropped embeddings for plain FTS5 (measured below). But a simple dict in the system prompt works fine to start ([[schema-guided-reasoning|SGR v1]] approach).
+**Key insight**: a simple dict in the system prompt works fine to start ([[schema-guided-reasoning|SGR v1]] approach). This page used to quote a 34% recall gain for MemPalace's hierarchy over flat vector search. Its authors retracted that on 7 April 2026: it was ordinary metadata filtering against no filter ([[mempalace-agent-memory]]).
 
 ### 3. Episodic Memory (experience log)
 
-What happened, when, in what order. Decision history, interaction logs, past results. Time-bound and growing. [[context-graphs-summary|Context graphs]] call these "decision traces."
+What happened, when, in what order. Decision history, interaction logs, past results. Time-bound and growing. [[decision-traces-compound|Context graphs]] call these "decision traces."
 
 - **OpenClaw**: Daily logs (`memory/YYYY-MM-DD.md`) + `bank/experience.md` curated by reflection. The `## Retain` section extracts 2-5 narrative, self-contained facts from each day, tagged with type (`W` world, `B` experience, `O` opinion) and entities (`@Peter`).
 - **[[mempalace-agent-memory|MemPalace]]**: `hall_events` + `hall_discoveries` corridors. Specialist agent diaries capture domain-specific history.
@@ -74,9 +74,9 @@ Methods, templates, algorithms, workflows. "How to do X" rather than "what X is.
 
 ## Three Operational Loops
 
-### Capture → Retrieve → Apply ([[context-graphs-summary|Context Graphs]] pattern)
+### Capture → Retrieve → Apply ([[decision-traces-compound|Context Graphs]] pattern)
 
-From Foundation Capital's [[context-graphs-summary|context graphs]] thesis:
+From Foundation Capital's [[decision-traces-compound|context graphs]] thesis:
 
 1. **Capture** — record agent decisions into a graph (what + why)
 2. **Retrieve** — before new task, search for similar precedents
@@ -84,9 +84,9 @@ From Foundation Capital's [[context-graphs-summary|context graphs]] thesis:
 
 Each successful action improves future ones, creating a [[decision-traces-compound|compound learning]] flywheel. Implemented in [[project-solograph|Solograph]]: `session_search` for precedent retrieval, `kb_search` for pattern matching, `symbol_search` for code that already exists.
 
-### Retain → Recall → Reflect (OpenClaw/[Hindsight](https://arxiv.org/abs/2404.00498) pattern)
+### Retain → Recall → Reflect (OpenClaw/[Hindsight](https://arxiv.org/abs/2512.12818) pattern)
 
-Blending [Letta/MemGPT](https://arxiv.org/abs/2310.08560) control loop with [Hindsight](https://arxiv.org/abs/2404.00498) memory substrate:
+Blending [Letta/MemGPT](https://arxiv.org/abs/2310.08560) control loop with [Hindsight](https://arxiv.org/abs/2512.12818) memory substrate:
 
 1. **Retain** — normalize raw logs into narrative, self-contained facts with type tags (`W` world, `B` experience, `O` opinion) and entity mentions (`@Peter`, `@ProjectX`)
 2. **Recall** — queries over derived index: lexical (FTS5), entity-centric, temporal, opinion-with-confidence
@@ -110,7 +110,7 @@ Our own write path is new and still being broken in (November 2026): agents writ
 
 ## Forgetting: The Half-Life Problem
 
-Not all memories should persist forever. Decisions expire as policies change, teams change, and context shifts. [[context-graphs-summary|Context graphs]] call this the "half-life of decisions."
+Not all memories should persist forever. Decisions expire as policies change, teams change, and context shifts. [[decision-traces-compound|Context graphs]] call this the "half-life of decisions."
 
 ### Approaches to Forgetting
 
@@ -120,9 +120,8 @@ Not all memories should persist forever. Decisions expire as policies change, te
 | **OpenClaw** | Opinion confidence decay. Contradicting evidence reduces `c` score. Reflect job proposes removal |
 | **Moltis** | Session auto-cleanup by age/count limits. Embedding cache LRU eviction |
 | **[Generative Agents](https://arxiv.org/abs/2304.03442)** | Recency score decays exponentially. Old memories naturally rank lower in retrieval |
-| **[SuCo](https://arxiv.org/abs/2411.14754)** | Summarize-Condense-Distill: compress old memories into summaries, discard originals |
 
-**Key insight**: Active forgetting > passive accumulation. Without decay, memory becomes noise. The simplest implementation: `valid_from`/`ended` timestamps on every fact, with periodic cleanup. [[agent-self-discipline|Agent self-discipline]] applies here. Thresholds and limits prevent memory bloat.
+**Key insight**: Active forgetting > passive accumulation. Without decay, memory becomes noise. The simplest implementation: `valid_from`/`ended` timestamps on every fact, with periodic cleanup. [[agent-practices-now|Agent self-discipline]] applies here. Thresholds and limits prevent memory bloat.
 
 ---
 
@@ -154,7 +153,7 @@ This connects to [[harness-engineering-summary|harness engineering]]: the harnes
 
 Most agent memory systems default to vector/semantic search. In practice, engineering queries are exact and operational: "what did we decide about heartbeat?", "where is the runtime snapshot?", "which cron is failing?", "what file is canonical?"
 
-For these, **lexical search (BM25/FTS5) outperforms embeddings**:
+For these, **lexical search (BM25/FTS5) is usually the better first tool**:
 
 - Exact file names, identifiers, integration names: lexical wins
 - Specific formulations, decisions, promises: lexical wins
@@ -168,15 +167,15 @@ Practical stack as systems commonly layer it, ordered by reliability (the author
 3. **Vector search** (embeddings; others use it, the author dropped it): conceptual similarity, fuzzy matching
 4. **LLM reranking**: optional final pass for relevance scoring
 
-The author's own [[project-solograph|Solograph]] dropped its graph (Oct 2026) and its vectors (26 Oct 2026; measured: 0/39 session recall, 14 s cold) for SQLite FTS5 plus files. For this use, lexical search is the measured choice.
+The author's own [[project-solograph|Solograph]] dropped its graph and its vectors (Oct 2026) for SQLite FTS5 plus files, for the reasons measured below.
 
-Multiple systems converge on this independently: Moltis uses hybrid (FTS5 + vector + optional LLM reranking), [[mempalace-agent-memory|MemPalace]] found structural filtering beats raw embeddings by 34%, and most [[code-graph-mcp-landscape|code-graph MCP servers]] now run on SQLite FTS5, embeddings optional.
+Multiple systems converge on this independently: Moltis uses hybrid (FTS5 + vector + optional LLM reranking), [[mempalace-agent-memory|MemPalace]] puts metadata filters in front of vector search, and most [[code-graph-mcp-landscape|code-graph MCP servers]] now run on SQLite FTS5, embeddings optional.
 
 ### Measured: what Solograph removed
 
 [[project-solograph|Solograph]] began with three of these layers: FTS5, a FalkorDB graph queried in Cypher, MLX embeddings. In October 2026 each was tested against known answers.
 
-- **Vectors.** The vector index found 0 of 39 known sessions in its top 5; FTS5 found 32. Claude Code deletes transcripts after 30 days and nothing re-read the disk, so the index and the disk shared no session. Cold KB search: 14 s against 66 ms.
+- **Vectors.** The session index was stale: Claude Code deletes transcripts after 30 days, nothing re-read the disk, and the index and the disk shared no session. So it found 0 of 39 known sessions in its top 5, while FTS5, which syncs first, found 32. That is a failure of freshness, not a comparison of ranking; I have not compared the two on a fresh session index. The cost that was measured on vectors themselves: cold KB search 14 s against 66 ms.
 - **The graph.** 781k call edges, five queries in four months, every one "list the projects" or stats. On a 1,100-file repo, a dedicated code-graph MCP and plain Grep/Read gave the same accuracy in all 8 runs.
 
 Both went, and the install shrank from 862 MB to 89 MB. What stayed is what Grep cannot do: symbol and package search across 195 repositories, the knowledge base, the session archive.
@@ -195,7 +194,7 @@ Three November 2026 sources point the same way: the simple layer carries most of
 
 **MIRIX-2.0** ([arXiv 2611.12068](https://arxiv.org/abs/2611.12068), 9 Nov 2026) is the counterweight: six typed memory agents, a provenance hypergraph and a background consolidation pass. Its abstract claims the top score on four of five QA benchmarks, 91.4% on LoCoMo and 72.6% on LongMemEval-S, 14.3 points above the strongest baseline. BRIDGE's argument is that benchmarks like these cannot tell such designs apart, so I read that lead as unproven for agent work.
 
-**Where we sit.** The brain is files plus SQLite FTS5 BM25 (see [[company-brain]] and [[project-solograph]]), with no extraction layer. It is not BRIDGE: BRIDGE adds cosine, which we removed on measurement, and writes a note per block with an LLM, which we do not. What carries over is the argument that retrieval is not the bottleneck, and BRIDGE's finding that a retrieved rule goes unused unless it is put in front of the reader. That is why `brain_start` and the session-start hint put the map in context instead of waiting for a search. LEDGER is the comparison for our weak spot, notes going stale. We keep the source of each note and check notes against reality weekly with `/solo:dream`, but a person applies the fix. LEDGER does that mechanically: source and validity period are stored, and a rule picks the current value. We have no such rule, and its own 4 stale answers all came from updates the extractor missed, which is the same failure we would have.
+**Where we sit.** The brain is files plus SQLite FTS5 BM25 (see [[company-brain]] and [[project-solograph]]), with no extraction layer. It is not BRIDGE: BRIDGE adds cosine, which we removed on measurement, and writes a note per block with an LLM, which we do not. What carries over is the argument that retrieval is not the bottleneck, and BRIDGE's finding that a retrieved rule goes unused unless it is put in front of the reader. That is why `brain_start` and the session-start hint put the map in context instead of waiting for a search. LEDGER is the comparison for our weak spot, notes going stale. We keep the source of each note, and `/solo:dream` (nightly since 22 December 2026) checks memory against its sources on Sundays: it applies the certain fixes after a backup, and merges stay proposals. That is still a periodic check by a model. LEDGER does it mechanically: source and validity period are stored, and a rule picks the current value. We have no such rule, and its own 4 stale answers all came from updates the extractor missed, which is the same failure we would have.
 
 ---
 
@@ -227,12 +226,12 @@ This is [[context-engineering|context engineering]] in practice: treating the co
 | **[[schema-guided-reasoning\|SGR v1]]** | Python dict (in-memory) | None | None | <100 facts |
 | **Moltis** | SQLite + FTS5 | Hybrid (vector + keyword) + LLM reranking | Local GGUF / OpenAI / Ollama | <5K chunks |
 | **OpenClaw** | Markdown + SQLite index | FTS5 + optional embeddings | Optional | <10K facts |
-| **[[mempalace-agent-memory\|MemPalace]]** | ChromaDB + SQLite KG | Spatial filtering + vector | Local | 22K+ memories |
+| **[[mempalace-agent-memory\|MemPalace]]** | ChromaDB + SQLite KG | Metadata filtering + vector | Local | 22K+ memories |
 | **[[project-solograph\|Solograph]]** | SQLite FTS5 + markdown files | BM25 over KB, sessions, symbols | None (removed Oct 2026) | 68 projects, ~85,900 symbols (18 Nov 2026) |
 
 ### [[project-solograph|Solograph]] as a Full Memory System
 
-Solograph covers all four types above with SQLite files and no embeddings, over git-backed markdown the index can rebuild from anytime ([[privacy-as-architecture|local-first]]). What separates it from [[rag-patterns|standard RAG patterns]] is freshness, not structure: every index checks its source files before answering, so there is no reindex step to forget. Five read tools provide the interface, plus `brain_start` and `capture` when the KB is run as a brain.
+Solograph covers all four types above with SQLite files and no embeddings, over git-backed markdown the index can rebuild from anytime ([[privacy-as-architecture|local-first]]). What separates it from [[rag-patterns|standard RAG patterns]] is freshness, not structure: the knowledge base and session indexes check their source files before answering, so there is no reindex step to forget there, while symbol search is only as fresh as the last scan (nightly or manual). Five core search tools provide the interface, plus `brain_start`, `capture`, mail, metrics and people search.
 
 ---
 
@@ -245,10 +244,10 @@ If you're building your first agent, start with dict-based memory in the system 
 When you need cross-session recall: Markdown files as source of truth + SQLite/FTS5 derived index. Rebuild index from Markdown anytime. Add vector search when FTS5 isn't enough. Keep the `## Retain` discipline for extracting structured facts. [[privacy-as-architecture|Local-first, offline-first]].
 
 ### Scaling Up ([[mempalace-agent-memory|MemPalace]] approach; [[project-solograph|Solograph]] stays lexical)
-For multi-agent systems with rich history: ChromaDB with a spatial hierarchy (MemPalace), or FTS5 across every store (what Solograph does). A knowledge graph for entity relationships is an option others use, not one the author kept. Session search for full audit trail. Progressive [[context-engineering|context loading]] (L0-L3). Active forgetting with temporal validity. [[portfolio-approach|Small bets]]: try one memory type first, add others incrementally.
+For multi-agent systems with rich history: ChromaDB with metadata filters (MemPalace), or FTS5 across every store (what Solograph does). A knowledge graph for entity relationships is an option others use, not one the author kept. Session search for full audit trail. Progressive [[context-engineering|context loading]] (L0-L3). Active forgetting with temporal validity. [[portfolio-approach|Small bets]]: try one memory type first, add others incrementally.
 
 ### The [[decision-traces-compound|Compound Learning]] Goal
-The ultimate goal isn't remembering but compounding. Every [[context-graphs-summary|decision trace]] should make the next decision better. This requires:
+The ultimate goal isn't remembering but compounding. Every [[decision-traces-compound|decision trace]] should make the next decision better. This requires:
 - Capturing *why*, not just *what*
 - Precedent retrieval before new tasks
 - Active decay of stale knowledge
@@ -262,10 +261,9 @@ The ultimate goal isn't remembering but compounding. Every [[context-graphs-summ
 
 - **MemGPT / Letta** — [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560) (Oct 2023). Virtual context management: paging facts in/out of LLM context like an OS manages memory. Core > archival > recall architecture.
 - **Generative Agents** — [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) (Apr 2023, Stanford). 25 agents with memory streams, reflection, and planning. Introduced retrieve-reflect-plan.
-- **Hindsight** — [Hindsight: Posterization for LLM Conversations](https://arxiv.org/abs/2404.00498) (Apr 2024). Separates observed vs believed vs summarized. Confidence-bearing opinions that evolve with evidence.
-- **LongMemEval** — [LongMemEval: Benchmarking Long-Term Memory](https://arxiv.org/abs/2410.10813) (Oct 2024). Benchmark where MemPalace scored 96.6%. Tests multi-session reasoning, temporal reasoning, knowledge updates.
-- **SuCo** — [Summarize, Condense, and Distill](https://arxiv.org/abs/2411.14754) (Nov 2024). Memory compaction for long-running agents. Formalizes the forgetting problem.
-- **RAISE** — [Retrieval-Augmented In-Context Learning](https://arxiv.org/abs/2401.02009) (Jan 2024). Entity-centric retrieval from semi-structured sources.
+- **Hindsight** — [Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects](https://arxiv.org/abs/2512.12818) (Dec 2025). Separate networks for world facts, experiences, entity summaries and evolving beliefs.
+- **LongMemEval** — [LongMemEval: Benchmarking Long-Term Memory](https://arxiv.org/abs/2410.10813) (Oct 2024). Benchmark where MemPalace reports 96.6% retrieval recall@5. Tests multi-session reasoning, temporal reasoning, knowledge updates.
+- **MemPalace critique** — [Spatial Metaphors for LLM Memory](https://arxiv.org/abs/2604.21284) (Apr 2026). Credits its score to verbatim storage and the default embedding model, not to the palace.
 - **Cognitive Architectures for Language Agents** — [CoALA](https://arxiv.org/abs/2309.02427) (Sep 2023). Survey of memory, action, and decision-making in language agents. Proposes the working/episodic/semantic/procedural taxonomy used here.
 
 ### Industry
@@ -278,8 +276,8 @@ The ultimate goal isn't remembering but compounding. Every [[context-graphs-summ
 
 ### Tools & Systems
 
-- [[mempalace-agent-memory|MemPalace]]: [GitHub](https://github.com/MemPalace/mempalace). Spatial memory, 96.6% LongMemEval, MIT (27K stars)
-- [[project-solograph|Solograph]]: [GitHub](https://github.com/fortunto2/solograph). Portfolio, KB and session search, 5 MCP tools, SQLite FTS5, Rust server, no embeddings
+- [[mempalace-agent-memory|MemPalace]]: [GitHub](https://github.com/MemPalace/mempalace). Spatial memory, 96.6% R@5 on LongMemEval (retrieval recall), MIT (27K stars)
+- [[project-solograph|Solograph]]: [GitHub](https://github.com/fortunto2/solograph). Portfolio, KB and session search: 5 core search tools, plus `brain_start`, `capture`, mail, metrics and people search. SQLite FTS5, Rust server, no embeddings
 - [QMD](https://github.com/tobi/qmd). Mini CLI search engine for docs and knowledge bases (20K stars). BM25 + vector + LLM reranking, all local. Optional Moltis backend
 - [Moltis](https://github.com/moltis-org/moltis). Rust-based memory with hybrid search + LLM reranking
 - [OpenClaw](https://github.com/openclaw/openclaw). Markdown source-of-truth + derived index, Retain/Recall/Reflect
@@ -288,18 +286,17 @@ The ultimate goal isn't remembering but compounding. Every [[context-graphs-summ
 
 ### Knowledge Patterns
 
-- [Karpathy LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). The pattern our wiki builds on. Three-layer architecture: raw sources (immutable) > wiki (LLM-maintained, interlinked) > schema (conventions). Key insight: "The knowledge is compiled once and kept current, not re-derived on every query." Memory as a **persistent, compounding artifact** where synthesis accumulates rather than being rediscovered. The LLM handles bookkeeping humans abandon: cross-references, consistency, contradiction detection. This is how [[manifest-summary|our knowledge base]] works: raw sources in `0-principles/` and `1-methodology/` > [[codegraph-guide|wiki pages]] synthesized by LLM > [[project-solograph|Solograph]] indexes everything for retrieval
+- [Karpathy LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). The pattern our wiki builds on. Three-layer architecture: raw sources (immutable) > wiki (LLM-maintained, interlinked) > schema (conventions). Key insight: "The knowledge is compiled once and kept current, not re-derived on every query." Memory as a **persistent, compounding artifact** where synthesis accumulates rather than being rediscovered. The LLM handles bookkeeping humans abandon: cross-references, consistency, contradiction detection. This is how [our knowledge base](/wiki/manifest/) works: raw sources in `0-principles/` and `1-methodology/` > [[codegraph-guide|wiki pages]] synthesized by LLM > [[project-solograph|Solograph]] indexes everything for retrieval
 
 ### Related Wiki Pages
 
-- [[context-graphs-summary]] — agent trajectories and organizational memory
 - [[decision-traces-compound]] — why capturing decision rationale compounds
 - [[context-engineering]] — progressive disclosure and context budgeting
 - [[inline-agent-memory]] — 5th memory location: grep-friendly comments at the call site (AI-NOTE / AI-TODO / AI-ASK)
-- [[rag-patterns]] — 7 RAG approaches, spatial filtering as additional pattern
+- [[rag-patterns]] — 7 RAG approaches
 - [[harness-engineering-summary]] — agent mistake → fix the harness
 - [[agent-mistake-fix-harness]] — the core harness loop
-- [[agent-self-discipline]] — drift detection and complexity thresholds
+- [[agent-practices-now]] — drift detection and complexity thresholds
 - [[schema-guided-reasoning]] — schemas first, logic second
 - [[sgr-deep-dive]] — complete SGR guide with code examples
 - [[privacy-as-architecture]] — local-first memory design
@@ -307,4 +304,4 @@ The ultimate goal isn't remembering but compounding. Every [[context-graphs-summ
 
 ---
 
-*Synthesized from: SGR Agents Spec v1 (Sep 2025), OpenClaw Workspace Memory Research (Feb 2026), Moltis Memory System (Mar 2026), MemPalace (Apr 2026), Solograph (measured review, Oct 2026), Foundation Capital Context Graphs (Jan 2026), and 7 research papers.*
+*Synthesized from: SGR Agents Spec v1 (Sep 2025), OpenClaw Workspace Memory Research (Feb 2026), Moltis Memory System (Mar 2026), MemPalace (Apr 2026), Solograph (measured review, Oct 2026), Foundation Capital Context Graphs (Jan 2026), and the papers listed above.*

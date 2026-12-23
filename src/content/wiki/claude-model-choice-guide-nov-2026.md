@@ -9,6 +9,9 @@ source_url: "https://claude.dev/blog/which-claude-model-should-you-build-with/"
 learned_from: "https://claude.dev/blog/which-claude-model-should-you-build-with/ ; https://cellcog.ai/blog/which-claude-model-to-use/ (secondary summary, used for the author and date)"
 index_line: "Anthropic guide 9 Nov 2026 (Addy Osmani, claude.dev; own benchmarks, unreproduced): start Opus 5.5 @medium; order when stuck = add self-check, +1 effort, next model at LOWER effort. Prices /M in/out: Haiku 5.5 $0.10/$0.50 (<=100K prompt, 5x above), Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Fable 5.2 $8/$40; cache read $0.20 Opus/Fable. SWE-bench Pro Opus 5.5: medium -2.5pt @70% cost, low -8pt @33%, xhigh +1.4pt @2.5x; low + rerun failures at high = 97% @ $0.17 vs 95.3% @ $0.29. Opus lead + 25 Sonnet workers -33% cost, same score. Cache belongs to the model: switch at a break. Built-in Explore now inherits the session model (define own Explore with model: haiku); haiku alias = 5.5 on Anthropic API only, needs CC 2.1.293+; opusplan puts edits on Sonnet, unmeasured"
 cover: https://rustman.org/covers/claude-model-choice-guide-nov-2026.webp
+superseded_by: cloud-models-now
+updated: 2026-12-24
+expires: 2027-05-10
 ---
 
 # Which Claude model to use (guide of 9 November 2026)
@@ -113,6 +116,12 @@ Other Anthropic runs:
   config; let code, not a model, pick the model when the rule is simple.
 
 ## How it reads against our setup
+
+**Update, 24 Dec 2026.** This section describes the setup of 10 November. The global `high`
+and the Sonnet override on the `haiku` slot are gone (the slot is Haiku 5.5), and Opus and
+Sonnet 5.6 have replaced 5.5. The global effort is now `medium` (the Opus 5.6 entry still
+read `xhigh` on 24 December) and subagents run Sonnet 5.6. Current picks and effort:
+[[cloud-models-now]].
 
 - Delegation: this is [[lead-model-delegation-economics]] from the vendor side. Anthropic
   says the same thing about the boundary as [[cheap-model-delegation-boundary]]: cheap

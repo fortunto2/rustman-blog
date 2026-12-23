@@ -29,6 +29,6 @@ The barbell, applied to products:
 **Code reuse multiplier:** shared stack templates, auth and analytics make each new product days of work, not months.
 
 - [[antifragile-life-design]] — portfolio IS the barbell for products
-- [[kill-iterate-scale]] — portfolio requires disciplined kill criteria
+- [[startup-validation|kill / iterate / scale]] — portfolio requires disciplined kill criteria
 - [[solopreneur-patterns-summary]] — origin: patterns 1, 3, 4, 5 combined
 - [[one-pain-one-feature-launch]] — each portfolio item = one pain, one feature, shipped fast

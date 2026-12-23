@@ -5,10 +5,11 @@ description: "The numbered problem connects a question about sets of real number
 created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
-index_line: "Erdős #757 maps to Tao 5b. Small cases through 27, replay of 6/11*. No separate site submission claimed."
+index_line: "Erdős #757 maps to Tao 5b. Small cases through 27, replay of 6/11*. No separate site submission claimed. Current bound: status table in math-with-agents."
 cover_number: "757"
 cover_label: "Erdős problem"
 cover: https://rustman.org/covers/venue-erdosproblems.webp
+updated: 2026-12-24
 ---
 
 # Following Erdős Problem 757
@@ -18,7 +19,7 @@ The [Erdős Problems entry for #757](https://www.erdosproblems.com/757) gives th
 Every four points in a (4,5)-set determine at least five distinct positive differences. How large a fraction of the points can we always keep while making every pairwise sum distinct? The word *always* makes the distinction between two kinds of evidence important.
 
 - A finite computation can rule out all counterexamples of a particular size. [[erdos-757-independent-verification]] does this through 27 points for the threshold 4/7. H. Turcotte was first.
-- A general proof applies at every size. Pan Arabica Systems credits Codex (Ada Folio) with the proof and Lean formalization of 6/11* under Andre N.’s direction. We supplied [our replay](https://github.com/teorth/optimizationproblems/pull/916) for Tao’s table. [[work-six-replays]] also documents a parallel I11 argument and an earlier independent replay.
+- A general proof applies at every size. Pan Arabica Systems credits Codex (Ada Folio) with the proof and Lean formalization of 6/11* under Andre N.’s direction. We supplied [our replay](https://github.com/teorth/optimizationproblems/pull/916) for Tao’s table. [[work-six-replays]] also documents a parallel I11 argument and an earlier independent replay. Higher bounds have been listed since; see [[math-with-agents]].
 
 ## How we reported the work
 

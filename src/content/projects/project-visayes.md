@@ -115,4 +115,7 @@ requests run in a Cloudflare Worker with D1.
 The same Rust core also ships as an offline desktop application built with Dioxus — Apple
 Vision or ONNX for background removal, the same country presets, ICAO guides and print
 layout. The web tool covers the case where someone needs one photo now; the desktop one
-covers the case where someone processes many.
+covers the case where someone processes many. It is free and open source, for macOS, Linux and
+Windows: `brew install fortunto2/tap/visa-photo` or a binary from
+[Releases](https://github.com/fortunto2/visa-photo/releases) (v0.1.0, April 2026). Apple Vision removes a
+background in 0.2 s on a Mac; elsewhere an ONNX model of 43 or 176 MB downloads on first use.

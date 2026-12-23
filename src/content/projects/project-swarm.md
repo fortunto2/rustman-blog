@@ -4,6 +4,7 @@ project_type: tool
 title: "swarm: coding agents on the subscriptions I already pay for, and a gate that decides what reaches main"
 description: "Why I wrote swarm, a Go daemon that runs Claude Code and Codex workers in their own git worktrees, lets nothing into main that has not passed the repo's tests, and spreads one queue over a laptop and an always-on box; what its reviews and mutation tests found, the first numbers, and when it does not pay."
 created: 2026-11-18
+updated: 2026-12-24
 tags: [project, open-source, swarm, agents, claude-code, codex, orchestration, git-worktree, test-gate, go, sqlite, harness]
 course_module: 3
 course_order: 5
@@ -12,7 +13,7 @@ feed: true
 github: fortunto2/swarm
 source_url: "https://github.com/fortunto2/swarm"
 learned_from: "swarm repo docs (progress.md, hardening.md, DEVIATIONS.md, nodes.md), the private PRD and unification notes in harness/swarm/docs, task lists of both profiles on 18.11.2026, session 20221b3e (17-18.11.2026)"
-index_line: "swarm (fortunto2/swarm, MIT, Go, built 15-17 Nov 2026: 92 commits, ~16.5k lines, 171 tests): deterministic dispatcher, no model in the loop; a task in its own git worktree goes ready → running → verifying → merging → merged; the gate (claimed files only, no deleted/skipped tests, the repo's own tests, optional review by another account) decides, not the worker; ff merge or a delivery branch, never pushes. Official CLIs only (Claude Code, Codex), provider registry with daily budget and cooling on a limit hit. One SQLite coordinator on the always-on box, laptops dial in over ssh as nodes (not Postgres). Findings: Claude read outside its worktree with no prompt; deny rules bind Claude's tools but not the go test it runs → OS sandbox (strict mode); mutation testing caught 49 of 107 planted bugs → tests added. Numbers 18.11: 14 tasks on two profiles, 12 merged, 8 in 1-2 attempts (67%, PRD aimed 70%); selftest $3.76 list, one function $0.19; same quota, so swarm only for test-gated batches. Wired to the registry by topic (on_status hook + hourly reconcile). Why Go: a process supervisor"
+index_line: "swarm (fortunto2/swarm, MIT, Go): gated task queue plus swarm ask / second-opinion / models (any model, quota-aware, no daemon). Built 15-17 Nov 2026 (92 commits, ~16.5k lines, 171 tests; 114 commits by 22 Dec): deterministic dispatcher, no model in the loop; a task in its own git worktree goes ready → running → verifying → merging → merged; the gate (claimed files only, no deleted/skipped tests, the repo's own tests, optional review by another account) decides, not the worker; ff merge or a delivery branch, never pushes. Official CLIs only (Claude Code, Codex), provider registry with daily budget and cooling on a limit hit. One SQLite coordinator on the always-on box, laptops dial in over ssh as nodes (not Postgres). Findings: Claude read outside its worktree with no prompt; deny rules bind Claude's tools but not the go test it runs → OS sandbox (strict mode); mutation testing caught 49 of 107 planted bugs → tests added. Personal profile 2026-12-24: 23 merged, 26 cancelled, 2 blocked, 6 draft. Numbers 18.11: 14 tasks on two profiles, 12 merged, 8 in 1-2 attempts (67%, PRD aimed 70%); selftest $3.76 list, one function $0.19; same quota, so swarm only for test-gated batches. Wired to the registry by topic (on_status hook + hourly reconcile). Why Go: a process supervisor"
 cover: https://rustman.org/covers/project-swarm.webp
 ---
 
@@ -40,8 +41,21 @@ and MIT: [github.com/fortunto2/swarm](https://github.com/fortunto2/swarm).
 | What it never does | push to a remote, put a model in the dispatch loop, wrap a subscription's login in a proxy |
 | Where it runs | one coordinator (SQLite) on an always-on box; laptops dial in as nodes |
 | First numbers | 14 tasks on two profiles, 12 merged, 8 of them within two attempts |
-| Status | four days old, in use on two profiles, still being broken in |
+| Status (2026-12-24) | two parts in use: the gated queue, and `swarm ask` for one-off questions to another model |
 | When it pays | a batch of independent tasks a test can check. Not one-off work: it spends the same quota |
+
+## Ask any model, without a task
+
+The other part needs no daemon, profile or queue: one prompt to another model, from any session, read-only unless `--write`.
+
+```bash
+git diff | swarm second-opinion   # a reader from another model family, never Claude
+swarm ask --tier 4 "…"            # the cheapest model that will do
+swarm models                      # catalog and the quota left, read now
+```
+
+It routes across Claude Code, Codex and Antigravity and skips a quota group that is nearly
+spent.
 
 ## Why I built it
 
@@ -137,8 +151,7 @@ worker, and then mutation testing. The parts worth repeating:
   for the gaps that matter most were added the same day: transition table, attempt counts,
   rebase conflicts, orphan kill by pid.
 
-Then a decision: I trust my workers and work in a small group, so security must not slow
-the work. The default, `trusted`, keeps every guard against mistakes. Everything that treats
+The software has two safety levels. The default, `trusted`, keeps every guard against mistakes. Everything that treats
 the worker as an attacker (the OS sandbox, user-level settings only, an environment
 allowlist, files required on every task) sits behind `safety = "strict"`, for the night a
 swarm runs code nobody vouched for.
@@ -213,7 +226,8 @@ session queues the work, the workers do it, and only the gate says it is finishe
 
 ## Numbers so far
 
-Measured on 18 November 2026, both profiles:
+By 2026-12-24 the personal profile alone had 23 tasks merged, 26 cancelled, 2 blocked and 6
+in draft, and Codex had run real tasks. The first measurement, 18 November 2026, both profiles:
 
 - **14 tasks**: 3 on the personal profile, 11 on the client one. 12 merged, 2 cancelled by
   me, none stuck.
@@ -253,9 +267,7 @@ around it stays Python, and [[project-solograph]] stays Rust.
   needs it.
 - **The gate's own sandbox and per-task build caches.** Strict mode sandboxes the worker,
   but the gate still runs the worker's tests on the host, and shared build caches can be
-  poisoned. Needed before swarm runs code from strangers.
-- **Codex against the real CLI here.** The adapter is built and tested end to end with a
-  stand-in `codex`; the client profile keeps Codex off its code until access is granted.
+  poisoned. Both are needed before swarm runs code from strangers.
 - **Pull requests.** Opening one means pushing to a remote, which swarm never does. A
   delivery branch plus a person's push is that path.
 
@@ -264,14 +276,9 @@ around it stays Python, and [[project-solograph]] stays Rust.
 | Term | Meaning here |
 |---|---|
 | Worktree | a second checkout of the same git repo in its own folder, so two agents never share files |
-| Worker | one CLI process (Claude Code or Codex) working one attempt at one task |
 | Gate | the checks a commit must pass before it can reach `main`; the worker cannot skip them |
 | Claims | the files a task says it will touch; the gate fails any change outside them |
-| Coordinator | the machine holding the database and deciding what runs where |
 | Node | another machine that dials in and runs workers for the coordinator |
-| Fast-forward | moving `main` to the gated commit without a merge commit, so `main` gets exactly what passed |
-| Reconcile | periodically comparing the real state with the recorded one and fixing the record |
-| Mutation testing | planting bugs in the code on purpose to see whether the tests notice |
 
 ## Connections
 
