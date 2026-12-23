@@ -38,6 +38,11 @@
 /wiki/deepwiki-rs/ /wiki/tools-and-infrastructure/ 301
 /wiki/deepwiki-rs.md /wiki/tools-and-infrastructure.md 301
 
+# 2026-12-24: the desktop build is a section of the VisaYes page now.
+/projects/project-visa-photo /projects/project-visayes/ 301
+/projects/project-visa-photo/ /projects/project-visayes/ 301
+/projects/project-visa-photo.md /projects/project-visayes.md 301
+
 # 2026-11-01: posts and creative notes became ordinary wiki pages (one URL space).
 # Listed slug by slug so /creative/ and /creative/rss.xml stay where they are.
 /posts /wiki/ 301
