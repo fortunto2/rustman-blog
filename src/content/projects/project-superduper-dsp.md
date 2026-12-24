@@ -12,14 +12,14 @@ source_url: "https://github.com/fortunto2/superduper-dsp"
 github: fortunto2/superduper-dsp
 index_line: "SuperDuper DSP: 37 free open-source Rust audio plugins (CLAP/VST3/AU), installers for macOS, Windows, Linux. Every parameter on an MCP bus, so Claude/Cursor/Codex can measure and mix. Kubyz jaw harp, Space panner, MIT"
 cover: https://rustman.org/covers/project-superduper-dsp.webp
-video_url: https://youtu.be/BwbDiXw9F9c
+video_url: https://youtu.be/jGLsLQpI0Oo
 ---
 
 # SuperDuper DSP
 
 37 audio plugins written in Rust, free and MIT-licensed: the everyday mixing set (EQ, compressors, reverbs, de-esser, limiter, meters), vocal tools and a three-mode denoiser, a surround panner, and 7 instruments. They run in any host that loads CLAP, VST3 or Audio Unit. What makes them different: every plugin publishes what it hears on a shared bus, and an AI agent can read that bus and turn every knob over MCP.
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/BwbDiXw9F9c" title="SuperDuper DSP: 37 free audio plugins your AI agent can mix with" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: 8px; margin: 1.5rem 0;"></iframe>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/jGLsLQpI0Oo" title="SuperDuper DSP: 37 free audio plugins your AI agent can mix with" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: 8px; margin: 1.5rem 0;"></iframe>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:1.5em 0">
 <a href="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png"><img src="https://raw.githubusercontent.com/fortunto2/superduper-dsp/main/docs/screenshots/soothe.png" alt="SuperDuper Soothe plugin window" loading="lazy" style="width:100%;border-radius:6px"></a>
