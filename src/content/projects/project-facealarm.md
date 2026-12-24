@@ -3,7 +3,7 @@ type: project
 description: "A free face yoga progress tracker: a daily reminder, a selfie at the same angle, and a before-and-after you can check yourself. iOS and Android."
 title: "FaceAlarm — face yoga tracker with daily selfie alarm"
 created: 2025-06-01
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [project, ios, android, facealarm, on-device-ai, health]
 project_type: app
 publish: true
@@ -11,7 +11,7 @@ source_url: "https://superduperai.co/products/face-alarm/"
 app_store_id: "6758454962"
 app_store_screenshots: [/images/projects/facealarm/facealarm-1.webp, /images/projects/facealarm/facealarm-2.webp, /images/projects/facealarm/facealarm-3.webp, /images/projects/facealarm/facealarm-4.webp, /images/projects/facealarm/facealarm-5.webp, /images/projects/facealarm/facealarm-6.webp]
 play_store_url: "https://play.google.com/store/apps/details?id=com.facealarm.app"
-index_line: "FaceAlarm (iOS 1.6, Aug 2026; Android): daily selfie reminder and before/after tracker for face yoga, born from wife's business; face check on the device; the alarm CAN be dismissed without a selfie, never claim otherwise"
+index_line: "FaceAlarm (iOS 1.6, Aug 2026; Android): daily selfie reminder and before/after tracker for face yoga, born from wife's business; face check on the device; on the iPhone the alarm CAN be dismissed without a selfie, on Android it can only be snoozed (5 min) until a photo"
 cover: https://rustman.org/covers/project-facealarm.webp
 ---
 
@@ -26,7 +26,7 @@ Wife runs a face massage coaching business. Her clients needed a daily reminder 
 ## How It Works
 
 1. **Set alarm** — daily reminder at your preferred time
-2. **Take a selfie** — the reminder opens the camera, a guide keeps the angle the same and shows whether your face is in the frame. You can still snooze or dismiss it: iOS lets no app hold an alarm until you act
+2. **Take a selfie** — the reminder opens the camera, a guide keeps the angle the same and shows whether your face is in the frame. On the iPhone you can still snooze or dismiss it: iOS lets no app hold an alarm until you act. On Android you can snooze it for five minutes, and a photo is what stops it
 3. **Track progress** — see your transformation over days, weeks, months
 4. **Compare** — two dates side by side
 
