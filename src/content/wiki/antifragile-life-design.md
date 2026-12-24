@@ -6,7 +6,7 @@ created: 2024-12-20
 updated: 2026-04-07
 tags: [antifragility, taleb, barbell, life-design, risk]
 publish: true
-source_path: "0-principles/stream-framework.md"
+source_path: "0-principles/archive/stream-framework.md"
 sources: [stream-framework-summary]
 links: [principles-card]
 index_line: "Barbell across 5 life domains. 90% safe + 10% unlimited upside experiments"

@@ -3,6 +3,7 @@ type: concept
 title: "Agent-Native — UI and agent as equal citizens (Builder.io)"
 description: "Builder.io's Agent-Native framework: define an action once, it powers UI, agent, HTTP, MCP, A2A, and CLI. The agent acts inside the real app instead of chatting next to it; one SQL-backed state syncs both surfaces in real time."
 created: 2026-06-24
+updated: 2026-12-24
 tags: [agents, framework, mcp, a2a, unified-actions, builder-io, harness-engineering]
 publish: true
 source_url: "https://github.com/BuilderIO/agent-native"
@@ -26,7 +27,7 @@ Builder.io ships production templates (Clips, Plans, Design, Content, Slides, An
 
 ## How it relates to what's in the wiki
 
-- [[agent-toolkit-landscape]] — extends the "Agent Frameworks" row of that map with a category the matrix doesn't yet name: **isomorphic action frameworks**, where the differentiator isn't orchestration or memory but collapsing UI/API/agent/MCP/CLI into one definition. Worth adding as its own line.
+- [[agent-toolkit-landscape]] — extends the "Agent Frameworks" row of that map with its own line there, **isomorphic action frameworks**, where the differentiator isn't orchestration or memory but collapsing UI/API/agent/MCP/CLI into one definition.
 - [[webwright-code-as-action]] — both reject "agent chats *about* the app." But they pick opposite axes: Webwright makes the agent **write code that drives a disposable browser**; agent-native makes the agent a **first-class actor inside a persistent app's own action layer**. Webwright = the app is external and you script it; agent-native = the app is yours and the agent shares its verbs.
 - [[buzz-agent-workspace]] — the same "define it once, every consumer projects onto it" move at a different altitude: agent-native collapses UI/API/MCP/CLI into one action, Buzz collapses chat/git/CI/approvals into one signed event log. Agent-native makes the agent a first-class actor in the *app*; Buzz makes it a first-class member of the *team*.
 - [[skills-standard]] — agent-native's "skills for Claude Code / Cursor / Copilot" ride the same SKILL.md cross-platform standard, confirming the pattern that frameworks now ship *both* a runtime and a thin skill layer to hook into whatever harness the developer already uses.

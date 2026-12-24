@@ -3,6 +3,7 @@ type: project
 description: "37 free, open-source audio plugins in Rust (CLAP/VST3/AU) for macOS, Windows and Linux: EQ, compressors, reverbs, vocal tools, a spatial panner and 7 instruments including a Bashkir jaw harp. Every parameter is reachable by an AI agent over MCP. One installer."
 title: "SuperDuper DSP — 37 free Rust audio plugins an AI agent can mix with"
 created: 2026-06-24
+updated: 2026-12-24
 tags: [creative, project, open-source, rust, clap, vst3, au, audio, dsp, daw, reaper, ableton, mcp, agents]
 project_type: tool
 app_category: MultimediaApplication
@@ -177,12 +178,12 @@ This works in any host: the plugins talk to the agent directly, the DAW doesn't 
 
 **Prompts** (one command each; in Claude Code they show up as `/mcp__superduper-bus__…`): `mix-check` (measure, change nothing), `make-room-for-vocal`, `duck-under`, `fix-mud`, `master-to-target`. Each one measures, makes one change, measures again and keeps the old values as undo.
 
-**Skills** (instructions an agent loads when the task matches). All nine install as a Claude Code plugin: `claude plugin marketplace add https://github.com/fortunto2/superduper-dsp && claude plugin install superduper-dsp@superduper-dsp`. The installer also links the first four; keep one route:
+**Skills** (instructions an agent loads when the task matches). They install together as one Claude Code plugin: `claude plugin marketplace add https://github.com/fortunto2/superduper-dsp && claude plugin install superduper-dsp@superduper-dsp`. The installer also links the first four; keep one route:
 - `sdsp-mix`: mix and master by measurement: who masks whom, kick/bass ducking, a pocket for the vocal, band balance against a reference.
 - `superduper-song`: build a track in REAPER on these instruments, with parameter maps and preset indices.
 - `sdsp-chain`: render plugin chains and instruments from the command line, no DAW, with LUFS and true peak per stage.
 - `audio-to-midi`: turn a recording into MIDI and check it before trusting it.
-- In the repo: `track-teardown` (take a reference song apart and rebuild its feel), `vocal-mix` (a slot-by-slot vocal chain), `superduper-plugin` (write a new plugin in this codebase).
+- Also in the plugin: `track-teardown` (take a reference song apart and rebuild its feel), `vocal-mix` (a slot-by-slot vocal chain), `sdsp-mash` (mashups and cyphers from stems), `mic-compare` (two microphones compared by numbers), `soundtrack` (music for a film from its cuts), `game-audio` (loops, stings and sound effects for a game), `superduper-plugin` (write a new plugin in this codebase).
 
 The video skills that use them (scores for travel films, chords lifted from footage) are in [[creative-skills]].
 
@@ -194,7 +195,7 @@ The video skills that use them (scores for travel films, chords lifted from foot
 
 - **Measured, not tuned by ear.** Every plugin passes the official `clap-validator`; each has checked-in quality snapshots (THD, aliasing, levels) that run on every release build; the mix tools are checked against 15 scenes with known answers before their output is trusted. When the validator found 34 real failures that an old report had printed as zero, they were fixed, not hidden.
 - **One plugin, one job.** 37 small plugins instead of one channel strip.
-- **Offline.** No accounts, no license server, no telemetry. The audio never leaves the machine.
+- **Offline.** No accounts, no license server. The audio never leaves the machine. The plugins send no usage events and go online only when you click: a check for updates, a piano pack, a NAM model from a link. The installers, the piano download script and `sdsp-bus setup` each send one anonymous count per run; untick the box in the installer or set `SDSP_NO_STATS=1` to send nothing.
 - **Open.** MIT license, Rust, source on [GitHub](https://github.com/fortunto2/superduper-dsp).
 
 ## How it compares
@@ -223,5 +224,5 @@ New to this? Start with the musician's guide, [[creative-music-with-claude]].
 - [[project-superduperai]] — same SuperDuper brand; this is the audio-DSP arm of the portfolio, the products half of the consulting+products barbell.
 - [[project-kubizbeat]] — the **Kubyz** instrument here is the same Bashkir jaw-harp physical model that powers KubizBeat. Cultural-preservation DSP reused as a synth voice; shared physical-modeling code.
 - [[cli-first-testing]] — `sdsp-chain` and the WAV-audit tests are the CLI mirror of every plugin: if a DSP block works headless from the command line, it's decoupled from the GUI and the host.
-- [[privacy-as-architecture]] — native plugins, no accounts, no telemetry, no network. The audio never leaves your machine; same on-device-by-default stance as the rest of the portfolio.
+- [[privacy-as-architecture]] — native plugins, no accounts, online only when you click a download or an update check. The audio never leaves your machine; same on-device-by-default stance as the rest of the portfolio.
 - [[connectome-as-instrument]] — the fly connectome as a modulation source for this suite: ~2700 cells of the olfactory path run realtime on one core, and Kenyon-cell sparse coding is a non-repeating note generator that a Rust CLAP plugin can host directly

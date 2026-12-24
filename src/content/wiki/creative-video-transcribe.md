@@ -68,8 +68,9 @@ Editing needs more than sentences. With word timings the agent can:
 
 Both halves are public in [solo-factory](https://github.com/fortunto2/solo-factory): `solo:transcribe`
 runs locally (GPU on a Mac, per-chunk language, `.srt`, word timings, optional speaker labels) and
-`solo:video-edit` holds the editing rules that consume it. Nothing leaves the machine except a
-one-time model download.
+`solo:video-edit` holds the editing rules that consume it. The audio stays on the
+machine; the only download is the model, once. A cloud assistant then receives the transcript and
+any frames it reads.
 
 Sound and music: [[creative-video-sound]]. Getting films onto platforms:
 [[creative-video-shipping]]. The app version of all this: [[creative-video-with-claude]].

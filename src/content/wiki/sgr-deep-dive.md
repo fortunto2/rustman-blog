@@ -3,16 +3,16 @@ type: summary
 description: "Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series. Core: use Pydantic/Zod schemas as the interface between LLM and code — t..."
 title: "SGR complete guide — code examples, patterns, structured output"
 created: 2024-11-15
-updated: 2026-12-19
+updated: 2026-12-24
 tags: [sgr, llm, structured-output, pydantic, tool-calling, agents]
 publish: true
-index_line: "SGR takeaways (the 1855-line reference was folded into schema-guided-reasoning, Jul 2026). Cycle pattern, tool calling via Union types"
+index_line: "SGR takeaways; the full 1855-line guide ships with the /sgr skill in solo-factory. Cycle pattern, tool calling via Union types"
 cover: https://rustman.org/covers/sgr-deep-dive.webp
 ---
 
 ## Key Takeaways
 
-Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series; the reference itself was folded into [[schema-guided-reasoning]] in July 2026. Core: use Pydantic/Zod schemas as the interface between LLM and code — the model generates structured output conforming to typed schemas, replacing brittle string parsing.
+Takeaways from a 1855-line reference compiling Rinat Abdullin's Schema-Guided Reasoning (SGR) series. The full text ships with the `/sgr` skill in [solo-factory](https://github.com/fortunto2/solo-factory/blob/main/skills/sgr/references/sgr-full-guide.md); the short version is [[schema-guided-reasoning]]. Core: use Pydantic/Zod schemas as the interface between LLM and code — the model generates structured output conforming to typed schemas, replacing brittle string parsing.
 
 **Core pattern:** define Pydantic BaseModel → pass as `response_format` to OpenAI → get typed object back.
 

@@ -39,7 +39,7 @@ An alternative to Claude Code, built for my workflow:
 
 > "With agents, the more typed and strict the language, the better. Python is for humans — but IDEs aren't needed anymore."
 
-Also contains **sgr-agent** crate (v0.7) — the core library for building any Rust SGR agent. Structured output, function calling, agent loop, 3 agent variants.
+Also contains **sgr-agent** crate (v0.7) — the core library for building any Rust SGR agent. Structured output, function calling, agent loop, 5 agent variants.
 
 ## Usage
 
@@ -56,7 +56,7 @@ rust-code -p "improve yourself" --evolve     # self-evolution mode
 
 - **Interactive TUI** -- chat UI built with ratatui + crossterm
 - **SGR agent loop** -- typed tool execution with fallback chain (Gemini Pro -> Flash -> Flash Lite)
-- **22 built-in tools** -- file read/write/edit/patch, bash (fg + bg), search, git, memory, tasks, agent swarm, MCP, OpenAPI
+- **27 built-in tools** -- file read/write/edit/patch, bash (fg + bg), search, git, memory, tasks, agent swarm, MCP, OpenAPI
 - **Agent swarm** -- spawn child agents with roles, wait/cancel, parallel task execution
 - **Task management** -- persistent kanban board via `.tasks/*.md`
 - **Fuzzy file search** (`Ctrl+P`) -- nucleo-powered with live file preview
@@ -74,9 +74,9 @@ rust-code -p "improve yourself" --evolve     # self-evolution mode
 
 **SGR agent loop:** Schema-based tool dispatch, not string parsing. Pydantic-style schemas define the loop -- structured tool dispatch, validation, fallback chain. Implements [[tool-calling-four-layers|all four tool calling layers]] in Rust.
 
-**Providers:** Google AI (Gemini), Vertex AI, Anthropic, OpenRouter, Ollama (local). At least one must be configured.
+**Providers:** Google AI (Gemini), Vertex AI, OpenAI, Anthropic, OpenRouter, Ollama (local). At least one must be configured.
 
-**Agent core:** Built on [sgr-agent](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent), which uses [[project-openai-oxide|openai-oxide]] as the LLM transport. Same crate compiles to WASM for browser use.
+**Agent core:** Built on [sgr-agent](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent), which uses [[project-openai-oxide|openai-oxide]] as the LLM transport.
 
 ## TUI Shortcuts
 

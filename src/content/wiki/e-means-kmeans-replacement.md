@@ -3,6 +3,7 @@ type: concept
 title: "e-means: Meta FAIR's mini-batch replacement for k-means, and where we could use it"
 description: "What e-means is (Faiss 1.16.0, arXiv 2611.09501), the authors' numbers, and an honest map of where it would and would not help our own tools, from the evolutionary novelty filter to the mail index."
 created: 2026-12-04
+updated: 2026-12-24
 tags: [clustering, triggers, k-means, faiss, embeddings, vector-search, meta, shinka, solograph]
 source_url: "https://arxiv.org/abs/2611.09501"
 publish: true
@@ -92,7 +93,7 @@ Pull e-means in when one of these becomes true, and measure Lloyd (`faiss.Kmeans
   walks arithmetic progressions in a lattice and writes hits to buckets; the one
   nearest-neighbour use in lattice cryptanalysis (approximate search in SVP sieves such as
   G6K) belongs to a different sieve, for lattice schemes, not for RSA. See the cost work in
-  `docs/gnfs-gpu/JOURNAL.md` of the discovery-lab repo.
+  `docs/gnfs-gpu/JOURNAL.md` of the discovery-lab repo, on the branch `fortunto2/gnfs-gpu`.
 - **Weight palettization** (Core ML `mode="kmeans"`) is k-means on scalars: d=1 has exact
   and near-linear algorithms, so a mini-batch method buys nothing.
 - Picking special-q by expected yield looks like clustering but is a smooth regression on

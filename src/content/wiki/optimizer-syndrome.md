@@ -6,7 +6,7 @@ created: 2024-12-20
 updated: 2026-04-07
 tags: [decision-making, psychology, satisficing, happiness]
 publish: true
-source_path: "0-principles/stream-framework.md"
+source_path: "0-principles/archive/stream-framework.md"
 sources: [stream-framework-summary]
 links: [principles-card, ikigai-micro-joys]
 index_line: "Maximizers are less happy (Schwartz). Satisfice for low-stakes. Set limits upfront"

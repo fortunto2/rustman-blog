@@ -3,6 +3,7 @@ type: concept
 title: "Rust agent ecosystem -- who builds AI agents in Rust"
 description: "4 major Rust agent projects compared: ZeroClaw (30k stars, edge), IronClaw (11.8k, security), Moltis (2.6k, personal server), ZeptoClaw (589, ultra-light). Plus our sgr-agent stack."
 created: 2026-04-14
+updated: 2026-12-24
 tags: [agents, rust, open-source, comparison, ecosystem]
 publish: true
 index_line: "Rust agent landscape: ZeroClaw (30k, edge), IronClaw (11.8k, security), Moltis (2.6k, server), ZeptoClaw (589, ultra-light). Comparison + patterns to steal"
@@ -25,7 +26,7 @@ Source: [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97
 | [ZeptoClaw](https://github.com/qhkm/zeptoclaw) | 589 | ~6MB | ~6MB | 11 channels | 6 runtimes | Ultra-light, 50ms startup |
 | **sgr-agent** (ours) | -- | -- | -- | CLI | -- | Agent framework, SGR patterns |
 
-For comparison, Python agents: OpenClaw (~430K LoC, Node.js), Hermes Agent (76k stars, Python), NanoBot (Python).
+For comparison, Python agents: OpenClaw (~430K LoC, Node.js), Hermes Agent (263k stars in Nov 2026, Python), NanoBot (Python).
 
 ## What they have in common
 
@@ -54,11 +55,11 @@ Our approach is different. We don't build an agent server. We build the **framew
 ```
 openai-oxide        → LLM client (any Rust agent can use)
 sgr-agent-core      → Tool/Backend traits (any agent can implement)
-sgr-agent-tools     → 14 reusable tools (any agent can embed)
+sgr-agent-tools     → 16 reusable tools (any agent can embed)
 sgr-agent           → Agent loop with SGR patterns
 ```
 
-[[project-openai-oxide]] is already a crate on crates.io. The rejected Moltis PR (#521) was an attempt to prove this -- 888 lines replacing 5300. The architecture works, the social proof needs growing.
+[[project-openai-oxide]] is already a crate on crates.io. The rejected Moltis PR (#521) was an attempt to prove this: a 920-line provider added next to the built-in one. The architecture works, the social proof needs growing.
 
 The gap in our stack: no multi-channel (Telegram, Discord). No sandboxing. No deployment story beyond "run locally." These are the features that get Rust agents to 10k+ stars.
 
@@ -74,7 +75,7 @@ The gap in our stack: no multi-channel (Telegram, Discord). No sandboxing. No de
 - [big_model_radar#97](https://github.com/gsscsd/big_model_radar/issues/97) -- source comparison (repo 404 since Nov 2026)
 - [[moltis-rust-agent]] -- our Moltis contributions
 - [[agent-toolkit-landscape]] -- broader agent ecosystem (Python + Rust + JS)
-- [[hermes-agent]] -- top Python agent for comparison (76k stars)
+- [[hermes-agent]] -- top Python agent for comparison
 - [[buzz-agent-workspace]] -- Block's Buzz: Rust/Axum too, but a different species. These projects *run* the agent; Buzz is the room it runs in (Nostr relay, agent = keypair + membership)
 
 - See also: [[effect-ts-for-agents]] — Effect, the TypeScript reliability layer around execution, and when it is worth its learning curve.

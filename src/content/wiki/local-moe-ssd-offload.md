@@ -3,6 +3,7 @@ type: concept
 title: "Big MoE models on a normal Mac: SSD offload engines (Magnitude, Strata) and Qwen4 35B A3B"
 description: "Engines that keep a mixture-of-experts model across GPU memory, RAM and SSD: what the published numbers say, what the news posts got wrong, and what fits a 32 GB or 64 GB Mac."
 created: 2026-12-06
+updated: 2026-12-24
 tags: [local-llm, moe, mac, on-device, qwen, inference]
 expires: 2027-06-06
 superseded_by: local-models-now
@@ -86,8 +87,8 @@ unedited model is the safer default; the edit buys fewer refusals at a measurabl
 
 - Dense models gain little: every weight is used every token, so whatever sits on the SSD
   is read every token.
-- Prefill on Apple Silicon is 5-10x slower than on an RTX 5090, so long-document reading
-  costs minutes per 100k tokens on a Mac.
+- Prefill on Apple Silicon is 7x (M5 Pro) to 27x (M2 Pro) slower than on an RTX 5090 in the
+  table above: 100k tokens take about 1 to 3 minutes on a Mac, 7 seconds on the card.
 
 ## Learned from
 

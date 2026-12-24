@@ -3,6 +3,7 @@ type: concept
 title: "Running an open Jev on a Mac: Laya, measured"
 description: "Laya is an Apache 2.0 reproduction of TypeSafe's Jev decision model. We ran the multilingual checkpoint on an M5, ported it to ONNX and Core ML, and measured quality, size and latency: 13.7 ms per question on the GPU, 309 MB at int8, and Russian still needs a review gate."
 created: 2026-10-22
+updated: 2026-12-24
 tags: [local-models, open-weights, decision-models, coreml, onnx, apple-silicon, calibration]
 publish: true
 learned_from: "~/startups/active/laya-ane (measured 2026-09-20); vivekhaldar.com article; OC AI Builders Lightning Hackathon 21.10.2026"
@@ -28,7 +29,7 @@ I hand-labeled 12 smoke cases in English and Russian and made every variant pass
 | ONNX int8 | 10/12 | 2.38, decisions unchanged |
 | Core ML fp16 (GPU) | 10/12 | 0.06 |
 
-English went 9 of 9. Both misses are Russian, and one of them is the bad kind: "is this urgent?" answered 0.023 with 0.977 confidence on a message that was urgent. A calibrated model being confidently wrong is exactly the failure the calibration is supposed to prevent, so Russian output gets a human-review step until it is measured on a bigger set.
+English went 8 of 8, Russian 2 of 4. Of the two misses, one is the bad kind: "is this urgent?" answered 0.023 with 0.977 confidence on a message that was urgent. A calibrated model being confidently wrong is exactly the failure the calibration is supposed to prevent, so Russian output gets a human-review step until it is measured on a bigger set.
 
 The int8 row taught me something too. Quantization moved logits by up to 2.4, and every decision survived. Compare decisions, not raw logits.
 

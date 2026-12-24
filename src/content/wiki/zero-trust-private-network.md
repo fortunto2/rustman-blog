@@ -3,6 +3,7 @@ type: concept
 title: "A private network on Cloudflare Zero Trust instead of a VPN: tunnels, logins, SSH without keys"
 description: "How one person runs a private network on the free Cloudflare Zero Trust plan: publishing home services without open ports, logging in people and agents, SSH without shared keys, and machines reaching each other privately, with the traps I hit."
 created: 2026-11-05
+updated: 2026-12-24
 tags: [cloudflare, zero-trust, vpn, warp, tunnel, access, ssh, self-hosting, mcp, agents]
 publish: true
 feed: true
@@ -141,7 +142,7 @@ flowchart LR
 What I run (measured):
 
 - `warp-cli` on a VPS, enrolled into the same team as my Mac. The VPS gets a `100.96.x.x` address, and SSH to it needs no open port on the public interface. The VPS reaches a service on my home Mac at its private address and the traffic leaves the Mac, not the datacenter.
-- That is the reason to do it: search engines give captchas to datacenter IPs, so the VPS asks the home machine, which has a residential address. The cost is that it works only while the Mac is awake (the details are in [[agent-harness-and-always-on-gnome]]). A laptop that was asleep made SSH to it hang until the timeout.
+- That is the reason to do it: search engines give captchas to datacenter IPs, so the VPS asks the home machine, which has a residential address. The cost is that it works only while the Mac is awake (the details are in [[agent-harness-and-always-on-gnome]]). A laptop that was asleep made SSH to it hang until the timeout. *Since 27 Nov 2026 search runs on a small always-on server at home instead of the Mac: same residential address, no sleeping laptop.*
 - An ARM board on another home connection is enrolled the same way, for light jobs that should leave from that home's IP. Its profile uses a split tunnel in **Include** mode with only `100.96.0.0/12`. The rest of the internet goes out through that home's router (the trace showed `warp=off`), so none of its browsing lands in my logs. DNS still goes through my Gateway.
 - For machine-to-machine traffic to work, two settings must be on account-wide. **Gateway proxy for TCP** (set by API for me), and the dashboard toggle "Allow all Cloudflare One traffic to reach enrolled devices". The second one I could not find in the API or Terraform, so it is a click.
 - Enrolling a headless box: `warp-cli registration new <team>`, open `https://<team>.cloudflareaccess.com/warp` in a browser anywhere, copy the token from the success page and run `warp-cli registration token "com.cloudflare.warp://…"`.

@@ -3,6 +3,7 @@ type: concept
 title: "Gemini Decisions API (gemini-decision-1): Google's decision model, next to Jev"
 description: "Google's Decisions API scores yes/no, choice and rubric questions in one pass and returns calibrated probabilities with zero output tokens; it is the same class of model as Jev, hosted only."
 created: 2026-11-12
+updated: 2026-12-24
 tags: [structured-output, classification, calibration, routing, gemini, google, llm, decision-models]
 publish: true
 source_url: "https://aistudio.google.com/docs/decisions-api"
@@ -62,7 +63,7 @@ Status of each claim below: **verified** means read on a Google page (URL in `le
 | Price per MTok input | $0.10 | $0.042 (reported, see [[jev-system-one]]) |
 | Latency | 150-250 ms e2e (vendor) | 70-500 ms (reported); 247 ms p50 in Mike's 17-case run |
 | Input | text, image, audio, video, PDF | text and image |
-| Options per choice | up to 255 | weaker above 20 options (Laya card claim) |
+| Options per choice | up to 255 | no weakness known; Laya's card says Jev leads it above 20 options (0.870 vs 0.425 on Banking77) |
 | Weights | closed, hosted | closed, hosted |
 | Local copy | none | Laya, Apache 2.0, measured 13.7 ms on M5 GPU |
 

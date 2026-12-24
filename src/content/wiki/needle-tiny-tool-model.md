@@ -3,6 +3,7 @@ type: concept
 title: "Needle 2 — a 14MB model that only does tool calls"
 description: "Cactus Compute's 45M-parameter model ships as a single 14MB binary running in ~28MB of RAM. It does not chat: it picks tools, fills arguments, and extracts structured data, with a calibrated confidence score deciding when to escalate."
 created: 2026-08-25
+updated: 2026-12-24
 expires: 2027-02-25
 superseded_by: local-models-now
 tags: [on-device, small-models, tool-calling, ios, quantization, agents, privacy]
@@ -36,7 +37,7 @@ The `model-picker` track measured nine models on this app's own agent prompt and
 
 That is exactly and only what Needle does. The measurement already in the repo is the measurement Needle is built to win.
 
-It also changes the shape of [[claude-subscription-boundary]]'s access ladder. That plan's free rung is Apple's on-device model, which is free but conditional: eligible hardware, Apple Intelligence enabled, model downloaded — three distinct failure sentences the spec has to write. A 14MB binary in the bundle has no such conditions. It runs on the iPhone that cannot run Apple Intelligence, which is the phone whose owner currently gets nothing.
+It also changes how the app gives people a model. The plan has four rungs, least friction first: Apple's on-device model, our own subscription, one tap to connect an OpenRouter account, a pasted API key. A Claude or ChatGPT subscription is not among them, for the reasons in [[claude-subscription-boundary]]. The free rung is Apple's model, which is free but conditional: eligible hardware, Apple Intelligence enabled, model downloaded — three distinct failure sentences the spec has to write. A 14MB binary in the bundle has no such conditions. It runs on the iPhone that cannot run Apple Intelligence, which is the phone whose owner currently gets nothing.
 
 The honest version: this does not replace the ladder, it widens its bottom rung. Needle picks tools and extracts structure; it does not write the sentence that summarises a film. Escalation is the design, and the confidence head is what makes escalation principled rather than a guess.
 
@@ -51,7 +52,7 @@ The honest version: this does not replace the ladder, it widens its bottom rung.
 
 - [[apple-on-device-ai]] — the platform-provided on-device path, free but conditional on hardware and a settings toggle; Needle is the unconditional floor beneath it
 - [[bonsai-ternary-llm]] — the same compression thesis from the other direction
-- [[claude-subscription-boundary]] — the access ladder this widens at the bottom
+- [[claude-subscription-boundary]] — why a person's Claude plan cannot be one of the rungs
 - [[project-life2film]] — DirectorOS, where the agent's job is already scored on action schemas rather than prose
 - [[privacy-as-architecture]] — a model in the bundle makes the offline claim structural instead of a promise
 

@@ -6,7 +6,7 @@ created: 2026-11-01
 updated: 2026-12-24
 tags: [hub, tools, infrastructure, rust, cli, llm]
 publish: true
-index_line: "Hub: tools + infra. Rust (actix, awesome-rust, dano media checksums, deepwiki-rs C4 docs, RustFS 2.3x MinIO on small objects, JS toolchain rewritten in Rust/Go 10-100x), compute & models (measured burst CPU/GPU prices, LLM free tiers and startup credits, Codex OAuth proxy, RLHF book), terminal (tv fuzzy finder). Two-tool infra rule: infra-two-tools"
+index_line: "Hub: tools + infra. Rust (actix, awesome-rust, dano media checksums, deepwiki-rs C4 docs, RustFS 2.3x MinIO on small objects, JS toolchain rewritten in Rust/Go 10-100x), compute & models (measured burst CPU/GPU prices, LLM free tiers and startup credits, Codex OAuth proxy, RLHF book), terminal (tv fuzzy finder). Where things run: infra-two-tools"
 cover: https://rustman.org/covers/tools-and-infrastructure.webp
 ---
 

@@ -3,6 +3,7 @@ type: concept
 title: "ConsentShield: consent checked at the moment an agent takes your screen"
 description: "super{set} national renaissance hackathon (San Francisco, 22 Oct 2026, personal agents and data privacy track): an on-device gate that enforces consent per purpose before a cloud agent sees the screen, and why its zero-shot local model still hands three lines in ten to the human."
 created: 2026-10-26
+updated: 2026-12-24
 event_date: 2026-10-22
 github: fortunto2/consentshield
 demo_url: "https://fortunto2.github.io/consentshield/"
@@ -105,9 +106,10 @@ either. The rest is thinner:
 - **The model is zero-shot.** Laya was never calibrated on these seven categories; the roadmap's plan
   is to use the user's answers as labels. The day before, on one builder's routing cases, zero-shot
   Laya got about 9 of 17 and was never wrong while 90% sure. That supports a high bar, not this one.
-- **Line answers stay in the browser tab.** The web console sends your per-line answers with each
-  request; the MCP server never gets them, and a reload loses them. Only category consent persists in
-  the policy file.
+- **One click changes more than one line.** Answering a line in the web console also switches consent
+  for its whole category under that purpose (locked categories excepted), and that is what the policy
+  file keeps. The answer about the line itself stays in the browser tab: the MCP server never gets it,
+  so an agent still finds that unsure line held, and a reload loses it.
 - **It guards what it is asked for.** The gate sees the frames an agent requests through it. An agent
   that captures the screen some other way never meets it.
 

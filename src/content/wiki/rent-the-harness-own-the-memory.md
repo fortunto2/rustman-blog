@@ -3,6 +3,7 @@ type: concept
 title: "Rent the harness, own the memory: Rinat Abdullin's setup against mine, measured"
 description: "Six months of Rinat Abdullin's channel (Jun-Dec 2026) read against a month of my own agent sessions: what he does, what I already have, what the numbers say about my harness, and what changed the same day."
 created: 2026-12-09
+updated: 2026-12-24
 tags: [harness, agents, progressive-disclosure, executable-specs, context-engineering, company-brain]
 course_module: 2
 course_order: 1
@@ -10,7 +11,7 @@ publish: true
 learned_from: "t.me/llm_under_hood posts 857-1011 (142 posts, 2026-06-01..12-08); session review of 3325 transcripts, 9 Nov-9 Dec 2026 (harness/metrics)"
 cover_number: "82k"
 cover_label: "tokens loaded before the first answer"
-index_line: "Rinat Abdullin (llm_under_hood) vs my harness, Dec 2026. His rule: rent the core (Codex/Claude), own memory+tools; tree docs not skills; executable BDD specs (Given events/When command/Then events, 1k-7k specs/s); piecemeal growth; minimal reviewable slice; compaction dots (reset after many); preamble ~20k in Codex; CVE watcher agents (Mycroft/Sherlock) vs software registry; capture immutable, distill points at capture. Mine measured 9 Nov-9 Dec (3325 transcripts, 286 interactive): preamble median 82k (solopreneur 86k); 33% of sessions compact, corrections did NOT rise after compaction (8.3→6.1→6.7→4.7 per 100); corrections 7.2→6.3 per 100 msgs (regex ~45% precise), top theme scope creep; 18/74 solo skills used; 5 MCP servers 0 calls; Stop gate 68% UNKNOWN on json/md, never blocks; brain_start 3%, capture 49%. Done 09.12: data files parsed by syntax sensor, solopreneur CLAUDE.md 26.5→15.5 KB, compaction counter (advice at 5th), piecemeal line in CLAUDE.md, model candidates; open: harness-refactor#14-20, security-hardening#9"
+index_line: "Rinat Abdullin (llm_under_hood) vs my harness, Dec 2026. His rule: rent the core (Codex/Claude), own memory+tools; tree docs not skills; executable BDD specs (Given events/When command/Then events, 1k-7k specs/s); piecemeal growth; minimal reviewable slice; compaction dots (reset after many); preamble ~20k in Codex; CVE watcher agents (Mycroft/Sherlock) vs software registry; capture immutable, distill points at capture. Mine measured 9 Nov-9 Dec (3325 transcripts, 286 interactive): preamble median 82k (solopreneur 86k); 63% of human sessions compact (33% first published, headless runs mixed in), corrections did NOT rise after compaction (8.3→6.1→6.7→4.7 per 100); corrections 7.2→6.3 per 100 msgs (regex ~45% precise), top theme scope creep; 18/74 solo skills used; 5 MCP servers 0 calls; Stop gate 68% UNKNOWN on json/md, never blocks; brain_start 3%, capture 49%. Done 09.12: data files parsed by syntax sensor, solopreneur CLAUDE.md 26.5→15.5 KB, compaction counter (advice at 5th), piecemeal line in CLAUDE.md, model candidates; open: harness-refactor#14-20, security-hardening#9"
 cover: https://rustman.org/covers/rent-the-harness-own-the-memory.webp
 ---
 
@@ -80,7 +81,7 @@ them headless jobs, 286 interactive sessions. Scripts: `harness/metrics/`.
 |---|---|---|
 | Tokens before the first answer, interactive median | 82k (solopreneur 86k, others 65-68k) | four times his complaint |
 | Same, headless solopreneur jobs | 71.5k → 86.5k in a month | scheduled jobs carry the full interactive harness |
-| Interactive sessions that compact | 33% (12% three or more times), auto at ~367k | routine |
+| Human sessions that compact | 63%, auto at ~367k. Corrected on 24 Dec 2026: this row first said 33%, because sessions opened by headless jobs were counted in | routine |
 | Corrections per 100 human messages, by segment after compaction | 8.3 → 6.1 → 6.7 → 4.7 | **no rise**: his claim does not hold here |
 | Corrections per 100 human messages | 7.2 (Nov) → 6.3 (Dec) | regex ~45% precise, so flat to slightly down |
 | Top correction theme | "why X", "not needed": extra tools, bots, deliverables | scope creep, the piecemeal problem |

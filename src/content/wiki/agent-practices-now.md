@@ -9,9 +9,9 @@ tags: [harness, agents, autoresearch, memory, methodology, workflow, claude-code
 course_module: 1
 course_order: 1
 publish: true
-cover_number: "47 of 55"
-cover_label: "attempts that moved their number in the first 24-hour run"
-index_line: "LIVING page, rewritten in place (review by expires): THE single instruction for building an agent harness + workflow, superseding scattered pages. 10 blocks in order: program files + one CLAUDE.md layer; sensors + Stop gate (11/24 planted defects); registry topic=ball+next, self-closing items (--next required, 21-day nudge, 45-day drop); one memory layer any harness plugs into (Rinat: rent the harness, own the memory); every multi-attempt task a loop (metric, fixed evaluator, ledger, keep/revert, Karpathy); autonomous run in fresh sessions (precheck, 45-min goal ticks, ideas.jsonl self-improvement; hourly in the trial, daily since 22 Dec; first 22 ticks: 55 attempts, 47 improved, ~0.3% of a week per tick); END.md last act + tab cleanup; outcomes before output (one analytics pass a day); nightly Dream (session fan-out on Haiku; Sunday full pass: memory, methodology) + weekly retro (corrections per 100 msgs, preamble tokens); entropy down; human attention is the bottleneck (max 5 waiting, one morning digest). Start in one afternoon: program + ledger + cron. Retired: evolve log, separate mirror, long single sessions, plans written once, pings per event"
+cover_number: "56 of 60"
+cover_label: "attempts kept in the first 24-hour run"
+index_line: "LIVING page, rewritten in place (review by expires): THE single instruction for building an agent harness + workflow, superseding scattered pages. 10 blocks in order: program files + one CLAUDE.md layer; sensors + Stop gate (11/24 planted defects); registry topic=ball+next, self-closing items (--next required, 21-day nudge, 45-day drop); one memory layer any harness plugs into (Rinat: rent the harness, own the memory); every multi-attempt task a loop (metric, fixed evaluator, ledger, keep/revert, Karpathy); autonomous run in fresh sessions (precheck, 45-min goal ticks, ideas.jsonl self-improvement; hourly in the trial, daily since 22 Dec; first 24 h: 21 of 23 ticks moved their number, 56 of 60 attempts kept, ~0.33% of a week per tick); END.md last act + tab cleanup; outcomes before output (one analytics pass a day); nightly Dream (session fan-out on Haiku; Sunday full pass: memory, methodology) + weekly retro (corrections per 100 msgs, preamble tokens); entropy down; human attention is the bottleneck (max 5 waiting, one morning digest). Start in one afternoon: program + ledger + cron. Retired: evolve log, separate mirror, long single sessions, plans written once, pings per event"
 learned_from: "every-task-is-a-loop, rent-the-harness-own-the-memory, self-improving-harness, run-24h ledger 10-11 Dec 2026"
 cover: https://rustman.org/covers/agent-practices-now.webp
 ---
@@ -160,8 +160,8 @@ finished" (no `.tick-done` since the last go).
 **Start:** `run.md`, `ledger.jsonl`, and a cron or Orca automation with the precheck.
 
 **Works when:** the share of ticks that reached their goal holds or rises. First 24-hour trial,
-10-11 Dec 2026: 22 ticks, 55 attempts, 47 improved their number, 52 kept, 29 program ideas, about
-0.3% of a weekly subscription per tick.
+10-11 Dec 2026: 21 of 23 ticks moved their number, 56 of 60 attempts were kept, 22 ticks
+left an idea for the program, about 0.33% of a weekly subscription per tick.
 
 **How I do it:** an Orca automation on the Mac (`harness/automations/run.md`, precheck `run-precheck`):
 hourly in the 24-hour trial, then every 2 hours, and once a day at 12:05 since 22 Dec 2026. Any other recurring loop is made by one command, `new-loop <name>`,
@@ -263,15 +263,16 @@ the need, not before.
 
 ## Evolution: what we tried, dropped, and what replaced it
 
+A change to the program that changes the method updates this page in the same commit;
+`scripts/wiki_expiry.py --check` says when the page is due.
+
 One place for the history of this page: a practice we drop moves here with the date and the reason.
 Dates are commits or the "Replaced" rows of the other `*-now` pages.
 
 | Date | Was | Now | Why |
 |---|---|---|---|
-| 2026-02 | solograph as a code graph (FalkorDB, Cypher) plus embeddings over notes | (see 2026-10-26, 2026-10-27) | the first memory, built 7-8 Feb |
-| 2026-10-26 | vector search over notes and sessions | BM25 over SQLite FTS5, with RU/EN aliases | the vector index found 0 of 39 known sessions in its top 5; FTS5 found 32 |
+| 2026-10-26, graph 10-27 | solograph as a code graph (781k call edges) plus embeddings over notes and sessions | BM25 over SQLite FTS5 with RU/EN aliases, a symbol index across repos, Grep inside one | vectors found 0 of 39 known sessions in the top 5 (their index was stale), FTS5 32; five graph calls in four months, none structural ([[solograph-rebuilt-one-binary]]) |
 | 2026-10-26 | PostHog | own cookieless analytics ([[superduper-analytics]]) | our own stack became the default (commit of 26 Oct) |
-| 2026-10-27 | call graph in solograph (781k edges) | Grep inside a repo, solograph's symbol index across repos | agents asked it nothing structural in four months: 5 calls |
 | 2026-11-23 | self-hosted SearXNG as the primary web search | built-in WebSearch, SearXNG for engine-specific queries | owner's call; SearXNG kept where it is better |
 | 2026-12-06 | the STREAM decision prompt and four principle files nobody re-read | one principles card, each rule with its check | the files were unread; a card is read weekly |
 | 2026-12-09 | a cross-project evolution log of defects | the improve queue, drained weekly by the retro; per-run ledgers | it logged the same defect 4-7 times and was not written after April |
@@ -298,19 +299,4 @@ Dates are commits or the "Replaced" rows of the other `*-now` pages.
 | [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | each session starts from a progress file, a feature list and git; the ledger and registry play those roles here |
 | [Karpathy's autoresearch](https://github.com/karpathy/autoresearch) | a program file, a fixed time budget per experiment, keep or revert by one number, a results log |
 
-## How this page is kept
-
-- A daily wiki loop reconciles this page with the live programs: drift fixed, numbers updated, a
-  dropped practice moved to "Evolution". Dream files an item for it when a program changed.
-- A program change that changes the method updates this page in the same commit.
-- `expires` is checked by `scripts/wiki_expiry.py --check`; red means rewrite in place, then move
-  `updated` and `expires`.
-
-## Learned from
-
-The method was assembled over November-December 2026 from two months of measured agent work
-([[every-task-is-a-loop]]), six months of Rinat Abdullin's channel ([[rent-the-harness-own-the-memory]]),
-a self-improving-harness paper mapped onto our loops ([[self-improving-harness]]), and the first
-24-hour autonomous run (10-11 Dec 2026: 21 of 23 hourly ticks moved their number, 56 of 60 attempts kept,
-~0.33% of a laptop week per tick, so the permanent loop started at every 2 hours). How the pieces are wired in our own stack:
-[[agent-stack]].
+How the pieces are wired in our own stack: [[agent-stack]].

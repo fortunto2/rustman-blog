@@ -3,6 +3,7 @@ type: concept
 title: "Running production with agents: make the mistake impossible, not forbidden"
 description: "Notes from a Rootly panel in San Francisco on 27 Oct 2026 with PostHog, WorkOS, NVIDIA and Replit: the bottleneck moved from writing code to judging it, delegation follows reversibility, and how I build a solo harness on the same idea, with an iPhone app as the worked example."
 created: 2026-10-28
+updated: 2026-12-24
 event_date: 2026-10-27
 tags: [talk, agents, sre, incidents, code-review, harness, security, open-source, ios, sf]
 publish: true
@@ -59,6 +60,8 @@ Most of this I already run as one person; the panel is a good audit of where I s
 - **Review intent.** `/solo:plan` writes the spec, nothing checks the build against it. Fix: `/build` ends by mapping each success criterion to the test that proves it.
 - **Synthetic tests are my staging.** A green synthetic suite missed a 96 kHz recording that broke at the outro seam; only the gate that measured the real file caught it. Fix: one real-footage case in every media gate.
 - **Be startable by an agent.** For my products that is a page an agent can install, authenticate and call from, checked with `seo agent-audit`.
+
+*Update, 24 Dec 2026:* two of these exist now. A PreToolUse hook stops a force-push, a remote branch delete, a recursive `rm` outside scratch folders and `gh … delete`, and logs every match. The end-of-turn check reports a change over 1,500 lines as "split it"; it is a report, not a block.
 
 One disagreement. For a solo builder, "architecture is the last human domain" matters less than "refactoring got cheap": a wrong early design costs a weekend, so the error to avoid is slowness, except at the one-way doors.
 

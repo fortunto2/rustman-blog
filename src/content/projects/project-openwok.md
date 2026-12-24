@@ -3,12 +3,13 @@ type: project
 title: "OpenWok — transparent food delivery platform"
 description: "Open-source food delivery with transparent pricing, Dioxus fullstack (SSR + WASM), Rust monorepo, Cloudflare Containers deploy."
 created: 2026-03-01
+updated: 2026-12-24
 tags: [project, open-source, rust, wasm, dioxus, food-delivery, cloudflare]
 project_type: product
 publish: true
 source_url: "https://github.com/fortunto2/OpenWok"
 github: fortunto2/OpenWok
-index_line: "OpenWok: open-source food delivery. Dioxus fullstack (SSR+WASM), transparent pricing, Cloudflare Containers, self-hosted path, QR payments (SEPA/EMVCo/SWIFT/crypto), privacy-first, AI-agent compatible"
+index_line: "OpenWok: open-source food delivery. Dioxus fullstack (SSR+WASM), transparent pricing, Cloudflare Containers, self-hosted path, Stripe payments, privacy-first, AI-agent compatible"
 cover: https://rustman.org/covers/project-openwok.webp
 ---
 

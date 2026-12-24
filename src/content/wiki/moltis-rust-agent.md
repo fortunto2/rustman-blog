@@ -3,6 +3,7 @@ type: concept
 title: "Moltis -- personal agent server in Rust"
 description: "2.6k-star Rust agent server: sandboxed execution, multi-channel (Telegram, Discord, WhatsApp), MCP tools, memory. Our contributions: reqwest bump merged, openai-oxide provider rejected (trust issue)."
 created: 2026-04-14
+updated: 2026-12-24
 tags: [agents, rust, tools, open-source, contributions]
 publish: true
 source_url: "https://github.com/moltis-org/moltis"
@@ -34,14 +35,14 @@ Three PRs submitted ([all PRs](https://github.com/moltis-org/moltis/pulls?q=is%3
 
 **#488 merged** -- straightforward dependency bump. Greptile flagged Cargo.lock regeneration and missing `query` feature, both fixed.
 
-**#521 rejected** -- 888-line provider replacing their 5300-line openai.rs + openai_compat.rs. Full tool calling, WebSocket streaming, Responses API. 10 commits addressing every Greptile finding. Maintainer `@penso` closed with: *"not confident adding another lib which I'm not sure will be supported long term, for no new features in Moltis."*
+**#521 rejected** -- a 920-line provider next to their own OpenAI one, chosen by a config section; nothing of theirs was removed. Full tool calling, WebSocket streaming, Responses API. 10 commits addressing every Greptile finding. Maintainer `@penso` closed with: *"not confident adding another lib which I'm not sure will be supported long term, for no new features in Moltis."*
 
 Fair feedback. For a 2.6k-star project, adding a dependency on a 23-star crate is a risk. The path forward: grow openai-oxide's user base, hit v1.0, come back when the trust equation changes.
 
 ## Lessons for open source contributions
 
 1. **Dependency PRs need social proof.** Code quality alone doesn't sell a new dependency. Stars, downloads, other users matter.
-2. **Feature flags lower the bar.** We offered `provider-openai-oxide` as opt-in, not a replacement. Still not enough.
+2. **A feature flag only lowers the bar if it is off by default.** We put `provider-openai-oxide` behind a flag and then added it to the default set, so every Moltis build would have carried the new dependency.
 3. **reqwest bumps are easy wins.** Housekeeping PRs get merged when feature PRs don't. Now we're a contributor, which helps future PRs.
 4. **Greptile review is thorough.** Their bot found real issues (Cargo.lock not regenerated, missing features, triple reqwest versions). Good signal for CI quality.
 
@@ -51,7 +52,7 @@ Fair feedback. For a 2.6k-star project, adding a dependency on a 23-star crate i
 |---|---|---|
 | Agent loop | moltis-agents (5K LoC) | sgr-agent (Rust) |
 | LLM client | async-openai (+ our rejected openai-oxide) | openai-oxide |
-| Tools | moltis-tools (21.9K, sandboxed) | sgr-agent-tools (14 tools, FileBackend trait) |
+| Tools | moltis-tools (21.9K, sandboxed) | sgr-agent-tools (16 tools, FileBackend trait) |
 | Memory | SQLite + FTS + vectors | Solograph (SQLite FTS5, no vectors) |
 | Channels | Telegram, Discord, WhatsApp, Teams | CLI only (for now) |
 | Deployment | Single binary, Docker, Fly.io | Local |

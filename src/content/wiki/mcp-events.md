@@ -73,7 +73,7 @@ What polls on a timer in our stack (read from `control-bot/bin/tg-jobs.sh`, `har
 | calwatch (`cal-watch.py`, 3 Google accounts, T-60 and T-15 warnings) | 5 min | no |
 | ask (`agent-inbox.py`, GitHub issues to `claude -p`) | 5 min | only when an issue is queued |
 | saved (his Saved messages) | 5 min | only when new |
-| sweep, standup, channel, pulse | slots, hourly or daily | yes, every slot |
+| sweep, standup, channel, pulse | slots: sweep every two hours by day, the others once or twice a day | yes, every slot |
 | doctor | 30 min | no |
 | orchestrator tick (cron prompt: tail `tg-jobs.log`, calendar look-ahead) | 30 min | yes, every tick, empty most of the time |
 

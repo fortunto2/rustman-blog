@@ -1,8 +1,9 @@
 ---
 type: project
-description: "Virtual jaw harp (kubyz/vargan) synthesizer for iOS. Physics-based sound engine, multiple tunings from Bashkir, Yakut, Vietnamese traditions. Cultural preservation through technology."
+description: "Virtual jaw harp (kubyz/vargan) synthesizer for iPhone with a drum sampler and a step sequencer: a physics-based sound engine with Bashkir, Yakut and Vietnamese presets."
 title: "KubizBeat — Bashkir kubyz instrument app"
 created: 2025-03-01
+updated: 2026-12-24
 tags: [creative, project, ios, kubyz, music, culture, bashkir]
 project_type: app
 publish: true
@@ -25,19 +26,17 @@ Physics-based synthesis capturing the overtone-rich timbres of real jaw harps. M
 - **Yakut khomus** — bright, metallic character
 - **Vietnamese dan moi** — delicate, high-pitched harmonics
 
+Around the harp there is a small beat machine: a sampler with nine pads (import WAV, CAF or SFZ, or record from the microphone), a 16-step sequencer at 60-160 BPM and a pattern generator.
+
 ## Interface
 
 - **Touch controls** — tap to pluck, slide for pitch bending
-- **Multitouch** — overtone selection and resonance shaping
+- **XY pad** — morphs between five vowels, the way a player shapes the mouth
 - **Designed for expressive playing** — not a toy, a real instrument
 
 ## Effects
 
-Built-in reverb, delay, and modulation. Range from traditional acoustic timbres to experimental electronic textures.
-
-## Recording & Sharing
-
-Export as WAV or MP3. Share directly to SoundCloud, Instagram, TikTok. DAW import for music production.
+Reverb, stereo delay and a limiter on the master.
 
 ## Why This Exists
 
@@ -45,15 +44,15 @@ Intersection of personal roots (Bashkortostan), technology, and cultural preserv
 
 ## Stack
 
-Swift + SwiftUI + AVAudioEngine. On-device audio synthesis, no server, no internet required. [[privacy-as-architecture|Privacy-first]] — no registration, no data collection.
+Swift + SwiftUI + AudioKit, iOS 17 and later; version 1.2 since June 2026, free. The sound is made on the device and plays offline ([[privacy-as-architecture]]). No account; the app sends usage events (such as a launch) to our own analytics.
 
 ## Links
 
 - [App Store](https://apps.apple.com/app/jaw-harp-synth/id6758465213)
-- [Product page on SuperDuperAI](https://superduperai.co/product/jaw-harp-synth)
+- [Product page on SuperDuperAI](https://superduperai.co/products/jaw-harp-synth/)
 - [[origin-story]] — roots in Bashkortostan
 - [[one-pain-one-feature-launch]] — niche product: one instrument, one app
 - [[portfolio-approach]] — niche cultural app in the portfolio
 - [[creative-music-with-claude]] — playing the kubyz from REAPER through Claude, alongside the rest of the plugins
 - [[project-superduper-dsp]] — the same kubyz physical-modeling engine ships as the **Kubyz** synth in the desktop CLAP plugin suite (Rust), reused from iOS into a DAW instrument
-- [[project-kubyz-breaker]] — the kubyz on hardware: FM-1 firmware that chops recordings of a real kubyz into breaks, with the recordings as a free CC BY sound pack
+- [[project-kubyz-breaker]] — the kubyz on hardware: FM-1 firmware that chops recordings of a real kubyz into breaks, with the recordings as a free sound pack for your own music, commercial included (its [licence](https://github.com/fortunto2/kubyz-breaker/blob/main/breaks/LICENSE.md) forbids reselling the recordings as a pack)

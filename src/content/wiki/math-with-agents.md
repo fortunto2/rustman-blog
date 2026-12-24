@@ -32,7 +32,7 @@ Checked on **24 December 2026** against Tao’s pages [45a](https://teorth.githu
 | Erdős #757, general bound | no bound of ours; we replayed 7/13 and 6/11* | not applicable | 29/53* (N. Tiruviluamala, 18 Dec), awaiting replay |
 | [[erdos-757-independent-verification]] | checked through 27 points, partial at 29, [v6](https://doi.org/10.5281/zenodo.25139833); H. Turcotte computed these first | none that I can cite | |
 | [[work-pbk-density]] | ten inequalities for five bases, [v2](https://doi.org/10.5281/zenodo.25206022) | none that I can cite | |
-| [[work-lean-formalizations]] | registered on [[venue-palomar]] 18 Dec | registry checks, trust “high” | |
+| [[work-lean-formalizations]] | registered on Palomar 18 Dec | registry checks, trust “high” | |
 | [[work-f7-free-census]] | [dataset](https://doi.org/10.5281/zenodo.25184124), [note](https://hexagonmath.org/2612.04017) | none that I know of | |
 | [[work-six-replays]] | [note, v3](https://doi.org/10.5281/zenodo.25395985), with one known error | checks of others’ work | |
 | [[work-romanoff-survey]] | 13 matches in 16 finite checks | none that I can cite | |
@@ -96,7 +96,7 @@ flowchart TD
 
 Lean is a proof assistant. Its kernel checks a proof against a precise statement. We can ask it to justify the reduction from an infinite question to a finite calculation, prove the identities used by the checker, or check a specific value. Those are different amounts of work.
 
-For base two Lean checks a numerical upper bound of **0.4925**. The sharper decimal in Tao’s table still relies on the numerical program. For bases 3, 5, 6, 7 and 10, the formal proofs cover finite identities used in the calculation. Both projects are registered on [[venue-palomar]].
+For base two Lean checks a numerical upper bound of **0.4925**. The sharper decimal in Tao’s table still relies on the numerical program. For bases 3, 5, 6, 7 and 10, the formal proofs cover finite identities used in the calculation. Both projects are [[work-lean-formalizations|registered on Palomar]].
 
 ## Check other people’s work too
 

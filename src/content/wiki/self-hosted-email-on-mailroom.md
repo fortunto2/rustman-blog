@@ -3,6 +3,7 @@ type: guide
 title: "Our email stack: self-hosted Mailroom on Cloudflare and Amazon SES"
 description: "How a one-person company runs newsletters, transactional mail, website forms and a shared inbox on an open-source Resend-style app (Mailroom) hosted on Cloudflare Workers, sending through Amazon SES, with the dashboard behind Cloudflare Zero Trust and every send by an agent behind a human approval."
 created: 2026-12-06
+updated: 2026-12-24
 tags: [email, mailroom, ses, cloudflare, zero-trust, warp, forms, analytics, agents]
 related: [mail-domains-for-a-product, forms-into-shared-inbox]
 source_url: "https://github.com/RVP97/mailroom"
@@ -22,8 +23,8 @@ for: Cloudflare Workers and Amazon SES, at SES prices (cents per thousand emails
 - **[Mailroom](https://github.com/RVP97/mailroom)** by RVP97 (MIT), an open-source, Resend-compatible
   email app (API, dashboard, inbox, automations, newsletters, sign-up forms), on Cloudflare Workers
   with D1. Mail goes out and comes in through Amazon SES. We run a thin
-  [fork](https://github.com/fortunto2/mailroom): our own changes are few, marked in code, and offered upstream as
-  pull requests; a weekly job test-merges upstream in a throwaway worktree and reports green, red or
+  [fork](https://github.com/fortunto2/mailroom): our own changes are few and listed in its
+  [FORK.md](https://github.com/fortunto2/mailroom/blob/main/FORK.md), and the generally useful ones go upstream as pull requests; a weekly job test-merges upstream in a throwaway worktree and reports green, red or
   conflicts before anything touches the real branch.
 - **One organization, a brand per product.** A brand has its own SES tenant, reputation, domains,
   suppressions, contacts and inbox, so one product's bad week never pauses another's mail. One login

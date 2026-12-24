@@ -39,7 +39,7 @@ relative to the clone, so a fresh clone alone does not build.
 - **Live mode** — real-time STT with speaker labels (You: cyan, Them: yellow), rolling summary during call
 - **Analysis** — LLM-powered summary, action items, mood, themes. Generate follow-up email with one key
 - **Agent chat** — conversational search across all past calls
-- **Audio recording** — WAV (16-bit PCM mono) saved alongside transcripts
+- **Audio recording** — Opus (mono, about 11 MB an hour) saved alongside transcripts; WAV when ffmpeg with Opus is not installed
 - **Export** — markdown, JSON, clipboard. Play back recordings
 - **Local LLM** — `--local` flag uses Ollama instead of cloud
 

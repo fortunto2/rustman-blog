@@ -3,6 +3,7 @@ type: concept
 title: "ShinkaEvolve -- LLM-powered evolutionary code discovery"
 description: "Framework from Sakana AI: evolve code with LLMs as mutation operators. Multi-island populations, archive-based selection, meta-evolution of prompts. Won ICFP 2025 contest."
 created: 2026-04-14
+updated: 2026-12-24
 tags: [agents, evolution, ai, tools, open-source, optimization]
 publish: true
 source_url: "https://github.com/SakanaAI/ShinkaEvolve"
@@ -52,7 +53,7 @@ Three patch types keep diversity: small diffs for local search, full rewrites fo
 
 ## How we use it
 
-Our skills (`/shinka-setup`, `/shinka-run`, `/shinka-inspect`, `/shinka-convert`) wrap ShinkaEvolve for agent-bit prompt evolution and code optimization. The `prompts/system.md` in agent-bit was evolved through ShinkaEvolve runs.
+Our skills (`/shinka-setup`, `/shinka-run`, `/shinka-inspect`, `/shinka-convert`) wrap ShinkaEvolve for prompt evolution and code optimization. In agent-bit it stayed a scaffold: `prompts/system.md` reloads without a rebuild so that evolution runs could change it, but no evolved prompt was ever merged.
 
 This is the production implementation of [[agent-patterns-stream2|self-evolution]]: the fixed/mutable partition. System prompt is mutable, tool definitions are fixed. ShinkaEvolve searches the mutable space.
 

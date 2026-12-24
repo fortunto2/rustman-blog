@@ -9,6 +9,7 @@ course_module: 3
 course_order: 10
 learned_from: "harness-core watch tool (moved into the core 2026-12-18 from two profiles' versions), the personal profile's runner"
 index_line: "Watch = 3-7 days of http/cmd checks after a prod change; a failure pages once a day, the last day runs a final check (green closes as verified, red stays open). Runner: the laptop every 30 min (inside an existing automation's precheck, 0.13 s) or a box. harness-core cli/watch, `<profile> watch add|run|list|done`"
+cover: https://rustman.org/covers/post-deploy-watches.webp
 ---
 
 # Post-deploy watches

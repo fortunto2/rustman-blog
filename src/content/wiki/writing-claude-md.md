@@ -3,7 +3,7 @@ type: concept
 title: "Writing effective CLAUDE.md files"
 description: "Patterns for writing agent instruction files. Karpathy's 4 principles (241k stars), our hierarchical approach, what works, what doesn't. Quality Gate, progressive disclosure, refs over inline."
 created: 2026-04-14
-updated: 2026-12-17
+updated: 2026-12-24
 tags: [agents, context-engineering, methodology, claude-code]
 course_module: 1
 course_order: 3
@@ -35,9 +35,9 @@ These are good defaults. But they're generic. A project-specific CLAUDE.md needs
 We use a 3-level hierarchy that Claude Code loads automatically:
 
 ```
-~/.claude/CLAUDE.md              (179 lines) — who I am, stack, coding style
-~/startups/CLAUDE.md             (66 lines)  — workspace navigation
-~/startups/solopreneur/CLAUDE.md (196 lines) — KB commands, wiki, CRM, search
+~/.claude/CLAUDE.md              (~200 lines) — who I am, stack, coding style
+~/startups/CLAUDE.md             (~70 lines)  — workspace navigation
+~/startups/solopreneur/CLAUDE.md (~200 lines) — KB commands, wiki, CRM, search
 ```
 
 Both large files are over the ~100-line rule below; the project file was cut from 408 lines by moving detail into linked files.

@@ -1,9 +1,9 @@
 ---
 type: summary
-description: "1,012-line reference document applied to every project regardless of stack. Injected into PRDs during generation. Covers: SOLID, DRY (but Rule of Three), KISS,..."
+description: "Reference document applied to every project regardless of stack. Injected into PRDs during generation. Covers: SOLID, DRY (but Rule of Three), KISS,..."
 title: "Universal Development Principles — every project, any stack"
 created: 2026-04-07
-updated: 2026-10-27
+updated: 2026-12-24
 tags: [dev-principles, tdd, ddd, solid, clean-arch, sgr, agents, methodology]
 course_module: 5
 course_order: 1
@@ -15,7 +15,7 @@ cover: https://rustman.org/covers/dev-principles-summary.webp
 
 ## Key Takeaways
 
-1,012-line reference document applied to every project regardless of stack. Injected into PRDs during generation. Covers: SOLID, DRY (but Rule of Three), KISS, TDD (when/when not), DDD (bounded contexts, aggregates, ubiquitous language), Clean Architecture (deps point inward).
+Reference document applied to every project regardless of stack. Injected into PRDs during generation. Covers: SOLID, DRY (but Rule of Three), KISS, TDD (when/when not), DDD (bounded contexts, aggregates, ubiquitous language), Clean Architecture (deps point inward).
 
 **CLI-first testing:** every project has CLI mirroring core logic. CLI uses same modules as UI (DRY). Must work without LLM/network. `make integration` — mandatory Makefile target. If logic works through CLI, it doesn't depend on UI framework.
 

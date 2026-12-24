@@ -72,9 +72,9 @@ the good loop kept moving its own ruler.
    reverted attempt is data.
 4. **Entropy budget beside the metric.** Net lines, files and dependencies from git, on every
    ledger line. "Too much" was my most common correction; a number shown before I say it is cheaper.
-5. **The plan is live.** A session's plan is a registry topic whose items it adds, re-plans and
-   closes as it goes. Events go to the log, tasks go to items, and an item the session touched is
-   handed back to it at the end of the turn until it is done or says whom it waits on.
+5. **The plan is live.** It is a registry topic whose items the session adds, re-plans and closes as it
+   goes; an item it touched comes back at the end of the turn until it is done or says whom it waits
+   on ([[harness-registry]]).
 6. **State outlives the context.** After a compaction the active ledger's last lines come back
    into the context by a hook.
 7. **The roadmap is derived.** Loss terms ranked by weight, the open bets under each with their
@@ -118,4 +118,4 @@ keep/revert decision, and the next turn closes it.
   experiment (tokens before the first word: 67.2k, of which MCP servers 15.9k).
 - [[evaluator-first]]: why the evaluator decides between a record and an overfit.
 - [[rent-the-harness-own-the-memory]]: what I took from Rinat Abdullin's posts.
-- [[agent-stack]]: how the registry, the brain, solograph and swarm join, and the one queue of asks.
+- [[agent-stack]]: how the parts join.

@@ -3,6 +3,7 @@ type: concept
 title: "ScreenShield: DLP for screen recordings, and what the other 77 projects built"
 description: "Cyberdefense Hackathon (tokens&, AWS Builder Loft, San Francisco, 9 Oct 2026): a one-day Rust build that blurs secrets in a live video stream took 3rd of 78 as the only video project, and two of its pitched mechanisms turned out weaker than the slides."
 created: 2026-10-26
+updated: 2026-12-24
 event_date: 2026-10-09
 github: fortunto2/screenshield
 video_url: "https://youtu.be/qZVPiqBWxJg"
@@ -26,7 +27,7 @@ running path, and the ClickHouse figures were measured on 6 million synthetic ro
 
 ## The short version
 
-- **Video was an empty lane.** 29 of the 78 projects guarded AI agents at runtime and 14 ran find, fix,
+- **Video was an empty lane.** 29 of the 73 projects listed that afternoon guarded AI agents at runtime and 14 ran find, fix,
   verify, open a PR. Nobody else read screens or cameras.
 - **Keep the model out of the hot path.** OCR plus regexes blur on the device in 0.3 to 0.8 seconds per
   keyframe; the agent works on the archive, where it can be slow and gets reviewed.
@@ -156,7 +157,7 @@ Written from my notes of the day (up to the result), the submission and architec
 reviewer agent's list of open issues, and the public repo's code, re-read on 26 October. At 16:40 I
 scraped the [project gallery](https://tokensand.com/cyberhack/projects) and read one-liners, tool
 tags, and the repos and videos where I opened them, so the section on other teams is a read of the
-pitches, not a code review. Six more projects arrived after that scrape, for 78 in the end.
+pitches, not a code review. Six more projects arrived after that scrape and one was withdrawn, for 78 in the end; the counts by theme are from the 73.
 
 That reuse: [[superset-hackathon-consentshield-2026]] installs ScreenShield's OCR helper with `brew` and
 copies its detectors. The same "brake outside the model" showed up across the eight finalists at

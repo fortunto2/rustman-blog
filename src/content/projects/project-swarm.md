@@ -40,9 +40,7 @@ and MIT: [github.com/fortunto2/swarm](https://github.com/fortunto2/swarm).
 | Who decides "done" | the gate: claimed files, no weakened tests, the repo's test command, optional review |
 | What it never does | push to a remote, put a model in the dispatch loop, wrap a subscription's login in a proxy |
 | Where it runs | one coordinator (SQLite) on an always-on box; laptops dial in as nodes |
-| First numbers | 14 tasks on two profiles, 12 merged, 8 of them within two attempts |
 | Status (2026-12-24) | two parts in use: the gated queue, and `swarm ask` for one-off questions to another model |
-| When it pays | a batch of independent tasks a test can check. Not one-off work: it spends the same quota |
 
 ## Ask any model, without a task
 
@@ -118,7 +116,8 @@ The gate is the whole point. It runs in a throwaway worktree, in this order:
 
 1. **Static checks.** Every changed file is inside the task's claims. No test was deleted,
    skipped, focused, or quietly neutralised (a `TestMain` that exits, a pytest collection
-   hook, a test file that shrank).
+   hook). A test file that shrank, or a change to a file that configures agents, CI or git,
+   is a warning by default and a failure under `strict`.
 2. **The repo's own test command**, killed as a process group on timeout. A failed command
    is rerun once, and the rerun is reported, because a flaky test should be visible rather
    than silently forgiven.
@@ -153,7 +152,8 @@ worker, and then mutation testing. The parts worth repeating:
 
 The software has two safety levels. The default, `trusted`, keeps every guard against mistakes. Everything that treats
 the worker as an attacker (the OS sandbox, user-level settings only, an environment
-allowlist, files required on every task) sits behind `safety = "strict"`, for the night a
+allowlist, files required on every task, a failed gate for a shrunken test file or a change to
+agent, CI or git configuration) sits behind `safety = "strict"`, for the night a
 swarm runs code nobody vouched for.
 
 ## One queue, several machines
@@ -210,14 +210,13 @@ flowchart TB
   S -- "on_status hook (fast)<br/>hourly reconcile (correct)" --> T
 ```
 
-`swarm task add --topic <id>` ties a task to a topic. A status hook writes each transition
-into the topic, and an hourly job reconciles from swarm's own task list, because a hook can
-be lost (a 15-second timeout, a daemon restart). Both are idempotent. The first end-to-end
-run on 17 November went `started`, then `delivered` with its commit, into the topic's log
-without a person touching it. The whole model is in [[company-brain]].
+`swarm task add --topic <id>` ties a task to a topic. The first end-to-end run on 17 November went
+`started`, then `delivered` with its commit, into the topic's log without a person touching it. How
+a lost hook is caught: [[harness-registry]].
 
 Workers find their way through [[project-solograph]]: the same index of code and past
-sessions I use, added as a read-only MCP server and reindexed after every merge.
+sessions I use, added as a read-only MCP server. An `after_merge` hook can reindex the repo; in
+my profile it is off, so the index can lag behind the last merges.
 
 Any Claude Code session can drive it after one command,
 `claude mcp add swarm -- swarm mcp --profile <dir>`: the session, its subagents and its

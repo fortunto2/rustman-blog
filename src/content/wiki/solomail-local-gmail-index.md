@@ -18,9 +18,9 @@ cover: https://rustman.org/covers/solomail-local-gmail-index.webp
 
 My agents read my mail a lot: a visa timeline, what a vendor promised, who introduced whom. Until today every one of those questions went through the Gmail API with [[gmail-cli-several-mailboxes-gws|gws]]: list, then one `get` per message, about 2.5 seconds each, and a 16-message answer took 40 seconds. The same mail got read again the next day.
 
-Now the three mailboxes sit in one SQLite file on my laptop, and a search takes 23 ms. The tool is [solomail](https://github.com/fortunto2/solomail), one Rust binary, open source, MIT. It only reads: every result carries the Gmail message id, and labels, archiving and replies stay with gws.
+Now the three mailboxes sit in one SQLite file on my laptop, and a search takes 23 ms. The tool is [solomail](https://github.com/fortunto2/solomail), one Rust binary, open source, MIT. The first version, the one in this table, only read: every result carried the Gmail message id, and labels, archiving and replies stayed with gws.
 
-| | Through the Gmail API | solomail |
+| | Through the Gmail API | solomail 0.1 |
 |---|---|---|
 | One search with 16 results and bodies | ~40 s | 23 ms |
 | Works offline | no | yes |
@@ -40,7 +40,7 @@ Words are BM25 over English and Russian stems: every word must match first, and 
 
 `people` came almost for free. Every address on every message is a row, so "who do I actually correspond with" is one query: messages from them, messages from me to them, and threads where both of us wrote.
 
-For agents it is an MCP server (`solomail mcp`, two tools, stdio only) plus a Claude Code skill in the repo. In my setup, [[project-solograph]] also serves `mail_search`, so the agents don't need a second server.
+For agents it is an MCP server over stdio plus a Claude Code skill in the repo. In my setup, [[project-solograph]] also serves `mail_search`, so the agents don't need a second server.
 
 ## How the sync works
 
@@ -88,7 +88,9 @@ The rules are plain. A message matters if it is from someone I write to, in a th
 
 `solomail auth` came from a paper we are publishing on DKIM keys. It is a port of the census's own check: one SPF record and no `+all`, DMARC with a report address, and the DKIM keys under 58 common selectors with their sizes. My two own domains took 4.5 seconds and were clean. Then I ran `--contacts 25`, the domains of the 25 companies I write to most. That took 46 seconds and turned up 1024-bit keys, missing DMARC records and one domain with two SPF records, which receivers treat as an error. The people I trade invoices with are the ones whose mail is easiest to forge.
 
-Two fixes since. A leading minus did nothing: `-from:noreply` went into full-text search as the words "from" and "noreply", so on a slice of 670 messages, 131 of them from noreply, the query returned 75 instead of 539. Now a minus negates an operator or a word, as in Gmail. And tokens moved from "the macOS Keychain" to "the OS keystore", on the same conventions as my `solo secret` tool: Keychain on a Mac, libsecret on Linux, a 0600 file store elsewhere. Both tools see the same items, and CI now runs on Linux as well. The project page: [[project-solomail]].
+Two fixes since. A leading minus did nothing: `-from:noreply` went into full-text search as the words "from" and "noreply", so on a slice of 670 messages, 131 of them from noreply, the query returned 75 instead of 539. Now a minus negates an operator or a word, as in Gmail. And tokens moved from "the macOS Keychain" to "the OS keystore", on the same conventions as my `solo secret` tool: Keychain on a Mac, libsecret on Linux, a 0600 file store elsewhere. Both tools see the same items, and CI now runs on Linux as well.
+
+Later versions send mail (a draft unless `--yes`), fetch attachments and read IMAP boxes. The current state is on [[project-solomail]].
 
 ## From a module to its own repo
 

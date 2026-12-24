@@ -3,7 +3,7 @@ type: concept
 title: "Hermes Agent -- self-improving AI agent by Nous Research"
 description: "263k-star agent with learning loop: creates skills from experience, cross-session memory, 7 deployment backends, 40+ tools, multi-platform (Telegram, Discord, Slack). MIT."
 created: 2026-04-14
-updated: 2026-11-12
+updated: 2026-12-24
 tags: [agents, tools, memory, skills, open-source]
 publish: true
 source_url: "https://github.com/NousResearch/hermes-agent"
@@ -63,7 +63,7 @@ This connects to [[decision-traces-compound]]: every agent action becomes a trai
 | Memory | FTS5 + LLM summarization | Solograph (SQLite FTS5, no vectors) |
 | Deployment | 7 backends including 3 serverless (Daytona, Modal, Vercel Sandbox) | Local + competition RPC |
 | Models | 200+ via OpenRouter | Provider-agnostic (config.toml) |
-| Tools | 40+ Python | 14 generic + domain middleware |
+| Tools | 40+ Python | 16 generic + domain middleware |
 
 Key insight from Hermes: **skill self-improvement at runtime** is something our [[agent-patterns-stream2|self-evolution pattern]] describes in theory (fixed/mutable partition). Hermes implements it in production.
 

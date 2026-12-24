@@ -1,9 +1,9 @@
 ---
 type: project
-description: "Check whether a passport or visa photo meets a country's published specification, and crop one that does. Rust core, WebAssembly in the browser — the photo never leaves the device. 1000+ pages across 9 languages."
+description: "Check whether a passport or visa photo meets a country's published specification, and crop one that does. It runs in the browser — the photo never leaves the device. 1000+ pages across 9 languages."
 title: "VisaYes — does your visa photo meet the spec?"
 created: 2026-08-05
-updated: 2026-11-05
+updated: 2026-12-24
 tags: [project, visayes, rust, wasm, onnx, privacy, seo, geo, astro, agents, leads]
 project_type: app
 price: 0
@@ -12,7 +12,7 @@ offer_url: "https://visayes.app"
 publish: true
 source_url: "https://visayes.app"
 github: fortunto2/visa-photo
-index_line: "VisaYes: does your visa photo meet the spec? Rust + WASM in the browser, 9 languages, nothing uploaded. Google went to ~0 by September 2026; 73% of visitors now arrive from ChatGPT citations. Visa-help chat (Claude Haiku, contact = request) and agent-readable twins, skill, WebMCP. Desktop app on Dioxus from the same core"
+index_line: "VisaYes: does your visa photo meet the spec? Runs in the browser (TypeScript, ONNX background removal in WebAssembly), 9 languages, nothing uploaded. Google went to ~0 by September 2026; 73% of visitors now arrive from ChatGPT citations. Visa-help chat (Claude Haiku, contact = request) and agent-readable twins, skill, WebMCP. Desktop app in Rust + Dioxus on the same country presets"
 cover: https://rustman.org/covers/project-visayes.webp
 ---
 
@@ -104,7 +104,7 @@ request on its own: the person presses send.
 
 ## Stack
 
-Rust core for the image work, Astro for the site, Cloudflare Pages. Every document page is
+TypeScript for the image work in the browser, Astro for the site, Cloudflare Pages. Every document page is
 built twice, once for people and once as Markdown for agents, from a single derivation so a
 corrected specification cannot reach one and miss the other. Each also gets its own link
 preview, drawn at build time with the document's proportions (270 cards). The chat and
@@ -112,10 +112,11 @@ requests run in a Cloudflare Worker with D1.
 
 ## There is a desktop app too
 
-The same Rust core also ships as an offline desktop application built with Dioxus — Apple
-Vision or ONNX for background removal, the same country presets, ICAO guides and print
-layout. The web tool covers the case where someone needs one photo now; the desktop one
+The same Rust core also ships as an offline desktop application built with Dioxus — the same
+country presets, ICAO guides and print layout, and background removal on Apple silicon. The web tool covers the case where someone needs one photo now; the desktop one
 covers the case where someone processes many. It is free and open source, for macOS, Linux and
 Windows: `brew install fortunto2/tap/visa-photo` or a binary from
-[Releases](https://github.com/fortunto2/visa-photo/releases) (v0.1.0, April 2026). Apple Vision removes a
-background in 0.2 s on a Mac; elsewhere an ONNX model of 43 or 176 MB downloads on first use.
+[Releases](https://github.com/fortunto2/visa-photo/releases) (v0.1.0, April 2026). The release
+builds remove backgrounds only on Apple silicon: Apple Vision does it in 0.2 s, or you download an
+ONNX model of 43 or 176 MB in the Settings tab. The Intel Mac, Linux and Windows builds come
+without background removal; there, use the web tool for that step.

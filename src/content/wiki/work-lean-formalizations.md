@@ -6,7 +6,7 @@ created: 2026-12-16
 tags: [math, research, agents, verification]
 publish: true
 github: fortunto2/romanoff-profile-lean
-index_line: "9 Romanoff and 16 general-base statements. Palomar registered 18 Dec: -000102 and -000185. Stronger decimals outside Lean. G. Du: conditional Lean lower bound 0.10834 (21 Dec)."
+index_line: "9 Romanoff and 16 general-base statements. Palomar registered 18 Dec 2026, trust high: -000102 romanoff-profile-lean @6e2dc14 (not v1.1.2), -000185 pbk-profile-lean @75651cd = v1.0.2. Stronger decimals outside Lean. G. Du: conditional Lean lower bound 0.10834 (21 Dec)."
 cover_number: "0.4925"
 cover_label: "Lean upper bound"
 cover: https://rustman.org/covers/work-lean-formalizations.webp
@@ -35,6 +35,17 @@ In either repository start with
 lake build
 ```
 
-In the general-base repository `lake env lean Audit.lean` lists the axioms. The comparison checks used Lean’s default kernel, nanoda and con-ron. These are software checks. Both projects were registered on [[venue-palomar]] on 18 December 2026, with trust level “high”: PALOMAR-2026-12-18-000102 (base two) and PALOMAR-2026-12-18-000185 (other bases).
+In the general-base repository `lake env lean Audit.lean` lists the axioms. The comparison checks used Lean’s default kernel, nanoda and con-ron. These are software checks.
+
+## Registered on Palomar
+
+Palomar is a registry for formal proofs. A successful build only says that Lean accepted the code it saw; a registry entry also carries a challenge file, so a reader can compare what was promised with what was proved. We submitted both repositories, as their maintainers, on 15 December 2026 and they were registered on 18 December, trust level “high”.
+
+| Repository | Entry | Pinned commit | Statements |
+|---|---|---|---:|
+| romanoff-profile-lean | [PALOMAR-2026-12-18-000102](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000102&version=1) | `6e2dc14`, earlier than the v1.1.2 release | 9 |
+| pbk-profile-lean | [PALOMAR-2026-12-18-000185](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000185&version=1) | `75651cd` (v1.0.2) | 16 |
+
+Cite the commit in the entry when you mean the registered code.
 
 On the lower side, G. Du registered a conditional Lean bound of 0.10834 on 21 December. It is weaker than the numerical lower bounds on Tao’s table.

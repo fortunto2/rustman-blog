@@ -3,6 +3,7 @@ type: concept
 title: "World models in markets: what is sold today, what is still research"
 description: "A reading of Dmitry's ARLI Research survey of world models in trading, set against my own forecasting-bot backtest: the models are good test stands, the signal is unproven, and the money is in physics."
 created: 2026-11-05
+updated: 2026-12-24
 tags: [world-models, trading, forecasting, agents, evals, backtest, prediction-markets, research]
 publish: true
 feed: true
@@ -89,7 +90,7 @@ I built `metaculus-bot` for the Metaculus FutureEval tournament, with research f
 | Claude with search | 0.324 |
 | Claude without search | 0.425 |
 
-Claude, with search or without, lost to the crowd and to a coin. Search helped by about 40 log-score points, and the best correction was to shrink the model's confidence hard toward 50% (a logit scale of 0.40). The run logged 746 suspected leaks: pages from after the question date that the date filter could not catch. The model's weights also hold mid-2026 text, so any question that resolved earlier tests memory, not forecasting. That is the "future lies in the weights" problem from the survey, and I hit it before I read it. My repo rule is the same as his conclusion: backtest only on questions resolved after the model's cutoff, and treat the first live tournament as the real test.
+Claude, with search or without, lost to the crowd and to a coin. Search helped by about 40 log-score points, and the best correction was to shrink the model's confidence hard toward 50% (a logit scale of 0.40). The run logged 746 suspected leaks, all caught and removed before the model saw them: 232 search results and 29 page texts that mention a date after the cutoff, 209 results from blocked domains (prediction markets, Wikipedia), 269 flagged by a second model reading the sources, and 7 later edits to question descriptions. A page with no date can still get through. The model's weights also hold mid-2026 text, so any question that resolved earlier tests memory, not forecasting. That is the "future lies in the weights" problem from the survey, and I hit it before I read it. My repo rule is the same as his conclusion: backtest only on questions resolved after the model's cutoff, and treat the first live tournament as the real test.
 
 Two places I would add to his picture:
 

@@ -43,7 +43,8 @@ The UI states all three rather than hiding them: a "10 minute exposure" is shown
 ## What is worth stealing from it
 
 **The domain is platform-free.** `SkyKit` (where things are in the sky) and `StackKit` (star
-detection, frame registration) import only Foundation and simd. Their tests run in seconds on
+detection, frame registration) import no UI or camera framework: only
+Foundation, simd and the shared Rust core. Their tests run in seconds on
 a Mac with no simulator. A CLI, `starlapse-sky tonight --lat … --lon …`, drives the same code
 — CLI-first testing that actually earns its keep.
 

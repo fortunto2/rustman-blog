@@ -3,6 +3,7 @@ type: concept
 title: "How I spent $250+ on an AI agent competition and what I learned"
 description: "Personal retrospective on BitGN PAC1 challenge: scoring 17/104 live, organizing a hub event while competing, $50 per GPT-5.4 run, and rebuilding the agent to 74/104 in two days."
 created: 2026-04-13
+updated: 2026-12-24
 github: fortunto2/agent-bit
 tags: [agents, competition, rust, retrospective, sgr, benchmarks]
 publish: true
@@ -148,8 +149,8 @@ Tools are split across three Rust crates:
 ```mermaid
 flowchart TD
     CORE["sgr-agent-core\nTool trait + FileBackend trait"]
-    TOOLS["sgr-agent-tools\n14 reusable tools, generic over backend"]
-    MW["agent-bit/tools.rs\n8 PAC1 tools + middleware wrappers"]
+    TOOLS["sgr-agent-tools\n16 reusable tools, generic over backend"]
+    MW["agent-bit/tools.rs\n6 PAC1 tools + middleware wrappers"]
     PCM["PcmClient\nBitGN RPC + read cache"]
 
     CORE --> TOOLS --> MW --> PCM
@@ -162,39 +163,9 @@ flowchart TD
 
 **[sgr-agent-core](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent-core)** defines the traits. **[sgr-agent-tools](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent-tools)** implements them generically -- same tool code works with any `FileBackend`: PcmClient (competition RPC), LocalFs (CLI agents), or MockFs (tests). **[agent-bit/tools.rs](https://github.com/fortunto2/agent-bit/blob/main/src/tools.rs)** wraps them with PAC1-specific middleware (security scanning, workflow guards, AGENTS.MD hooks).
 
-#### All tools
+The [crate](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent-tools) holds 16 reusable tools. Thirteen are always compiled: read, write, delete, search, list, tree, batch read, copy, prepend, `mkdir`, `move`, `find` and `update_plan` (a checklist kept in plan.md). JavaScript, shell and patch sit behind feature flags. In agent-bit `mkdir`, `move`, `find` and patch load on demand. Three of them moved the score: `read_all` (a whole directory in one call), `search` (exact, then name variants, fuzzy regex, Levenshtein on filenames) and `write` with JSON repair.
 
-**[sgr-agent-tools](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent-tools)** -- 14 reusable tools, generic over `FileBackend`:
-
-| Tool | Loading | What it does |
-|------|---------|-------------|
-| `read` | always | Read file with [trust metadata](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/trust.rs) (`[path \| trusted/untrusted]`). Two modes: line slice and indentation expand |
-| `write` | always | Write file with [JSON auto-repair](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/write.rs) via llm_json. Supports ranged overwrite (start_line/end_line) |
-| `delete` | always | Batch delete (single path or paths array) |
-| `search` | always | [Smart search](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/search.rs): exact → name variants → fuzzy regex → Levenshtein on filenames. Auto-expands full content when <=10 files match |
-| `list` | always | Directory listing |
-| `tree` | always | Directory tree with depth limit |
-| `read_all` | always | [Batch read entire directory](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/read_all.rs) in one call. This one tool cut steps from 185 to 43 |
-| `update_plan` | always | Task checklist persisted to plan.md. `[x]` / `[~]` / `[ ]` format |
-| `eval` | feature `eval` | [JavaScript runtime](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/eval.rs) via Boa engine. Pre-reads files by glob pattern, exposes as `file_0..file_N`. Dynamic calculations |
-| `shell` | feature `shell` | Execute commands with timeout (2 min default, 10 min max). 100KB output cap |
-| `apply_patch` | feature `patch` | [Codex-compatible diff DSL](https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/apply_patch.rs). Saves tokens vs full write for small edits |
-| `mkdir` | deferred | Create directory (LLM loads when needed) |
-| `move` | deferred | Move/rename file |
-| `find` | deferred | Find files by pattern and type |
-
-**[agent-bit/tools.rs](https://github.com/fortunto2/agent-bit/blob/main/src/tools.rs)** -- 8 PAC1-specific tools (+ middleware wrappers over base read/write/delete/search):
-
-| Tool | What it does |
-|------|-------------|
-| `answer` | Submit final answer with outcome (OK/DENIED/CLARIFICATION/UNSUPPORTED). [OutcomeValidator](https://github.com/fortunto2/agent-bit/blob/main/src/classifier.rs) checks answer via kNN embeddings before submitting |
-| `context` | Get workspace date/time from harness |
-| `search_and_read` | Search + read first match in one call (saves a round-trip) |
-| `date_calc` | Date arithmetic: diff_days, add_days, next_birthday, compare, format. Uses chrono |
-| `grep_count` | Count matching lines -- for "how many" questions without reading all content |
-| `lookup_contact` | On-demand CRM lookup by name/email. Replaced pre-loaded CRM graph (saved 25 RPCs at startup) |
-| `list_skills` | Show available skills (re-exported from sgr-agent) |
-| `get_skill` | Read a specific skill body (re-exported from sgr-agent) |
+PAC1 needed 6 more, in `agent-bit/tools.rs`: `answer`, which checks the outcome against kNN embeddings before it submits; `lookup_contact`, an on-demand CRM lookup that replaced a graph loaded at startup and saved 25 RPCs; `date_calc`, which saves a round-trip; `context`, and two that list and read skills. Two more, `search_and_read` and `grep_count`, were tried and are no longer registered.
 
 #### Middleware pattern
 
@@ -207,21 +178,14 @@ flowchart LR
     end
 
     subgraph WRITE["write middleware"]
-        W0["workflow\npre_action"] --> W1["outbox inject\nsent:false"] --> W2["YAML fix\nauto-quote"] --> W3["base write\nJSON repair"] --> W4["hooks\nAGENTS.MD"] --> W5["workflow\npost_action"]
+        W0["workflow\npre_action"] --> W1["outbox inject\nsent:false"] --> W2["format check\nreject with a snippet"] --> W3["base write\nJSON repair"] --> W4["hooks\nAGENTS.MD"] --> W5["workflow\npost_action"]
     end
 
     click R1 "https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/read.rs"
     click W3 "https://github.com/fortunto2/rust-code/blob/master/crates/sgr-agent-tools/src/write.rs"
 ```
 
-```rust
-// agent-bit wraps sgr-agent-tools with domain middleware:
-pub struct ReadTool {
-    inner: sgr_agent_tools::ReadTool<PcmClient>,  // base tool
-    workflow: SharedWorkflowState,                  // phase tracking
-}
-// execute: inner.read() → guard_content() → workflow.post_action()
-```
+The format check used to repair bad YAML silently. It now rejects the write and shows the broken lines, because with the silent fix the model kept producing the same bad YAML run after run.
 
 #### Why this split matters
 
@@ -229,7 +193,7 @@ Before the split, all tool logic was in agent-bit (1500+ lines). Now:
 - **sgr-agent-tools** (crates.io) -- reusable in any Rust agent. Zero PAC1 knowledge
 - **agent-bit/tools.rs** -- only domain middleware (security, workflow, hooks)
 
-New agent project? `cargo add sgr-agent-tools` and you get read, write, search, eval, apply_patch -- all with JSON repair, trust metadata, smart search cascade. Add your own middleware on top.
+New agent project? `cargo add sgr-agent-tools --features eval,patch` and you get read, write, search, eval, apply_patch -- all with JSON repair, trust metadata, smart search cascade. Add your own middleware on top.
 
 ### Skills: hot-reloadable domain knowledge
 
@@ -302,7 +266,7 @@ Every `write()` and `delete()` call checks the hook registry and injects follow-
 
 After the competition, I looked at what the top scorers actually built. Different universe.
 
-[inozemtsev/bitgn](https://github.com/inozemtsev/bitgn), [ai-babai/bitgn-env](https://github.com/ai-babai/bitgn-env) -- Codex CLI with a simple wrapper and an agent instructions file. No custom frameworks. No ONNX classifiers. No state machines. 70-80 points.
+[inozemtsev/bitgn](https://github.com/inozemtsev/bitgn) scored 87 of 104 and tied for first on accuracy ([BitGN's write-up](https://bitgn.com/insights/2026-04-21-pac1-winner-codex-on-rails)): Codex CLI per task, behind its own MCP server that validates every write. [ai-babai/bitgn-env](https://github.com/ai-babai/bitgn-env), also on Codex CLI, scored 84, sixth that day. No ONNX classifiers, no agent loop of their own: the work went into the rails around a ready agent.
 
 (By the way, Codex has an [official Rust version](https://github.com/openai/codex/tree/main/codex-rs) now. I found it later, and it helped me understand how to design tools better.)
 
@@ -314,7 +278,7 @@ On development tasks (43 total), I got **41/43 on Nemotron** -- a free model! In
 
 ### 2. Dumb tools, too many steps
 
-My agent was doing 185 steps per run. Average time: 229 seconds per task. Sum of trial times: 396 minutes. The problem: no batch tools. Every file read was a separate LLM round-trip.
+My agent was making 185 steps per task, where a step is a call to the benchmark's server, not an LLM round-trip. Average time: 229 seconds per task. Sum of trial times: 396 minutes. Most of the steps were my own code: before the model saw a task, it re-read the workspace's AGENTS.MD files to build a debug-only schema, 126 calls every time.
 
 ### 3. Blind flying
 
@@ -324,20 +288,22 @@ I couldn't see step counts or cost per run clearly. The leaderboard only appeare
 
 I sat down on Saturday and Sunday and actually fixed things.
 
+**Steps:** Removed the schema pre-read, and found folders with one `find()` instead of trying four paths. In the repo's log that is 162 → 44 server calls per task.
+
 **Tools:** Created `ReadAllTool` -- read an entire directory in one pass instead of 15 separate calls. Added `EvalTool` -- run JavaScript dynamically via the Boa engine (also works with bash for local scripts). Extracted a [shared tools package](https://github.com/fortunto2/rust-code/tree/master/crates/sgr-agent-tools/src).
 
 **Observability:** Set up [Phoenix](https://phoenix.arize.com/) locally with OpenTelemetry. My sgr-agent had basic tracing, but I made it proper -- every tool call, every LLM round-trip, every token count visible.
 
-**Results after the rebuild** (numbers still improving -- this is a snapshot, not the ceiling):
+**Results after the rebuild** (the best run since is 81/104, on Haiku 4.5 at about $5; the scores per model are in [[agent-bit-pac1]]):
 
 | Metric | Competition (Apr 11) | After rebuild (Apr 13) | Delta |
 |--------|---------------------|----------------------|-------|
 | Model | GPT-5.4 | GPT-5.4 | same |
-| Parallelism | -104 | 104 | same |
+| Parallelism | 104 | 104 | same |
 | Score | 17/104 → 16.3% (run page gone, checked 11 Dec 2026) | **74/104 → 71.2%** | **+4.4x** |
 | Sum trial times | 396 min (23,806s) | **155 min (9,326s)** | **-61%** |
 | Avg time/task | 229s | **90s** | **-61%** |
-| Avg steps/task | 185.8 | **43.6** | **-76%** |
+| Avg steps/task (server calls) | 185.8 | **43.6** | **-76%** |
 | Fastest task | 97s | **4s** | |
 | Slowest task | 508s | **222s** | |
 
@@ -345,9 +311,9 @@ All 104 tasks run in parallel. Total wall-clock time: 3-4 minutes.
 
 ## Lessons
 
-**1. Ship simple first, optimize later.** Codex CLI + good prompts = 70-80 points. My entire Rust pipeline = 17 points on competition day. The infrastructure I built is better *now*, but it wasn't ready *then*.
+**1. Ship simple first, optimize later.** Codex CLI on good rails = 84-87 points. My entire Rust pipeline = 17 points on competition day. The infrastructure I built is better *now*, but it wasn't ready *then*.
 
-**2. Batch tools are not optional.** `ReadAllTool` alone cut steps from 185 to 43. Each tool call = one LLM round-trip = 2-5 seconds. Multiply by 100+ tasks.
+**2. Count your own calls first.** The drop from 185 to 43 steps came from deleting a pre-read the model never saw, not from a better tool. Batch tools save something else: LLM round-trips, 2-5 seconds each. `ReadAllTool` still reads file by file underneath.
 
 **3. Observability from day one.** I couldn't debug what I couldn't see. Phoenix + OTEL should have been there from the start, not bolted on after the disaster.
 

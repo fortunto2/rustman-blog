@@ -1,21 +1,21 @@
 ---
 type: project
 title: "You2Idea — AI startup idea search from YouTube"
-description: "Search 700+ YouTube videos from 46 startup channels. AI extracts ideas, generates PRDs, maps topic clusters. Terminal-style hacker UI."
+description: "Search 800+ YouTube videos from about 50 startup channels. AI extracts ideas, generates PRDs, maps topic clusters. Terminal-style hacker UI."
 created: 2026-03-01
-updated: 2026-10-27
+updated: 2026-12-24
 tags: [project, open-source, ai, youtube, search, astro, startup-ideas]
 project_type: product
 publish: true
 source_url: "https://you2idea.com"
 github: fortunto2/you2idea
-index_line: "You2Idea: AI startup idea search from 700+ YouTube videos, terminal hacker UI, semantic + fulltext"
+index_line: "You2Idea: AI startup idea search from 800+ YouTube videos, terminal hacker UI, semantic + fulltext"
 cover: https://rustman.org/covers/project-you2idea.webp
 ---
 
 # You2Idea
 
-AI-powered startup idea extraction from YouTube. Search 700+ indexed videos from 46 curated channels (Y Combinator, Greg Isenberg, My First Million, Alex Hormozi).
+AI-powered startup idea extraction from YouTube. Search 800+ indexed videos from about 50 curated channels (Y Combinator, Greg Isenberg, My First Million, Alex Hormozi).
 
 **Live:** [you2idea.com](https://you2idea.com)
 
@@ -28,7 +28,7 @@ AI-powered startup idea extraction from YouTube. Search 700+ indexed videos from
 - **Video chapters** with timestamp links -- jump to the exact moment
 - **Free daily digest** via Substack
 - **Suggest your favorite channel** for indexing
-- **Daily automated pipeline** -- Temporal workflows index new videos from 46 channels
+- **Daily automated refresh** -- a loop on a home box indexes new videos from every channel
 
 ## Terminal UI
 
@@ -36,45 +36,37 @@ Hacker aesthetic: green-on-black CRT terminal, JetBrains Mono, scanline effects,
 
 ## Tech Stack
 
-**Frontend:** Astro 5 (SSG + SSR), Tailwind CSS 4, Fuse.js (client-side fuzzy search), Graphology (graph visualization), HuggingFace Transformers (browser-side embeddings).
+**Frontend:** Astro 5 (SSG + SSR), Tailwind CSS 4, Orama (client-side full-text search), Graphology (graph visualization), HuggingFace Transformers (browser-side embeddings).
 
-**Backend:** Python 3.13 + Temporal (daily pipeline on a VPS), solograph's source store (SQLite FTS5, `search.db`), yt-dlp (transcript extraction).
+**Backend:** Python export scripts, a daily shell loop on a home box, solograph's source store (SQLite FTS5, `search.db`), yt-dlp (transcript extraction).
 
 **Infra:** Cloudflare Pages + Workers + R2 (subtitles, data files).
 
 ## Data Pipeline
 
 Video data is pre-exported from solograph's source store (`search.db`, SQLite, read-only) as JSON files:
-- `src/data/videos.json` -- channels, recent videos, tags, stats (33KB)
-- `public/data/all-videos.json` -- all 727 videos with chapters for search (681KB, lazy-loaded)
+- `src/data/videos.json` -- channels, recent videos, tags, stats (about 20 KB)
+- `public/data/all-videos.json` -- every video with chapters for search (about 1 MB, lazy-loaded)
 
 ```bash
 make export   # Export fresh data from search.db
 make update   # Export -> build -> deploy (one command)
 ```
 
-## Automated Daily Refresh (Temporal)
+## Automated daily refresh
 
-Daily pipeline runs via Temporal on VPS:
+The catalogue refreshes itself once a day on Pearl, my home box. It never runs on a VPS, because
+YouTube rate-limits datacenter addresses. The loop is a plain shell script, no workflow engine and
+no model tokens:
 
 ```
-Temporal server (:7233)
-  -> you2idea-worker container
-     -> YoutubeRefreshWorkflow (daily 02:00 UTC)
-        -> load_channels (channels.yaml, 45 handles)
-        -> index_channel x 45 (parallel, max 5 concurrent)
-        -> export_data/vectors
-        -> fetch_transcripts
-        -> upload_r2
-        -> deploy_cloudflare
+index new videos (solograph index-youtube, yt-dlp)
+  -> export data -> export vectors -> fetch transcripts
+  -> upload to R2 -> pnpm build -> wrangler pages deploy
 ```
 
-### Persistent Volumes
-
-| Host path | Purpose |
-|-----------|---------|
-| `./data/sources/` | solograph source store `search.db` (SQLite, ~180 MB) |
-| `./data/vtt/` | ~750 VTT subtitle files |
+A run with no new videos stops after the index stage. A weekly check fails when the data is more
+than 30 days old.
 
 ## Development
 
@@ -83,14 +75,6 @@ pnpm install
 pnpm dev        # http://localhost:4321
 pnpm build      # Production build
 make deploy     # Deploy to Cloudflare Pages
-```
-
-## Testing
-
-```bash
-cd deploy/
-pytest test_workflow.py -v --asyncio-mode=auto    # Unit (mock, no VPS)
-python test_workflow.py smoke localhost:7233       # Smoke (needs SSH tunnel)
 ```
 
 ## Links

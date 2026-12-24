@@ -56,8 +56,9 @@ Write-up: [[project-superstoryboard]].
 An agent benchmark of 104 tasks in a virtual workspace, scored automatically. I competed with
 agent-bit, a Rust agent on my sgr-agent core with ONNX classifiers in front of the LLM, and ran a
 14-hour physical hub for it in Gazipaşa at the same time. The stack scored 17 on competition day while
-the top scorers wrapped Codex CLI in an instructions file and got 70 to 80. After a weekend of batch
-tools (185 down to 43.6 steps per task) and tracing, the same agent did 74. Write-ups:
+two setups built around Codex CLI got 87 (tied for first) and 84. After a weekend of
+tracing, batch tools and deleting a schema pre-read (most of the drop from 185 to 43.6 server
+calls per task), the same agent did 74. Write-ups:
 [[pac1-competition-retrospective]], [[agent-bit-pac1]].
 
 ### 3-4 October: Hack-Nation 7, Stanford hub in Palo Alto
@@ -133,7 +134,8 @@ matched the best builds: LLMs read the documents, deterministic code or classic 
 physical. In the OC Lightning room, a local LLM asked for JSON was wrong 7 times on 17 routing cases
 while claiming 90-95% confidence; no decision model was. BroCheck and ConsentShield have no LLM in the
 decision at all: typed questions return probabilities and the verdict is weights or a policy in code.
-My own PAC1 agent scored best on a free model because the pipeline did about 80% of the work.
+On PAC1's 43 dev tasks a free model tied the most expensive one behind my pipeline; on the 104
+production tasks a paid one won by 14 points (81 against 67).
 Sources: [[dell-nvidia-gb10-hackathon-2026]], [[cal-hacks-13-2026]],
 [[stanford-cleantech-hackathon-2026]], [[oc-lightning-hackathon-brocheck-2026]],
 [[superset-hackathon-consentshield-2026]], [[jev-system-one]], [[agent-bit-pac1]].
@@ -165,10 +167,9 @@ Sources: [[stanford-cleantech-hackathon-2026]], [[cal-hacks-13-2026]],
 
 ### Simple and working on the day beats elaborate and working on Monday
 
-My PAC1 stack (ONNX classifiers, a 12-feature threat matrix, two state machines) scored 17/104 on
-competition day. The top scorers wrapped Codex CLI with an instructions file and got 70-80. After a
-weekend of batch tools and tracing, the same agent did 74/104. ERC3 says the same: simple ReAct with
-composite tools beat multi-agent orchestration.
+PAC1 is the case above: classifiers, a threat matrix and two state machines lost by about 70 points to
+Codex CLI behind a small server that checks its writes. ERC3 says the same: simple ReAct with composite tools beat
+multi-agent orchestration.
 Sources: [[pac1-competition-retrospective]], [[erc3-agents-competition]],
 [[enterprise-rag-challenge]].
 
@@ -209,7 +210,7 @@ Sources: [[neon-personal-agents-life2film-director-2026]], [[cyberdefense-hackat
 
 ### Read the other teams, and take notes while it is happening
 
-At the Cyberdefense Hackathon I scraped the gallery before my slot: 78 projects, 29 guarding agents at
+At the Cyberdefense Hackathon I scraped the gallery before my slot: 73 projects then, 29 guarding agents at
 runtime, 14 doing find-fix-verify, one on video. It also showed my gap, no ClickHouse numbers, and by
 about 17:00 a local ClickHouse was answering in 26 to 34 ms. At Stanford, Cal Hacks and Dell I recorded
 talks and pitches with [[project-supervox]], which transcribes on the laptop and keeps a running

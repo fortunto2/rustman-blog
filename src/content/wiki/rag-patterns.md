@@ -16,7 +16,7 @@ cover: https://rustman.org/covers/rag-patterns.webp
 Reference catalog of 7 RAG patterns, each with when-to-use, trade-offs, and components.
 
 1. **Classic Vector RAG** — docs → chunks → embeddings → similarity search → LLM. Fast, cheap, offline-capable. Solograph ran FalkorDB + MLX until Oct 2026, then dropped it for FTS5.
-2. **Graph-Boosted RAG** — vector search + 1-hop knowledge graph expansion. Finds related docs vectors miss. Solograph keeps a lite version: `kb_search` can add 1-hop neighbours over explicit links and shared tags, with no vectors underneath since Oct 2026.
+2. **Graph-Boosted RAG** — vector search + 1-hop knowledge graph expansion. Finds related docs vectors miss. Solograph keeps a lite version: `kb_search` can add 1-hop neighbours over explicit `[[wikilinks]]`, with no vectors underneath since Oct 2026.
 3. **Tree-Based Reasoning (PageIndex)** — no vectors. LLM builds hierarchical tree, reasons over it. For 100+ page professional docs.
 4. **Late Interaction (ColBERT)** — token-level similarity, 10x better on exact terms. Heavy but precise.
 5. **Hypothetical Document Embeddings (HyDE)** — LLM generates ideal answer first, embeds that. Great for abstract questions.

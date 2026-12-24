@@ -28,7 +28,7 @@ write it yourself.
 |---|---|---|
 | [[math-autoresearch-competitions]] | Platform's exact verifier, reproduced on a known answer before every run | Checkable results: an EinsteinArena first place (20 Oct, since lost), Tao table entries, an [[erdos-757-independent-verification]] |
 | [[project-wunder-challenge]] | Random 10% holdout of overlapping windows | MLP at R² 0.430 locally, 0.33 on the real test. The honest split (by sequence) said 0.377 → 0.369 |
-| [[project-supertrader]] | Backtest on one 3-month period, composite fitness | Fitness 3.3 → 79.6; the winner made 7 trades, all short, "Sharpe 1,100". A re-run on new data halved the champion's score |
+| [[project-supertrader]] | Backtest on one 3-month period, composite fitness | Fitness 3.3 → 79.6; the winner made 7 trades, all short, "Sharpe 1,100". On new data the champion fell from 69.4 to 44.7 and its max drawdown went from −0.06% to −3.4% (Mar 2026) |
 | [[creative-meter-lied-3db]] | A loudness meter nobody had seen go wrong | Every master 3 dB too loud, while the meter said fine |
 
 The searchers were similar across rows. The evaluators were not, and the evaluator decided the outcome.
@@ -59,21 +59,12 @@ The searchers were similar across rows. The evaluators were not, and the evaluat
 - **Early exploration** may run on a cheap, leaky evaluator to rank ideas, as long as nothing it
   ranks first is reported or shipped before the honest evaluator agrees.
 
-## Numbers
-
-| Measurement | Value | Where, when |
-|---|---|---|
-| Leaky vs honest validation gap | 0.430 vs 0.33 test (leaky); 0.377 vs 0.369 test (honest) | Wunder Challenge, Oct 2025 |
-| In-sample fitness inflation | 3.27 → 16.55 in 91 generations; separate runs to 79.6 | SuperTrader Shinka runs, Nov 2025 |
-| Champion on new data | 69.4 → 44.7 fitness, max drawdown −0.06% → −3.4% | SuperTrader, Mar 2026 |
-| Highlight scoring, shipped preset vs gradient boosting | SRCC 0.204 vs 0.325, leave-one-video-out | Life2Film on SumMe + TVSum, Dec 2026 |
-
 ## The rule applied: a highlight scorer, December 2026
 
 Life2Film picks good moments from raw video, so I ran learned scorers against the shipped hand-set
 preset, with a shuffled and a planted control on the first tables.
 
-- **Inside the public benchmarks they win.** Gradient boosting read 0.325 against 0.204 on SumMe + TVSum; on my own
+- **Inside the public benchmarks they win.** Gradient boosting read SRCC 0.325 against 0.204 on SumMe + TVSum, leave-one-video-out; on my own
   picks without speech it only tied the preset (0.054).
 - **Across datasets they lose.** Trained on two of three sources (SumMe, TVSum, my own picks), on the 23 pixel
   columns all three tables share, and read on the third, every run fell below the preset. Each source means something else by "good".

@@ -3,6 +3,7 @@ type: concept
 title: "GitHub top-100 in 2026 — agent harnesses ate the all-time chart"
 description: "Snapshot of the GitHub all-time top-100 by stars (July 2026): 16 of 100 repos are younger than 18 months, and every single one of them is agent harness tooling — skills, CLAUDE.md configs, agent CLIs."
 created: 2026-07-30
+updated: 2026-12-24
 tags: [agents, skills, harness, open-source, github, benchmarks, distribution]
 source_url: "https://www.star-history.com/"
 publish: true
@@ -47,7 +48,7 @@ Overall composition of the top-100: 33 repos are AI/LLM-related, 17 of them are 
 
 ## Why this matters for us
 
-**1. Markdown is now a shippable product.** Five of the sixteen contain effectively zero application code — `andrej-karpathy-skills` is literally one CLAUDE.md. This is the strongest available evidence for [[harness-engineering-summary|harness engineering]]: the leverage is in the instructions, not the runtime. [[project-solo-factory|solo-factory]] (27 skills) is in exactly this category and is competing in a category that now has a top-100 ceiling.
+**1. Markdown is now a shippable product.** Five of the sixteen contain effectively zero application code — `andrej-karpathy-skills` is literally one CLAUDE.md. This is the strongest available evidence for [[harness-engineering-summary|harness engineering]]: the leverage is in the instructions, not the runtime. [[project-solo-factory|solo-factory]] (27 skills at the time of the snapshot, 76 now) is in exactly this category and is competing in a category that now has a top-100 ceiling.
 
 **2. gstack is the closest public analogue to solo-factory.** Garry Tan packages 23 slash commands as roles — CEO, eng manager, designer, reviewer, QA lead, security officer (OWASP + STRIDE), release engineer. Ours are pipeline stages (`/research → /validate → /plan → /build → /launch`). Two different decompositions of the same problem: **roles vs stages**. Worth stealing: `/office-hours` (describe what you're building, get product pushback before planning), `/qa` against a live staging URL with a real browser, and a security-officer pass as a gate rather than an afterthought. His productivity claim — 11.4K logical lines/day in 2026 vs 14/day in 2013, with a published reproduction script — is the first serious attempt to measure the solo-with-agents delta instead of asserting it.
 

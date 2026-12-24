@@ -4,7 +4,7 @@ status: active
 title: "Launch Playbook: From Niche to Revenue"
 description: "5D workflow (Discovery→Decision→Design→Delivery→Distribution), S.E.E.D. niche scoring, fake-door validation, kill/iterate/scale rules."
 created: 2026-02-11
-updated: 2026-02-11
+updated: 2026-12-24
 tags: [methodology, launch, validation, niche, metrics, playbook]
 publish: true
 source_path: "1-methodology/launch-playbook.md"
@@ -69,9 +69,9 @@ Before writing any code:
 2. Spend $20 on targeted traffic (small ads or relevant communities)
 3. Measure CTA clicks
 
-**Decision:**
-- **< 10 clicks** on CTA per $20 → **KILL** (no oxygen)
-- **10+ clicks** → proceed to PRD
+**Decision:** the old rule (under 10 CTA clicks per $20 is a kill) is withdrawn for paid search: at the
+median Google Ads click cost $20 buys about 4 visits. No replacement threshold is set; the numbers are in
+[Startup validation](/wiki/startup-validation/).
 
 Goal: cheapest proof that someone cares.
 
@@ -101,7 +101,7 @@ A PRD is not done until it passes this checklist.
 
 | Week | Metric | KILL | ITERATE | SCALE |
 |------|--------|------|---------|-------|
-| Week 1 | Fake-Door clicks | < 10 per $20 | — | — |
+| Week 1 | Fake-Door clicks | none set, see section 3 | — | — |
 | Week 2 | Signups | 0 | 1-4 | ≥ 5 |
 | Week 3+ | Signup growth WoW | < 0% | 0-50% | > 50% |
 

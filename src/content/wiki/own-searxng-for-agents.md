@@ -5,7 +5,7 @@ description: "How to run SearXNG with a Tavily-compatible adapter in Docker, plu
 created: 2026-11-04
 expires: 2027-05-04
 superseded_by: agent-stack-now
-updated: 2026-11-05
+updated: 2026-12-24
 tags: [searxng, web-search, mcp, claude-code, docker, self-hosting, cloudflare, agents]
 publish: true
 feed: true
@@ -187,7 +187,7 @@ If another person or machine should use your search, do not open a port on your 
 
 1. Create a Cloudflare Tunnel, take its token, and put it in `.env` as `CLOUDFLARE_TUNNEL_TOKEN`.
 2. Point the tunnel's public hostname at `http://tavily-adapter:8000` (the MCP container, `http://searxng-mcp:8000`, if you want MCP over HTTP).
-3. Start with `docker compose --profile cloudflare up -d`.
+3. Start with `docker compose --profile cloudflare up -d redis searxng tavily-adapter cloudflared` (add `searxng-mcp` for MCP over HTTP). Name the services: a bare `up` also tries to build `solograph-search`, whose source folder exists only on my machine.
 4. Put a Cloudflare Access policy in front of the hostname, so a request without credentials never reaches your machine. People log in; scripts and agents present a service token.
 
 The adapter protects the home connection itself. Traffic that arrives through the tunnel counts against `TUNNEL_RPM` (30 requests a minute by default; `0` turns it off), while calls from the same machine are never limited. One person's runaway loop then costs 30 searches a minute, not your IP's reputation.

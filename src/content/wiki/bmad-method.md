@@ -3,7 +3,7 @@ type: summary
 title: "BMAD-METHOD v6 — agents-as-skills with TOML customization layers"
 description: "BMAD v6 unifies agents and workflows as Claude Code skills. Persona lives in customize.toml, three-layer merge (defaults → team → user), CSV-driven help router, phase-numbered modules."
 created: 2026-05-13
-updated: 2026-05-13
+updated: 2026-12-24
 tags: [agents, skills, bmad, claude-code, methodology, plugins, toml, comparison]
 publish: true
 index_line: "BMAD-METHOD v6: agents-as-skills with `[agent]` block + menu dispatch, 3-layer TOML merge (defaults → team → user), CSV-driven help router grounded in filesystem state"
@@ -104,7 +104,9 @@ phase,preceded-by,followed-by,required,output-location,outputs
 
 Then it scans the resolved `output-location` paths with the `outputs` glob patterns to detect what artifacts already exist, and recommends the next step based on phase + `preceded-by`/`followed-by` chains + `required` gates.
 
-Compared to [[project-solo-factory]]'s markdown `routing.md` (read by humans, not parsed), this is **machine-readable navigation that grounds in actual filesystem state**. The skill literally answers "where am I in the workflow?" by looking at what files exist.
+Compared to [[project-solo-factory]]'s markdown `routing.md` (in May 2026 read by humans, not parsed), this is **machine-readable navigation that grounds in actual filesystem state**. The skill literally answers "where am I in the workflow?" by looking at what files exist.
+
+*Update, December 2026:* half of that gap is closed on our side. A hook now matches the prompt against a routing file and names the skill to load. Finding the stage from the files is still a table the agent reads.
 
 ## Module System
 
@@ -140,7 +142,7 @@ Letting users adopt the toolkit progressively rather than all-or-nothing.
 | Agent = skill with `[agent]` block + menu | Agents in `.claude/agents/` separate from skills | Two primitives, no menu dispatch |
 | TOML 3-layer merge with explicit rules | Single `SKILL.md`, no override surface | Users fork to customize |
 | `persistent_facts` with `file:` glob | Ad-hoc context loading | Inconsistent across skills |
-| CSV catalog + filesystem scan for "where am I" | Markdown `rules/routing.md` | Routing isn't grounded in actual state |
+| CSV catalog + filesystem scan for "where am I" | A prompt hook plus a table of file markers in `rules/routing.md` | The stage is read by the agent, not computed |
 | Phase-numbered module folders | Flat skills directory | Order in docs only, not structure |
 | `module.yaml` agent roster (essence only) | No equivalent | Persona/dispatch info scattered |
 

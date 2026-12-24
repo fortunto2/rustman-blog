@@ -3,7 +3,7 @@ type: concept
 title: "A harness that improves itself: the framework, my own loop, and where mine does not"
 description: "A November 2026 framework paper says agent harnesses should diagnose, patch, validate and deploy their own code; I map it onto the sensors, case log and nightly loops I run, and list where my harness has no gate, no approval and no early-stop rule."
 created: 2026-11-19
-updated: 2026-12-09
+updated: 2026-12-24
 tags: [harness, agents, self-improvement, sensors, verification, stopping, evals]
 course_module: 3
 course_order: 4
@@ -106,7 +106,7 @@ I checked these in the files, not from memory.
 | `wiki-learn` Stop hook | The agent: since 9 Dec each new correction reaches the model as a lesson, fixed at the lowest layer that holds it (test > hook > path rule > skill > one CLAUDE.md line); disputed ones go to the improve queue | every turn |
 | `solo improve` queue | The weekly retro does what is reversible and under an hour, declines the stale, and the queue must not grow week over week | weekly |
 | Session retro | The agent: corrections per 100 messages and preamble tokens against the baseline, and whether each repeated correction has a fixing commit | weekly |
-| `solo:dream` | The agent applies the fixes that survive an attack, after a backup; merges and CLAUDE.md edits stay proposals | weekly |
+| `solo:dream` | The agent applies the fixes that survive an attack, after a backup; merges and CLAUDE.md edits stay proposals | weekly; since 22 Dec new sessions are read every night |
 | Mirror | Nobody: a report to me, energy and rhythm included since dream's third pass moved there (9 Dec); the current loops are listed in [[agent-practices-now]] | weekly |
 | Brain nightly | Writes one inbox note, nothing else | nightly |
 | Rules, hooks, sensors | The agent, in an interactive session, committed to main | when needed |

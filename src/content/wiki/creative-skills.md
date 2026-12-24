@@ -4,10 +4,11 @@ kind: guide
 title: "Skills for making films and music with an AI assistant"
 description: "Every skill behind my travel films and tracks in one list: transcription, editing, publishing, mixing and audio-to-MIDI, with where each one lives and how to install it."
 created: 2026-10-25
+updated: 2026-12-24
 tags: [creative, skills, video, music, agents]
 publish: true
 tools: [solo-transcribe, solo-video-edit, solo-stem-split, solo-youtube-channel, sdsp-skills, life2film-engine]
-index_line: "Creative skills hub: solo:transcribe, solo:video-edit, solo:stem-split, solo:youtube-channel (solo-factory); sdsp-mix, superduper-song, sdsp-chain, audio-to-midi, track-teardown, vocal-mix (superduper-dsp); life2film-engine (npm). What each does, where it lives, install"
+index_line: "Creative skills hub: solo:transcribe, solo:video-edit, solo:stem-split, solo:youtube-channel (solo-factory); sdsp-mix, superduper-song, sdsp-chain, audio-to-midi, track-teardown, vocal-mix, soundtrack, game-audio (superduper-dsp); life2film-engine (npm). What each does, where it lives, install"
 audience: creative
 cover: https://rustman.org/covers/creative-skills.webp
 ---
@@ -37,7 +38,7 @@ claude plugin install solo@solo --scope user
 
 ## Music: SuperDuper DSP
 
-All nine install as one Claude Code plugin from the [repo](https://github.com/fortunto2/superduper-dsp):
+They install as one Claude Code plugin from the [repo](https://github.com/fortunto2/superduper-dsp):
 
 ```bash
 claude plugin marketplace add https://github.com/fortunto2/superduper-dsp
@@ -58,6 +59,8 @@ not both.
 | `vocal-mix` | A vocal chain, slot by slot |
 | `sdsp-mash` | Mashups and cyphers from stems |
 | `mic-compare` | Two microphones compared by numbers: response, noise floor, plosives |
+| `soundtrack` | Music for a film or an ad from its cuts, or a cut plan from the music ([[project-opensoundtrack]]) |
+| `game-audio` | Loops, stings and sound effects for a game, rendered locally and checked for loudness |
 | `superduper-plugin` | Write a new plugin in this codebase |
 
 How they work together in a session: [[creative-music-with-claude]].

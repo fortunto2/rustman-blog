@@ -3,6 +3,7 @@ type: concept
 title: "What an AI film costs: 158 Higgsfield community films, measured"
 description: "Credits, takes and model mix of 158 public AI films on Higgsfield (Sep-Dec 2026): a 5-minute film takes a median 6,200 credits and about one generation per finished second; Seedance carries 42% of the spend."
 created: 2026-12-05
+updated: 2026-12-24
 tags: [ai-film, video, seedance, higgsfield, pricing, research, life2film]
 publish: true
 feed: true
@@ -88,6 +89,4 @@ Soul and Cinema Studio models, which carry the look of a good share of these fil
 - [Life Meter](https://higgsfield.ai/@muzart/projects/life-meter): a typical budget, 6:41 on 8,565.
 
 Related: [[seedance-2-5-prompting]] for how to prompt the model that takes 42% of the spend; [[neu-wave-ai-film-festival-2026]], where the room said generation got cheap and
-directing did not. A fuller write-up with charts and an explainer video comes later.
-
-The prompts behind these films, read: [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026).
+directing did not. The prompts behind these films, with charts and a video: [How the top AI films prompt Seedance: 4,446 open prompts, read](https://superduperai.co/blog/higgsfield-seedance-prompts-2026).

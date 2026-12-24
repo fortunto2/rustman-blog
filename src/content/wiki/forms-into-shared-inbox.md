@@ -3,6 +3,7 @@ type: concept
 title: "Website forms delivered into a shared inbox"
 description: "How to build contact, security-report and lead forms so people, no-JS browsers and AI agents all reach the same inbox conversation, without losing a submission or opening a spam hole."
 created: 2026-12-05
+updated: 2026-12-24
 tags: [forms, email, inbox, agents, mcp, anti-spam, design]
 index_line: "Forms into a shared inbox: one pipeline behind every door (hosted no-JS page, plain POST, embed script, agent JSON, MCP tool, /.well-known discovery); store first, deliver with an idempotency key, cron retry; honeypot answered as success; captcha only where a browser can run it, per-network hourly limits where it can't; Reply-To = submitter so the inbox reply reaches them."
 publish: true
@@ -42,6 +43,12 @@ is the mistake.
    Content rules are code, the numbers live on the form.
 10. **The side effects are the inbox's.** Thank-you mail, tagging and routing are inbox automations
     on an event the service records, not code in the form service.
+
+11. **A confirmation mail can be aimed at a stranger.** A bot signs other people up and your domain
+    floods them. Check the captcha on the server before storing or mailing, and refuse when the check
+    itself fails; check its hostname and action if sites share a widget. Then send one confirmation
+    per address a day, whichever door it came through, and answer "check your inbox" either way. An
+    hourly cap alone does not stop this: a bot at five an hour stays under it.
 
 ## Trade-off to know
 

@@ -123,11 +123,10 @@ For a site and a shift it answers, hour by hour, what California's wildfire-smok
 
 ## Architecture
 
-**4 crates:**
+**3 crates:**
 - `airq` -- CLI binary (commands, TUI)
-- `airq-core` -- library (matrix, event, merge, signal, crew), 131 tests, 14 signal types; PM2.5 AQI on the EPA's 2024 breakpoints
+- `airq-core` -- library (matrix, event, merge, signal, crew), 131 tests, 14 signal types; PM2.5 AQI on the EPA's 2024 breakpoints; also built to WASM for the browser
 - `airq-dashboard` -- native desktop app
-- `airq-core` WASM -- browser/web build
 
 **Event detection:** EWMA + concordance + directional analysis, dual PM2.5+PM10, source fingerprint.
 
@@ -158,5 +157,5 @@ Install as daemon on macOS (launchd), Linux (systemd), or Windows (nssm).
 - [crates.io](https://crates.io/crates/airq)
 - [airsignal.app](https://airsignal.app) -- the web app on the same core; [/crew](https://airsignal.app/crew) -- Crew Air
 - [[privacy-as-architecture]] -- all processing local, no user data sent anywhere
-- [[cli-first-testing]] -- CLI-first: `airq antalya` works offline with cached data
+- [[cli-first-testing]] -- CLI-first: `airq --city antalya` prints the same numbers the apps show (it needs a connection)
 - [[one-pain-one-feature-launch]] -- one pain (air quality in Antalya), one feature (check from terminal)

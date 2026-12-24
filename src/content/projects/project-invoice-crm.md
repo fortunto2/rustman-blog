@@ -3,11 +3,12 @@ type: project
 title: "Invoice CRM — free file-based invoice generator for freelancers"
 description: "Open-source CLI for PDF invoices, QR payments (SEPA/EMVCo/SWIFT/crypto), digital signatures, encryption. File-based, git-friendly, AI-agent compatible. No SaaS, no monthly fees."
 created: 2026-03-01
+updated: 2026-12-24
 tags: [project, open-source, python, cli, invoicing, pdf, privacy-first]
 project_type: tool
 publish: true
 source_url: "https://github.com/fortunto2/invoice-pdf-crm"
-github: fortunto2/invoice-crm
+github: fortunto2/invoice-pdf-crm
 index_line: "Invoice CRM: free file-based PDF invoice generator"
 cover: https://rustman.org/covers/project-invoice-crm.webp
 ---

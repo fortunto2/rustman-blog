@@ -93,13 +93,15 @@ flowchart TD
 
 ## What was cut, and the number behind each cut
 
-**The vectors.** Session search with embeddings found 0 of 39 sessions that had a known answer; FTS5 found 32. The vector index held 640 sessions and the disk held 633, with zero overlap: Claude Code had deleted the old transcripts and nothing re-read the disk. Knowledge-base search took 14 seconds cold, and its "relevance 1.0" on every top hit turned out to be rank position. Source search hung past two minutes.
+**The vectors.** Session search with embeddings found 0 of 39 sessions that had a known answer in its top 5; FTS5 found 32. The vector index held 640 sessions and the disk held 633, with zero overlap: Claude Code had deleted the old transcripts and nothing re-read the disk. That is a failure of freshness; ranking on a fresh index was never compared. Knowledge-base search took 14 seconds cold, and its "relevance 1.0" on every top hit turned out to be rank position. Source search hung past two minutes and answers in 16 ms (median) now.
 
 I had written the opposite advice myself a month earlier, in [[graphify-vs-solograph]]: keep embeddings for the Russian-language knowledge base, because a graph cannot index prose. The measurement disagreed. A table of 315 alias groups took Russian questions to English pages from 0 of 22 to 20 of 22, with nothing to download and nothing to drift.
 
-**The structural graph.** 781,000 call edges, plus imports, inheritance and session-to-file edges. In four months agents called it five times, and every call was "list the projects" or stats. To check whether a better graph would change that, I ran [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph), the cleanest of the current code-graph servers, against plain Grep and Read on a 1,100-file Rust and Swift app, with `claude -p` and the method from its own README. Same accuracy in all 8 runs. It saved 16% on the one question that needed exploration ($1.73 against $2.07) and nothing on the other. Inside one repository, grep is enough; what grep cannot do is look across 77 repositories at once, so that part stayed. The survey of 15 such tools is in [[code-graph-mcp-landscape]].
+**The structural graph.** 781,000 call edges, plus imports, inheritance and session-to-file edges. In four months agents called it five times, and every call was "list the projects" or stats. To check whether a better graph would change that, I ran [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph), the cleanest of the current code-graph servers, against plain Grep and Read on a 1,100-file Rust and Swift app, with `claude -p` and the method from its own README. Same accuracy in all 8 runs. It saved 16% on the one question that needed exploration ($1.73 against $2.07, 16.5 tool calls against 25) and nothing on the other ($0.69 against $0.65). Inside one repository, grep is enough; what grep cannot do is look across 77 repositories at once, so that part stayed. The survey of 15 such tools is in [[code-graph-mcp-landscape]].
 
-**The second implementation.** For a day the same 12 tools existed in Rust and in Python. Two implementations of one search drift, and drift is exactly what had kept `session_search` broken for seven weeks (a return-type annotation that did not match what the function returned, with tests that never went through the protocol). Every read moved into the binary. Python kept only the scrapers that fill the sources index.
+**The second implementation.** For a day the same 12 tools existed in Rust and in Python. Two implementations of one search drift, and drift is exactly what had kept `session_search` broken for seven weeks (a return-type annotation that did not match what the function returned, with tests that never went through the protocol). Every read moved into the binary. Python kept only the scrapers that fill the sources index: 11 modules and 17 dependencies gone, the environment down from 862 MB to 89 with the vectors and the graph and then to 34. The test that remains is the contract: the real scrapers write a store and the real binary reads it.
+
+The same review found that the nightly scan had died when Homebrew dropped PyYAML from its Python, that the graph query tool accepted writes, and that 40 checkouts were missing from the registry.
 
 ```mermaid
 flowchart LR
@@ -144,7 +146,9 @@ Every layer stayed only if it moved a known-answer set. The sets were built from
 | + alias table, one way | 31 | 22 | 8 | 4 |
 | scoped to the wiki folder | 33 | 22 | 9 | 21 |
 
-Two things did not survive. Aliases in both directions sent English queries to Russian documents (top-1 on the English set fell from 31 to 24), so they expand one way only: from the other spellings to the term the wiki writes. And the weights an earlier knowledge agent of mine used, 5-3-1, lost to 2-2-1, as did every title weight from 1 to 12. To check that the Russian result was not tuned to its own test, I wrote 22 new Russian questions afterwards and ran them once: 19 of 22 in the top 5.
+Session ranking got the same treatment, on 37 sessions with a known answer. Rows that match every word first, then any word, found 29 at rank 1 and 32 in the top 5; plain "any word" BM25 found 26 and 30. A title weight of 10 instead of 3 (24 and 30) and a recency boost (26 and 30) did not help. Building snippets only for the rows returned took the CLI query from 2-3 s to 70 ms; the knowledge-base search over MCP went from 48 ms to 15.
+
+Two things did not survive, and the split into fields cost one body-word query in the top 5 (38 to 37: a rank 5 that became 7, at equal weights too). Aliases in both directions sent English queries to Russian documents (top-1 on the English set fell from 31 to 24), so they expand one way only: from the other spellings to the term the wiki writes. And the weights an earlier knowledge agent of mine used, 5-3-1, lost to 2-2-1, as did every title weight from 1 to 12. To check that the Russian result was not tuned to its own test, I wrote 22 new Russian questions afterwards and ran them once: 19 of 22 in the top 5.
 
 The engine no longer knows anything about my folder layout. A knowledge base states it in `.solograph.yaml`: where the wiki is, where stack templates live, what to skip. Skipping one gitignored client checkout, which was 949 of the 1,187 directories every search walked, took search from 60 ms to 12.
 
@@ -167,7 +171,7 @@ Almost everything here exists elsewhere in some form. The field converged on tre
 
 You need Claude Code (or any MCP client) and macOS or Linux. The commands below were run on a clean home directory before this was published.
 
-**1. The binary.** Either a prebuilt one from the [latest release](https://github.com/fortunto2/solograph/releases/latest):
+**1. The binary.** Either a prebuilt one from the [latest release](https://github.com/fortunto2/solograph/releases/latest), which on 24 December 2026 is 0.17.2 and lacks everything since:
 
 ```bash
 mkdir -p ~/.solo/bin
@@ -238,11 +242,12 @@ Neither failure was visible from the outside. The vector index answered every qu
 
 ## Since then
 
-- **0.17:** twelve MCP tools cut to five.
+- **0.17:** twelve MCP tools cut to five, `web_fetch` gone with its HTTP stack (3 MB of binary). Ranking did not move: the top 5 of 199 known-answer queries are the same in 0.16 and 0.17.
 - **0.18:** `brain_start` and `capture`, the write path described in [[company-brain]].
 - **0.19:** the brain tools load with the session; `mcp-http` added.
 - **0.20:** `usage --json` with `asked_again`, which is the grading of real queries listed above as still to do.
 - **0.21:** `mcp-http` is read-only unless `SOLOGRAPH_MCP_WRITE=1`.
+- **0.24:** a repository map; a scan from scratch got no slower (40 to 34 s, each file read once).
 
 Current state is on [[project-solograph]].
 

@@ -3,14 +3,14 @@ type: concept
 title: "The registry: one file per open topic, and a core that two profiles share without sharing a byte"
 description: "How my agent harness remembers what is open: a JSON file per topic with whose move it is and the next step, a standup that orders them, health checks with a cadence, jobs with evidence, and hooks that put the brief into every Claude Code session; one identity-free Python core serving a personal and a client profile."
 created: 2026-11-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [agents, harness, registry, claude-code, standup, hooks, harness-core, task-management, series]
 course_module: 3
 course_order: 3
 publish: true
 feed: true
 learned_from: "harness-core README, models.py and cli/ (task, standup, systems, jobs, improve), hook.py, the personal profile's harness/README and skills (solo-tasks, solo-standup, solo-inbox), measurements on 18.11.2026"
-index_line: "Post, Nov 2026: harness-core (Python, 18 commits since 22 Oct 2026, 68 tests in 21 s) + the personal profile. Topic = one JSON file (id, ball, next, items, sources, sessions, log, swarm read model); 30 open topics with 110 items, 10 closed. Standup order: chase, away, stalled, moving, not started, waiting, closed. 19 checks (10 weekly, 6 daily, 3 monthly, 11 are one command, 93 recorded runs), jobs with resume + evidence, improvement proposals with evidence (none queued yet), hooks on SessionStart / PreCompact / UserPromptSubmit. One core, two profiles (personal, client), separate stores, pinned by a test. Topic id links swarm tasks, captures, commits (on_status hook + hourly sync, idempotent, log only)"
+index_line: "Post, Nov 2026: harness-core (Python, 18 commits since 22 Oct 2026, 68 tests in 21 s) + the personal profile. Topic = one JSON file (id, ball, next, items, sources, sessions, log, swarm read model); 30 open topics with 110 items, 10 closed. Standup order: chase, away, stalled, moving, not started, waiting, closed. 19 checks (10 weekly, 6 daily, 3 monthly, 11 are one command, 93 recorded runs), jobs with resume + evidence, improvement proposals with evidence (13 by 24 Dec, 4 open), hooks on SessionStart / PreCompact / UserPromptSubmit. One core, two profiles (personal, client), separate stores, pinned by a test. Topic id links swarm tasks, captures, commits (on_status hook + hourly sync, idempotent, log only)"
 cover: https://rustman.org/covers/harness-registry.webp
 ---
 
@@ -60,7 +60,9 @@ One file per topic and not a database: a bad write damages one topic, two sessio
 
 ## The standup
 
-`solo standup` prints what is open, already in the order it needs attention. The order is the point.
+`solo standup` prints one table, "Waiting on you": everything that needs me from the registry, my business to-do lists, last night's digest and the inbox sweep, sorted overdue, today, by date, then undated. Below it come the profile's own sections and the next move.
+
+`solo standup --full` adds the registry behind that table, section by section, in the order it needs attention. The order is the point.
 
 ```mermaid
 flowchart LR
@@ -72,7 +74,7 @@ flowchart LR
   F --> G["Closed since last standup"]
 ```
 
-**Chase** is first because each row there is one message to one person, built from the topic's `next`. An agent drafts it, and I send it. **Stalled** is my own backlog that went quiet: either a `next` is missing, so write one, or the topic should be dropped with a reason. The profile adds its own sections: the to-do lists of my business repo and the bottom line of last night's digest. A section that finds nothing prints nothing. Since November the skill that runs the standup also reads the brain's morning report when there is one ([[company-brain]]).
+**Chase** is first because each row there is one message to one person, built from the topic's `next`. An agent drafts it, and I send it. **Stalled** is my own backlog that went quiet: either a `next` is missing, so write one, or the topic should be dropped with a reason. The to-do lists and the digest also get sections of their own under `--full`. A section that finds nothing prints nothing. Since November the skill that runs the standup also reads the brain's morning report when there is one ([[company-brain]]).
 
 Since December the same queue also sits in Orca's sidebar: a plugin draws the standup's top, the topic behind the tab I am in, and the run tabs automations left open, from one `director --json` call; it computes nothing itself ([[orca-plugins]], new and not yet broken in).
 
@@ -94,7 +96,7 @@ Honest numbers: the personal profile defines two jobs, a daily release monitor a
 
 ## Proposals: a harness change must name its incident
 
-An assistant that suggests improvements freely becomes noise, and one that forgets a rejection proposes it forever. So `improve add` takes `--why` (the failure it prevents) and `--evidence` (what happened). Decisions are remembered: a declined proposal, with the reason, is never surfaced again. The hook nudges about queued proposals. The personal profile has no proposals file yet: the mechanism is built, and nothing has been queued.
+An assistant that suggests improvements freely becomes noise, and one that forgets a rejection proposes it forever. So `improve add` takes `--why` (the failure it prevents) and `--evidence` (what happened). Decisions are remembered: a declined proposal, with the reason, is never surfaced again. The hook nudges about queued proposals. On 18 November nothing had been queued; by 24 December the personal profile was at its thirteenth, with 4 waiting for a decision.
 
 ## Hooks: the brief in every session
 
@@ -149,31 +151,13 @@ What the move taught:
 
 When swarm arrived (see [[project-swarm]]), the question was where a coding task's state should live. The answer was not a shared database. A topic id (`life2film-10k`, or one item, `life2film-10k#3`) is the key that a swarm task, a captured note and a commit all carry. swarm owns the task's state, the registry owns why the work exists and whose move it is, and the brain owns what was learned.
 
-The registry keeps a read model of its swarm tasks, `Topic.swarm` (`T7 -> merged`). It is written two ways, both under one lock and both idempotent: an `on_status` hook on every transition, and an hourly reconcile from swarm's own list, so a lost hook costs an hour and never a wrong record. It is log-only: a swarm event never touches a topic's summary or an item note, which are a person's words. `task show` then prints the topic with its swarm tasks and the captures that name it. The reasoning for the whole split is in [[company-brain]], item 5 of "Building one on a wiki".
+The registry keeps a read model of its swarm tasks, `Topic.swarm` (`T7 -> merged`). It is written two ways, both under one lock and both idempotent: an `on_status` hook on every transition, and an hourly reconcile from swarm's own list, so a lost hook (a 15-second timeout, a daemon restart) costs an hour and never a wrong record. The first reconcile filled in five tasks that had been recorded only as text. That is the Kubernetes controller pattern: edge-triggered for speed, level-triggered for correctness. It is log-only: a swarm event never touches a topic's summary or an item note, which are a person's words. `task show` then prints the topic with its swarm tasks and the captures that name it. Why a shared key and not a shared database: [[company-brain]].
 
 ## What is not built
 
-- **Proposals are empty.** See above: the queue works and I do not use it.
-- **Jobs are barely used.** Two definitions, one a template. The launchd loop is not modelled in the registry.
 - **No ranking by value.** The standup orders by whose move and how stale, not by what matters. That part is mine.
 - **The registry does not see the 6-crm to-do lists as topics.** They stay yaml, read through an adapter, on purpose: copying them into the registry would give two truths.
 - **Only 27 days of history.** The numbers above describe a month, not a habit.
-
-## Glossary
-
-| Term | Meaning |
-|---|---|
-| Topic | one unit of work: a JSON file with ball, next, items |
-| Item | a piece of work inside a topic, addressed `topic#n` |
-| Ball | whose move it is now; `me`, or a person or system |
-| Next | one imperative line: what the next move is |
-| Driver / owner | who keeps it moving / whose result it is |
-| Watch-flagged | the ball is elsewhere and I drive it: waiting, not forgetting |
-| Profile | the directory with a harness's names and stores; the core has none |
-| Check | a recurring health test with a cadence and a recorded run |
-| Job | machine work with a `resume` command and `evidence` |
-| Hook | a program Claude Code runs at session start or on each prompt |
-| Read model | a copy of another system's state, never edited by hand |
 
 ## Connections
 

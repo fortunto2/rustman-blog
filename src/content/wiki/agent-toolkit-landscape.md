@@ -177,7 +177,7 @@ The layer *above* the runtime. Not "run many agents" (that's Project Managers) b
 
 | Tool | Stars | Model | Runtimes | License |
 |------|-------|-------|----------|---------|
-| [[paperclip-agent-company\|Paperclip]] | 75K | Org chart + budgets + heartbeats + immutable audit, multi-company | OpenClaw, Claude Code, Codex, Cursor, bash, HTTP | MIT, self-host |
+| [[paperclip-agent-company\|Paperclip]] | 113K (Nov 2026) | Org chart + budgets + heartbeats + immutable audit, multi-company | OpenClaw, Claude Code, Codex, Cursor, bash, HTTP | MIT, self-host |
 | [Pentagon](https://www.pentagon.run/) (YC) | — | Spatial canvas + Slack-like channels where agents talk to each other; "spawn a Manager and let them hire the rest" | Claude | Studio free, Enterprise hosted/VPC/on-prem |
 | [Relevance Workforce](https://relevanceai.com/blog/introducing-workforce-the-visual-canvas-for-building-ai-teams) | — | Visual canvas that "works like an org chart"; drag agents, tools, approvals into a readable flow | own agents | SaaS |
 | [Tensol](https://www.ycombinator.com/launches/PQ9-tensol-ai-employees-for-your-company-built-on-openclaw) (YC W26) | — | "AI employees" with their own email + phone + tool access, isolated sandboxes | OpenClaw | SaaS |
@@ -294,7 +294,7 @@ The layer that assumes the agent will do the wrong thing and makes it structural
 | Tool | Scope | Level | License |
 |------|-------|-------|---------|
 | [agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Microsoft) | Policy, identity, sandboxing, SRE | Application middleware | MIT |
-| [[agent-sandboxing\|Lima / lightweight VMs]] | Filesystem + network isolation | OS | OSS |
+| [[agent-sandboxing\|Lightweight VMs (Vibe, Apple Container)]] | Filesystem + network isolation | OS | OSS |
 | [[openai-privacy-filter\|OpenAI PII filter]] | PII detection in pipelines | Model (1.5B MoE) | Apache-2.0 |
 | MCP Security Gateway (part of MS toolkit) | Tool poisoning, drift monitoring | Protocol | MIT |
 

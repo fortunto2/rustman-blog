@@ -3,6 +3,7 @@ type: concept
 title: "RustFS -- S3-compatible object storage in Rust"
 description: "Distributed object storage, 2.3x faster than MinIO for small objects. S3 + Swift API, single-node and cluster modes, Apache-2.0."
 created: 2026-04-14
+updated: 2026-12-24
 tags: [rust, storage, s3, infrastructure, open-source]
 publish: true
 source_url: "https://github.com/rustfs/rustfs"
@@ -50,7 +51,7 @@ Default credentials: `rustfsadmin / rustfsadmin`. Console at `:9001`.
 - **AI/ML pipelines** -- data lake storage for training data
 - **Media storage** -- video/image assets for Life2Film, FaceAlarm, etc.
 
-Fits the [[infra-two-tools]] approach: when CF R2 or Supabase Storage isn't enough, RustFS is the self-hosted tier.
+My default is Cloudflare, with R2 for files ([[infra-two-tools]]). RustFS is the self-hosted option for when that is not enough.
 
 ## Links
 

@@ -3,7 +3,7 @@ type: concept
 description: "Schema-Guided Reasoning (SGR): all projects built from schemas to logic, not the other way around. Schemas are the contract between AI agent, business logic,..."
 title: "SGR — schemas first, logic second, UI last"
 created: 2026-04-07
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [sgr, schemas, ddd, pydantic, zod, methodology, rust]
 course_module: 5
 course_order: 2
@@ -32,7 +32,7 @@ SGR is the technical implementation of DDD:
 
 By stack: Pydantic (Python), Zod (TypeScript), SwiftData @Model (iOS), data class + kotlinx.serialization (Kotlin). See SGR in practice: [openai-oxide](https://github.com/fortunto2/openai-oxide) (Rust client with typed responses), [rust-code](https://github.com/fortunto2/rust-code) (structured agent loop).
 
-**Skill:** `/sgr` in [solo-factory](https://github.com/fortunto2/solo-factory) — design and implement SGR pipelines (NextStep agent loop, analysis cascade, tool dispatch). 4 reference files incl. working 304-line demo.
+**Skill:** `/sgr` in [solo-factory](https://github.com/fortunto2/solo-factory) — design and implement SGR pipelines (NextStep agent loop, analysis cascade, tool dispatch). Its references include the full guide and a working demo.
 
 **Libraries:** [sgr-agent](https://github.com/fortunto2/rust-code) crate v0.7 (Rust core for SGR agents), [sgr-agent-core](https://github.com/vamplabAI/sgr-agent-core) (Python, 1K+ stars), [openai-oxide](https://github.com/fortunto2/openai-oxide) (typed Rust client).
 

@@ -3,6 +3,7 @@ type: concept
 title: "ERC3 — Enterprise RAG Challenge 3: AI Agents in Action"
 description: "Agent competition results: simple ReAct + composite tools beats multi-agent. 1st place 100% (Claude Opus, $600), 2nd 62% (GPT o3s-120B on Cerebras, $100). Evolution system, pre-execution validator, wiki rule extraction."
 created: 2026-04-10
+updated: 2026-12-24
 tags: [agents, competition, rag, sgr, structured-output, tools, benchmarks]
 publish: true
 source_url: "https://www.youtube.com/watch?v=vGR5m-PURCc"
@@ -107,7 +108,7 @@ Claude Code itself uses single-loop architecture. Ilya explicitly confirmed: for
 - [[agent-toolkit-landscape]] — simple ReAct vs multi-agent frameworks
 - [[harness-engineering-summary]] — composite tools = harness for agents
 - [[context-engineering]] — pre-loading, rule extraction, context builder
-- [[pac1-competition-retrospective]]: the same lesson at PAC1, where Codex CLI wrappers scored 70-80 of 104 and my Rust stack 17
+- [[pac1-competition-retrospective]]: the same lesson at PAC1, where two Codex CLI setups scored 87 and 84 of 104 and my Rust stack 17
 - [[hackathons]]: the competitions I entered, and the lessons that repeat
 
 ---

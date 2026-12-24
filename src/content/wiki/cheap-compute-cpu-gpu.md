@@ -3,6 +3,7 @@ type: catalog
 title: "Cheap compute: where to rent 64 CPU cores or one GPU by the hour (Oct 2026)"
 description: "Measured price list for burst CPU (64 cores for 1-3 hours), a small CUDA job and single-GPU training, with free credits and the one-time setup for a one-command run."
 created: 2026-10-29
+updated: 2026-12-24
 expires: 2027-01-29
 tags: [compute, gpu, cpu, spot, vast-ai, runpod, hetzner, oracle-cloud, modal, free-credits, infra]
 publish: true
@@ -70,7 +71,7 @@ Custom kernels and 64-bit atomics (`atomicAdd` on `unsigned long long`) run on a
 | **Kaggle free** | 2x T4 | 0 (about 30 GPU-h/week) | session | known, measured earlier |
 | **Vast.ai** on-demand | T4 0.15 (1 offer), RTX 3090 0.16 low / 0.29 median, RTX 4090 0.34 low / 0.51 median | see left | per second | [API] |
 | Vast.ai interruptible | RTX 3090 0.08, RTX 4090 0.16 | | per second | [API] |
-| **Modal** | T4 0.59, L4 0.80, A10 1.10, L40S 1.95 | | per second | [P] Modal pricing. $30/month free credit covers about 50 T4 hours |
+| **Modal** | T4 0.59, L4 0.80, A10 1.10, L40S 1.95 | | per second | [P] Modal pricing. $30/month free credit covers about 50 T4 hours, but a GPU function will not start without a payment card on the account |
 | **RunPod** | RTX A5000 0.27, L4 0.59, RTX 3090 0.50, RTX 4090 0.89 | | per second | [P] [RunPod](https://www.runpod.io/pricing) (page shows one tier; see caveats) |
 | **Thunder Compute** | RTX A6000 0.35 (48 GB) | | per minute | [P] [Thunder](https://www.thundercompute.com/pricing) |
 | **Scaleway** | L4 EUR 0.79 | | not verified | [P] [Scaleway GPU](https://www.scaleway.com/en/pricing/gpu/) |
@@ -128,11 +129,11 @@ Egress: AWS about $0.09/GB (T, not rechecked), Oracle 10 TB/month free, Modal $0
 
 ## Set up once so a run is one command
 
-Already on the Mac: `aws` and `gcloud`. Not installed: `vastai`, `hcloud`, `runpodctl`, `tnr`, `modal`, `oci`.
+Already on the Mac: `aws`, `gcloud` and, since the first rentals, `vastai`; `modal` runs through `uvx --from modal modal`. Not installed: `hcloud`, `runpodctl`, `tnr`, `oci`.
 
 1. **Vast.ai** (primary): create account, add $10-20 of credits (card or crypto), upload an SSH key in the console, `uv tool install vastai`, `vastai set api-key ...`. Save the search once:
    `vastai search offers 'cpu_cores_effective>=64 cpu_ram>=64 reliability>0.98 num_gpus=1 rentable=true' -o 'dph+'`
-   then a script `burst.sh` that does search, `vastai create instance <id> --image ubuntu:24.04 --disk 40 --ssh --direct`, waits for SSH, rsyncs the binary, runs, pulls results, `vastai destroy instance`. Check flags with `--help`; I did not run the CLI.
+   The rest is one script now, [`vastbox.py`](https://github.com/fortunto2/solo-factory/blob/main/skills/rent-compute/scripts/vastbox.py) in the `/rent-compute` skill: `up --max-hours` rents a box that stops itself on a timer, `push`, `run` and `pull` do the work, `down` destroys it, and every rental lands in a ledger.
    Time to a running box is minutes, not seconds, and varies by host and image pull.
 2. **AWS spot** (fallback): request the Spot vCPU quota to 64 now, since a quota increase can take hours to days. Then one launch template (AMI, key pair, security group) and `aws ec2 run-instances --launch-template ... --instance-market-options MarketType=spot --instance-type c7a.16xlarge`. `aws` is already installed.
 3. **Modal**: `uv tool install modal`, `modal setup`. Needed anyway for the zero-cost GPU test route. Verify the maximum `cpu=` it will accept for one function before relying on 32 cores.

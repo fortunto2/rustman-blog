@@ -37,7 +37,7 @@ break are the most useful part, and they map almost one to one onto pieces I alr
 |---|---|---|
 | YC talk | legible company data + self-improving AI loops that talk to each other; humans at the edge | an overnight agent that reads yesterday's failures and files fixes |
 | Rinat / BitGN Brain | a versioned document store any agent connects to through one MCP with two tools | rent the agent, own the memory; code mode instead of a tool zoo |
-| My setup | wiki + session index + task registry + swarm, reached by one local MCP; agents write back with `capture`; a nightly loop reads the logs | built on 17 November from what already ran; no remote entry (built, then switched off); a small home container has fed it since late November, not reliably |
+| My setup | wiki + session index + task registry + swarm, reached by one local MCP; agents write back with `capture`; a nightly loop reads the logs | built on 17 November from what already ran |
 
 ## Glossary
 
@@ -261,15 +261,12 @@ The order I am building it in, smallest first, with what shipped the same day:
    OAuth. What it left behind is a rule: over HTTP the server is read-only unless writes are
    switched on.
 2. **YC's overnight loop, on signals I already log.** Shipped as a step after the 07:00 digest.
-   Searches almost always find something (99% over 14 days), so "found nothing" is a weak signal.
-   The better one is a question asked again, and here the first run corrected my own number twice.
-   solograph's `retried` said 59 of 366 searches were followed by another within two minutes, but
-   it counts any different later search, a change of subject included. The same question asked
-   again (the next search of that tool sharing a word stem, or a purely Russian question put in
-   English) is **28 (8%)**. My first count, in a Python copy of the metric, said 34 with crude
-   5-letter prefixes and blamed 19 parallel calls that solograph never counted; both retracted 17
-   Nov. The lesson was the duplicate itself: two implementations of one number disagreed, so the
-   definition now lives once, in `solograph usage --json`, and the loop only reads it. The loop
+   Searches almost always find something (364 of 366 over 14 days), so "found nothing" is a weak signal.
+   The better one is a question asked again (the next search of that tool sharing a word stem, or a
+   purely Russian question put in English): **28 of 366 (8%)**. Two earlier
+   counts were retracted on 17 November: 59 was solograph's `retried`, which also counts a change of
+   subject, and 34 came from a Python copy that matched crude 5-letter prefixes and blamed 19
+   parallel calls. The definition now lives once, in `solograph usage --json`, and the loop only reads it. The loop
    lists those, the searches that found nothing, stuck swarm tasks and the captures nobody has read,
    writes one inbox note only on nights with something to decide, and turns Russian-then-English
    pairs into an alias draft through one constrained model call that code checks.
@@ -282,43 +279,20 @@ The order I am building it in, smallest first, with what shipped the same day:
    brain workspace plus `swarm`'s test gate is the anti-regex constitution Rinat had to add after the
    fact.
 
-5. **One link instead of one database.** Swarm ([[project-swarm]]), the task registry and the brain kept their own
-   state and knew nothing of each other. The fix was not a shared database (that would turn the
-   boundary between client and personal work from separate files into a row filter) but a shared
-   key: a registry topic. A swarm task, a note and a commit each name it; swarm owns a task's
-   state, the registry keeps a read model of it, written by a hook on every transition and by an
-   hourly reconcile from swarm's own list, both idempotent: the Kubernetes controller pattern,
-   edge-triggered for speed, level-triggered for correctness. The first reconcile filled in five
-   tasks the old hook had only logged as text. The same code runs the client profile on its own
-   store.
+5. **One link instead of one database.** Swarm, the task registry and the brain each kept their own
+   state and knew nothing of each other. A shared database would turn the boundary between client
+   and personal work from separate files into a row filter, so the link is a shared key: a registry
+   topic that a swarm task, a note and a commit all name. How the three stay in step:
+   [[harness-registry]].
 
 What I am not building: my own versioned file server (Rinat needed one at 30 agents and 100k
 versions; git holds two people fine), and my own agent harness.
 
-## Numbers
+## Numbers not told above
 
-- Swarm, reported by Rinat, Oct 2026: 30 harnesses; 12 → 46.5 → 78.3 → 83.1 (Hard) → 95.1 (ECOM1
-  PROD, top 10) in about two days on GPT-OSS-120B; 10k documents, 100k versions, 45 GB at the crash;
-  storage rewrite 40 GB → 500 MB.
-- Code mode, reported: one Personal OS request 6.5 → 3.5 minutes after cutting the MCP to two tools;
-  Cloudflare Code Mode: 2,549 tools, ~1000x fewer tokens per typical task.
-- Workshops, reported: 20 people, 2 hours, ECOM1 agent 7 → 55.47 (70.20 a day later); tool errors
-  4% (coding agents) and 6.5% (chat agents) of requests, 94% self-corrected.
+- Cloudflare Code Mode: 2,549 tools, ~1000x fewer tokens per typical task.
 - BitGN platform, Sep-Nov 2026: 2.8M task runs, 121M tool calls; 1,138 engineers in 103 cities.
-- YC, reported in the talk: data on 7,000 companies and 20,000 founders; 3-4k hours of recorded office
-  hours; a 500-page manual written over 15 years.
-- Mine, measured 17 Nov 2026 (`solograph usage --days 14`): 76 of 583 sessions searched (13%); 364
-  of 366 searches returned something; 21% led to opening a result. Followed by another search
-  within two minutes: 59; the same question asked again: **28 (8%)** (solograph 0.20.1
-  `asked_again`; earlier versions of this page said 16%, then 34 (9%), both retracted).
-- Skills, measured 17 Nov 2026 over 1,220 transcripts of 30 days: 16 of 64 solo skills invoked.
-
-## Learned from
-
-Reading [@llm_under_hood](https://t.me/llm_under_hood) posts 934-992 (Sep-Nov 2026, the "what is
-going on in the channel" series is 974-980), the YC talk on
-[YouTube](https://www.youtube.com/watch?v=Z3JyAqh4ixg), and BitGN's ECOM1 architecture insights, then
-checking each mechanic against my own harness instead of the other way round.
+- Mine, 17 Nov 2026 over 14 days: 76 of 583 sessions searched (13%), and 21% of searches led to opening a result.
 
 ## Connections
 

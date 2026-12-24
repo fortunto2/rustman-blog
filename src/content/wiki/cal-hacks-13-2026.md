@@ -3,6 +3,7 @@ type: concept
 title: "Cal Hacks 13.0: what the most technical teams built, and what is worth stealing"
 description: "Cal Hacks 13.0 (San Francisco, 25 Oct 2026) from the Technical Complexity judging table: a scorecard of what each project proved, Sergey Levine's keynote on robot data, and thirteen engineering patterns with the thresholds and files behind them."
 created: 2026-10-25
+updated: 2026-12-24
 event_date: 2026-10-25
 tags: [hackathon, berkeley, robotics, voice, on-device, agents, evals]
 publish: true
@@ -294,7 +295,7 @@ evals and the measured claims, and that is what the judging questions have to re
 
 What I would check on any hackathon repo now, in ten minutes:
 
-1. **The real submission window.** Here Devpost opened submissions on Thursday 23 October at 18:00 PT
+1. **The real submission window.** Here Devpost opened submissions on Thursday 22 October at 18:00 PT
    and closed them on Sunday at 09:30, a day before the Friday-evening start I had assumed. By Thursday's
    clock no repo I read predated the start; by Friday's, half the commits of several repos would have
    looked early.

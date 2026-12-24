@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 I did not expect Apple's safety classifier to read the schema itself, and it does: a schema that said `make_film` got "Make a film from last week" refused 19 or 20 times in 20. The 24/24 also has a soft spot, stated below next to the numbers: the code was tuned on all 24 asks.
 
-Life2Film is a personal AI film director: the Mac app (Studio, analysis on device, nothing uploaded) and an iOS app, live in the App Store since 26 Aug 2026. Everything below was measured on a Mac against the same on-device model the iPhone runs.
+Life2Film is a personal AI film director: the Mac app (Studio, analysis on device, no footage uploaded) and an iOS app, live in the App Store since 13 Aug 2026. Everything below was measured on a Mac against the same on-device model the iPhone runs.
 
 **Update, 24 Dec 2026.** Every number here was measured on macOS 26. Apple ships a new
 on-device model with the 27 releases. On macOS 27.2.1 the window reads 8,192 tokens, not

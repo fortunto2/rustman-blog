@@ -3,6 +3,7 @@ type: project
 description: "OpenSoundtrack: an open JSON format and a Rust tool that write music for a film and derive the cuts from that music, or bend music to an existing cut. Exports to REAPER and OpenTimelineIO, renders on the SuperDuper DSP instruments, deterministic by seed."
 title: "OpenSoundtrack — music and cuts from one plan, in Rust"
 created: 2026-12-07
+updated: 2026-12-24
 tags: [creative, project, open-source, rust, music, soundtrack, video, editing, reaper, otio, agents]
 project_type: tool
 app_category: MultimediaApplication
@@ -10,6 +11,7 @@ publish: true
 source_url: "https://github.com/fortunto2/superduper-dsp/tree/main/crates/soundtrack"
 github: fortunto2/superduper-dsp
 index_line: "OpenSoundtrack: an open format + Rust CLI where one dramaturgy drives both music and cuts. Templates (ad-15/30, reel-60), 13 styles, REAPER and OTIO round trip, re-stem an existing REAPER project onto a new length"
+cover: https://rustman.org/covers/project-opensoundtrack.webp
 ---
 
 # OpenSoundtrack
@@ -55,7 +57,7 @@ The format is specified in one versioned document, [OpenSoundtrack 0.1](https://
 
 ## Where it is going
 
-- On crates.io as `opensoundtrack`: the package is ready and passes a publish dry run; the spec is already versioned apart from the plugins. Its own repository comes after the render core is a library.
+- A repository of its own. The crate is on crates.io since 21 December 2026 (0.1.0) and the spec is versioned apart from the plugins; the move comes after the render core is a library.
 - The render core in pure Rust for iOS and the web (wasm), deterministic by seed, with no plugin loading in the render path. Third-party plugins stay a desktop extra.
 - More styles from real tracks: a REAPER snapshot of a finished mix becomes a style (`style-from-snapshot`).
 

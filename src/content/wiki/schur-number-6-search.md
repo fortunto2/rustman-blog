@@ -63,18 +63,19 @@ about $1.5 including restarts.
 | Family | Result |
 |---|---|
 | Known answer: Chen's frame at n=537 | found again, 210 s and 231 s |
-| Same frame without reflection, n=539, mod 540, 18 (Q, d) pairs around Chen's | all UNSAT, 14-59 min each |
+| Same frame without reflection, n=539, mod 540, 18 (Q, d) pairs around Chen's | all UNSAT, 6-59 min each |
 | McKenna's word with the first 250-450 cells fixed, extended to 539 | UNSAT in 0.1 s; the same prefix at n=538 is SAT, so the encoding is fine |
 | Palindromic mod 539 (a symmetric 538) | timeout, 4 seeds x 2 h |
-| Palindromic mod 541 (a symmetric 540) | timeout, 4 seeds x 2 h |
+| Palindromic mod 541 (a symmetric 540) | timeout, 2 seeds x 2 h; the other 2 were preempted again and again and stopped |
 
 The UNSATs carry no checked DRAT certificate yet, so they are leads, not theorems. The
 palindromic families are the real open question: two hours on one core is not enough to settle them.
 
 ## If you pick it up
 
-The runs planned after round 1 (cube-and-conquer on the palindromic 538 and 540 families, then
-certificates toward 539) are moot. The 18 frame UNSATs stay uncertified leads. For n = 546 the
+Cube-and-conquer on the palindromic 538 and 540 families was measured the same evening, on a rented
+128-thread box for about $0.63: 1074 cubes per family, and the first 64 of each all timed out at one
+hour. With 545 reached, a full run and the certificates toward 539 are moot. The 18 frame UNSATs stay uncertified leads. For n = 546 the
 symmetric family has N = 547, which 3 does not divide, so the lemma above does not rule it out.
 Start from the 545 witness and its repair method.
 

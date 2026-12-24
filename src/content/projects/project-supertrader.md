@@ -3,11 +3,12 @@ type: project
 title: "SuperTrader: evolving crypto trading strategies with ShinkaEvolve, and how the evolution cheated"
 description: "LLM-driven code evolution of a BTC/ETH/SOL perpetuals portfolio strategy on NautilusTrader: Calmar 3.27 → 16.55 in 91 generations, a 'Sharpe 1100, 100% win rate' champion that was pure overfitting, and the walk-forward and demo-trading gates built afterwards."
 created: 2026-12-04
+updated: 2026-12-24
 event_date: 2025-11-02
 tags: [project, trading, crypto, evolution, shinka, nautilus-trader, backtesting, overfitting, agents]
 project_type: experiment
 publish: true
-index_line: "SuperTrader (Nov 2025 – Mar 2026, private repos ShinkaEvolve-Private-Repo@feature/crypto-portfolio-3x + supertrader-evolution): Shinka evolves a BTC/ETH/SOL 1h perp portfolio (3x). Run 2025.11.02: Calmar 3.27 → 16.55 in 91 gens (63/84 valid). Nautilus runs: 'v4_split' best 79.58 = 7 trades, 100% win, Sharpe 1100, short-only → overfit. gen58 champion (69.42, 10 fills) on Mar 2026 data: fitness 44.7, turnover 5058%, DD -3.4%. Then: walk-forward (45d windows), live reflection, dual gate 60/40; OKX demo via Docker. No live PnL recorded"
+index_line: "SuperTrader (Nov 2025 – Mar 2026, private repos ShinkaEvolve-Private-Repo@feature/crypto-portfolio-3x + supertrader-evolution): Shinka evolves a BTC/ETH/SOL 1h perp portfolio (3x). Run 2025.11.02: Calmar 3.27 → 16.55 in 91 gens (63/84 valid). Nautilus runs: 'v4_split' best 79.58 = 7 trades, 100% win, Sharpe 1100, short-only → overfit. gen58 champion (69.42, 10 fills) on Mar 2026 data: fitness 44.7, turnover 5058%, DD -3.4%. Then: walk-forward (45d windows), live reflection, dual gate 60/40; OKX demo via Docker, loop ran to 28 Mar 2026, no live PnL. Dec 2026 paper re-scored every generation on 4 later windows (DOI 10.5281/zenodo.24819365): in-sample up 5.1x and 9.6x, champions -15.8% and -32.2%, IS vs OOS return rho -0.03 and -0.28"
 cover: https://rustman.org/covers/project-supertrader.webp
 ---
 
@@ -104,7 +105,8 @@ was overlapping windows; here it was a single in-sample period with too few trad
 On 8 March 2026 the loop ran three hourly cycles. In the 16:17 cycle none of the 10 candidates
 passed; four of them made zero trades (a fitness floor of 2.5 is what "do nothing" scores). One
 walk-forward acceptance was recorded: Bollinger 60, MACD 40, smoothing 9, walk-forward mean 69.06,
-worst window 60.09, drawdown −3.83%. After that the project went quiet; no live PnL series was kept.
+worst window 60.09, drawdown −3.83%. The loop kept running until 28 March; its results log has no second acceptance, and
+no live PnL series was kept.
 
 ## Lessons for evolving trading code
 
@@ -122,9 +124,14 @@ worst window 60.09, drawdown −3.83%. After that the project went quiet; no liv
 - **Demo before money, and score the demo.** Backtest fills are optimistic; the 60/40 gate only
   means something once the live part has weeks of fills behind it.
 
-## What would make this a paper
+## The paper: every generation, re-scored a year later
 
-The material is a clean negative result: an LLM code-evolution loop that drove an in-sample fitness
-from 3.3 to 79.6 while the strategy became worthless. With the gates above as the fix, and a run
-where evolution is scored only on walk-forward worst-window fitness, it becomes a before/after
-comparison. That run has not been done.
+In December 2026 I reproduced the original evaluator (median error 0.5% and 0.8%) and re-scored every
+surviving generation of two November 2025 runs, unchanged, on the four three-month windows that
+followed. In-sample fitness had risen 5.1× and 9.6×. Both final champions lost money in three of the
+four later windows, −15.8% and −32.2% compounded, and in-sample return did not predict the later
+return (Spearman ρ −0.03 and −0.28). It is two runs on one task in one market period.
+
+Preprint: [10.5281/zenodo.24819365](https://doi.org/10.5281/zenodo.24819365). Code, programs and
+scores: [shinka-trading-oos](https://github.com/fortunto2/shinka-trading-oos). Still not done: a run
+where evolution itself is scored on the walk-forward worst window.

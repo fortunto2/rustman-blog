@@ -45,7 +45,7 @@ AI-driven solo development — how one person ships products using LLM agents, h
 - [[codegraph-guide]] — CodeGraph: symbol and package index across projects, tree-sitter + SQLite FTS5
 
 ### Development Patterns
-- [[dev-principles-summary]] — 993-line reference: SOLID, TDD, DDD, Clean Arch, i18n, infra, code quality
+- [[dev-principles-summary]] — reference: SOLID, TDD, DDD, Clean Arch, i18n, infra, code quality
 - [[cli-first-testing]] — A CLI mirror and `make integration` are the rule; not every project meets it yet
 - [[schema-guided-reasoning]] — SGR: schemas → logic → UI. Agent reads schemas first
 - [[enterprise-rag-challenge]] — ERC: the winner used dense retrieval plus LLM reranking; #2 and #3 used no embeddings

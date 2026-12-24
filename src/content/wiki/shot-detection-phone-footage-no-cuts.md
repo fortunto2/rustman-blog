@@ -169,7 +169,7 @@ flowchart LR
     U --> SEG["segments of a take"] --> MO["moments"] --> PL["the film planner"]
 ```
 
-It is still a union: any single vote except face count can call a boundary alone. Raising the bar so that two votes must agree lifted the bowling day's twotier score and took the beach day's to zero, the same sign flip again. None of this needs a network. The frames are decoded once, on the device, and nothing is uploaded: the Mac app analyses locally, and so does the iPhone app, in the App Store since 26 August 2026.
+It is still a union: any single vote except face count can call a boundary alone. Raising the bar so that two votes must agree lifted the bowling day's twotier score and took the beach day's to zero, the same sign flip again. None of this needs a network. The frames are decoded once, on the device, and nothing is uploaded: the Mac app analyses locally, and so does the iPhone app, in the App Store since 13 August 2026.
 
 ## What I take from it
 

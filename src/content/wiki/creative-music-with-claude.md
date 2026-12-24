@@ -47,10 +47,9 @@ Nothing here needs you to write code. You type sentences; the assistant runs the
    files into `~/Library/Audio/Plug-Ins/CLAP/`. In REAPER: Preferences → Plug-ins → Re-scan.
 2. **The kit.** Download my [music kit](/downloads/music-kit.zip). It has the REAPER bridge scripts
    and lessons, and the assistant's instructions ("skills") for REAPER, stems, transcription and
-   more. The plugin skills (mixing, audio-to-MIDI, track teardown, soundtrack) are not inside: copy
-   them from the plugin repository
-   ([agent-skills/skills](https://github.com/fortunto2/superduper-dsp/tree/main/agent-skills/skills)),
-   as the kit's README (in Russian) says.
+   more. The plugin skills (mixing, audio-to-MIDI, track teardown, soundtrack) are not inside: install
+   them as one Claude Code plugin with the two commands in [[creative-skills]]. The kit's README (in
+   Russian) still describes copying their folders by hand; skip that step.
 3. **Connect the assistant to REAPER.** The kit's README has the commands. You run them once; after
    that REAPER shows "MCP Bridge started" and the assistant can drive it.
 

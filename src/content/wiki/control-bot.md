@@ -3,12 +3,13 @@ type: concept
 title: "My Telegram control bot: cards instead of chat, a queue in front of Claude Code, and eight rules that each came from a mistake"
 description: "How my personal Telegram bot is built (a Cloudflare worker with a queue, Mac runners on a Claude subscription, a small box at home, a Mini App) and the eight hard rules behind it, each with the incident or review finding that produced it."
 created: 2026-11-18
+updated: 2026-12-24
 tags: [telegram, claude-code, cloudflare-workers, agents, harness, queue, safety, ops]
 publish: true
 github: fortunto2/pult
 feed: true
 learned_from: "control-bot repo (CLAUDE.md, skill references, plans of 12-18 Nov 2026) and the sessions that built it, 23 Oct to 18 Nov 2026"
-index_line: "Post, 4 mermaid + glossary: my private Telegram control bot, built 23 Oct-18 Nov 2026; core open source as fortunto2/pult 19 Nov; reply button (tap to draft 56 s live) and streamed drafts with Stop (20 s). Worker (Cloudflare + D1) holds items and an event queue (P0 my text, P1 buttons, P2 jobs, P3 family; lease 90 s, heartbeat 20 s, 3 tries, 24 h expiry, limit pause capped 6 h); Mac runs claude -p on the subscription, no API key anywhere; jobs write cards not chat text; chat is a remote for sessions (reply = continue, /new, /stop, voice via whisper large-v3, files up to 20 MB); button jobs are read-and-draft; one send path: Gmail draft, two taps, hash check, no model, 10/day; 8 hard rules (one wrangler process, live switches in D1, no in-place edits of running scripts, work-content wall, contract tests, reply_markup on edits, family box off by default) each from an incident; live-session channel 18 Nov (see claude-code-channels)"
+index_line: "Post, 4 mermaid + glossary: my private Telegram control bot, built 23 Oct-18 Nov 2026; core open source as fortunto2/pult 19 Nov; reply button (tap to draft 56 s live) and streamed drafts with Stop (20 s). Worker (Cloudflare + D1) holds items and an event queue (P0 my text, P1 buttons, P2 jobs, P3 family; lease 90 s, heartbeat 20 s, 3 tries, 24 h expiry, limit pause capped 6 h); Mac runs claude -p on the subscription, no API key anywhere; jobs write cards not chat text; chat is a remote for sessions (reply = continue, /new, /stop, voice via whisper large-v3, files up to 20 MB); button jobs are read-and-draft; two send paths, no model in either: a Gmail draft (two taps, hash check, 10/day) and, since 8 Dec, promo-publish for my own public posts (LinkedIn after my go; X by a loop with no per-post approval, 11-22 Dec, stopped since); 8 hard rules (one wrangler process, live switches in D1, no in-place edits of running scripts, work-content wall, contract tests, reply_markup on edits, family box off by default) each from an incident; live-session channel 18 Nov (see claude-code-channels)"
 cover: https://rustman.org/covers/control-bot.webp
 ---
 
@@ -65,7 +66,7 @@ flowchart LR
 
 **The worker** is the only thing Telegram talks to. It stores cards and events in D1 and renders messages. It never reads my repos: whatever the Mini App shows, the Mac pushed there first, after a redaction pass that masks secrets and document numbers and drops private rows whole.
 
-**The Mac** does the thinking. `launchd` jobs (an hourly inbox sweep, a morning and evening standup, a channel post) run headless `claude -p` and write results as cards. Two runners pull events from the worker's queue and run sessions. All of it uses my Claude subscription through the CLI. There is no API key in the worker, the runner or the box, which is both a cost decision and a security one: nothing to leak, nothing to bill by accident.
+**The Mac** does the thinking. `launchd` jobs (an inbox sweep every two hours by day, a morning and evening standup, a channel post) run headless `claude -p` and write results as cards. Two runners pull events from the worker's queue and run sessions. All of it uses my Claude subscription through the CLI. There is no API key in the worker, the runner or the box, which is both a cost decision and a security one: nothing to leak, nothing to bill by accident.
 
 **The box at home** is a small always-on device. Family members get their own scoped view and a boxed agent that is off by default. When the Mac sleeps, the box answers first for them and hands anything bigger to the Mac. A guard on the Mac probes it every 5 minutes and heals it: a dead consumer gets restarted (killed on 16 Nov, back in 10 s), anything worse gets a full restore. The longer story of always-on boxes is in [[agent-harness-and-always-on-gnome]].
 
@@ -143,9 +144,9 @@ Every card button that is not a plain state change (More, a custom instruction, 
 
 The reason is simple. A card contains text from outside: an email, a LinkedIn message. Anyone who can write me a message can write into a prompt. If the job behind a button could send, a crafted mail could make it send. So the job can read, think and write a draft file, and that is all. A crash reopens the card.
 
-## The one path that sends
+## The two paths that send
 
-On 14 Nov I deliberately loosened one thing: a Gmail draft attached to a card can be sent from the card. It is the only route in the whole system that sends anything in my name.
+On 14 Nov I deliberately loosened one thing: a Gmail draft attached to a card can be sent from the card. Until 8 December it was the only route that sent mail or a LinkedIn or X post in my name; the second one, for public posts, is described after the diagram. The count covers mail, LinkedIn and X. Posts to my Telegram channels go through a separate tool and are not part of it.
 
 ```mermaid
 flowchart LR
@@ -161,11 +162,13 @@ flowchart LR
 
 The second tap carries 12 hex characters of a hash over recipients, subject, body and attachment names, the version the card showed me. If the draft changed in between, the send is refused and the card is re-attached with the new text. A draft is consumed by sending, so the same id cannot mail twice. A crash after the send leaves a `sending` row, and the retry looks in Sent rather than resending. The cap is 10 a day. A queued send the Mac never took is failed by the hourly sweep after 30 minutes. No model sees the mail between the tap and the send.
 
+**The second path, since 8 December, is for public posts.** `promo-publish` is also a plain script with no model in it. It holds API tokens (in the Keychain) and posts one text to my own LinkedIn profile or X account through the official APIs. A LinkedIn post goes out after my go. X is looser: from 11 December a scheduled loop wrote, approved and posted there by itself, with no tap from me per post, until I stopped the loop on 22 December. The script refuses a text whose hash changed, a text that channel already got and anything over a daily cap. It stops on the first failed write and never retries one. It has no way to send a direct message or to comment on someone else's post.
+
 ## Since 19 Nov: a reply button and an answer you can stop
 
 Two things changed the day the core went open source, both measured on the live bot.
 
-**«✍️ Ответить» on every inbox card.** A tap queues the same read-and-draft job: the agent reads the thread and writes the answer in my voice and in the thread's language. The card turns into the draft with «Отправить · Поправить · Не нужно» and rings once. On the live bot (19 Nov, a mail from OVHcloud) the tap to the ready draft took 56 seconds, on the first try. «Отправить» asks once more, naming the recipient, and only then the plain script with no model in it sends the reply from the right mailbox. For Telegram and LinkedIn there is no send path, so the card gets the text and a copy button.
+**«✍️ Ответить» on every inbox card.** A tap queues the same read-and-draft job: the agent reads the thread and writes the answer in my voice and in the thread's language. The card turns into the draft with «Отправить · Поправить · Не нужно» and rings once. On the live bot (19 Nov, a mail from OVHcloud) the tap to the ready draft took 56 seconds, on the first try. «Отправить» asks once more, naming the recipient, and only then the plain script with no model in it sends the reply from the right mailbox. For Telegram and LinkedIn messages there is no send path, so the card gets the text and a copy button.
 
 **The answer types itself, with a Stop button.** Telegram's `sendMessageDraft` (Bot API 9.3, open to all bots since 9.5) shows the reply growing in place instead of a «working…» line edited every 5 seconds, and `can_stop` puts a Stop button on it. Pressed during a long command, the bot said it was stopping within a second and the turn was dead 20 seconds later, one heartbeat. The old line stays behind a switch in D1, in case a client does not show drafts.
 
@@ -192,7 +195,7 @@ flowchart TB
     R7[7 Edits pass reply_markup]
   end
   subgraph Wall["Keep things out"]
-    R4[4 One send path]
+    R4[4 Two send paths]
     R5[5 Work content wall]
     R8[8 Family box off by default]
   end
@@ -204,7 +207,7 @@ flowchart TB
 
 **3. Scripts that launchd or a running job executes are never edited in place.** No single incident is logged for this one. It is a guard against the obvious failure: a shell script rewritten while a job reads it runs half of the old file and half of the new. The edit goes to a scratch copy, then an installer syntax-checks it, writes a temp file in the same directory and moves it over.
 
-**4. Nothing is sent in my name except one path.** Until 14 Nov card buttons were read-and-draft. Loosening it was a decision, not an accident, and the rule was rewritten to say exactly what is allowed: a Gmail draft, two taps, the owner's Telegram id, no model. No payments, forms, Telegram or LinkedIn sends.
+**4. Mail and posts on LinkedIn and X go out in my name by two paths only.** Until 14 Nov card buttons were read-and-draft. Loosening it was a decision, not an accident, and the rule was rewritten to say exactly what is allowed: a Gmail draft, two taps, the owner's Telegram id, no model. The second path was added on 8 December for my own posts on LinkedIn and X. No payments, no forms, no direct messages on Telegram or LinkedIn.
 
 **5. Work content never enters the bot.** Client work and this bot are separate worlds, and a bot that reads mail is one wrong mailbox away from mixing them; the near-misses of the first weeks made that concrete. Deny patterns live in a local file that is never in git, and a missing file is a refusal, not an empty list. The free-text route refuses work-origin text and logs only its length.
 

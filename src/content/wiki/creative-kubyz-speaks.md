@@ -4,6 +4,7 @@ kind: recipe
 title: "Make a kubyz speak your words"
 description: "Sing into one input, play a jaw harp on the other, and the kubyz pronounces your vowels. A free plugin, one setting, a before/after you can hear."
 created: 2026-10-18
+updated: 2026-12-24
 tags: [creative, music, kubyz, formant]
 publish: true
 index_line: "Recipe: voice in the sidechain of SuperDuper Formant (Follow) shapes a kubyz drone into your vowels; A/B dry vs shaped, full chain + TOML"
@@ -45,7 +46,7 @@ C: /media/creative/kubyz-speaks/shaped.mp3 | kubyz shaped by the voice
 |---|---|---|
 | Mode | Follow | track the vowels from the sidechain |
 | Glide | 22 ms | vowels slide instead of stepping |
-| Width | 0.9 | wide resonances |
+| Width | 0.9 | slightly narrow, voice-like resonances (1 is natural, above 1 is broad and airy) |
 | Drive | 0.3 | more harmonics for the resonances to bite on |
 | Mix | 0.95 | almost all shaped signal |
 | Output | +6 dB | make-up gain |

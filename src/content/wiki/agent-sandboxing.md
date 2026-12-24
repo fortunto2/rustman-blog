@@ -9,7 +9,7 @@ course_module: 1
 course_order: 5
 publish: true
 source_path: "1-methodology/agent-sandboxing.md"
-index_line: "Containing LLM agents on a Mac: built-in OS sandbox (Seatbelt/bubblewrap, lighter) or Lima VM; egress and credentials matter as much as filesystem; deny rules do not bind code the agent runs"
+index_line: "Containing LLM agents on a Mac: built-in OS sandbox (Seatbelt/bubblewrap, lighter) or a small VM (Vibe, Apple Container); egress and credentials matter as much as filesystem; deny rules do not bind code the agent runs"
 cover: https://rustman.org/covers/agent-sandboxing.webp
 ---
 
@@ -21,9 +21,9 @@ Coding agents (Claude Code, Codex, Gemini CLI) run with broad filesystem access.
 
 **Real case:** Codex reads files outside working directory even WITHOUT `--yolo`. A VM is the strongest isolation against this. Claude Code's native OS sandbox (Seatbelt on macOS, bubblewrap on Linux) is the lighter option; [[project-swarm]] uses it in its strict mode, for workers treated as untrusted.
 
-**Approaches:** Lima/Colima VMs on macOS (Apple Silicon), Docker Desktop (heavier), nsjail (Linux only). Among VMs, Lima is the light one: mounts the project directory read-write, the rest of the system stays invisible.
+**Approaches:** [Vibe](https://github.com/lynaghk/vibe) boots one Debian VM per project from a single small binary (Apple Silicon): the project folder is mounted read-write, and so are the agents' own folders such as `~/.claude` unless you pass `--no-default-mounts`; the rest of the system stays invisible. [Apple Container](https://github.com/apple/container) (macOS 26 and later) runs standard container images, each in its own VM. I passed over Lima: slow login (about 8 s), state its CLI changes under you, complicated configuration. Docker Desktop puts every container into one shared VM; nsjail is Linux only.
 
-**Pattern:** `limactl start agent-sandbox.yaml` → mount project dir → run agent inside → changes sync back to host. Config specifies CPU/RAM limits, network policy, shared directories.
+**Pattern:** `cd my-project && vibe --cpus 4 --ram 4096` → install and run the agent inside → changes land in the project folder on the host. For a code audit, mount the project read-only: `vibe --no-default-mounts --mount ~/my-project:/root/project:read-only`.
 
 ## What others found since (Oct 2026)
 

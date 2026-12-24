@@ -3,6 +3,7 @@ type: concept
 title: "Television (tv) — fuzzy terminal search for wiki and code"
 description: "How to set up tv (television) as interactive fuzzy finder for wiki, docs, stacks. Custom channels, ripgrep full-text search, bat preview."
 created: 2026-04-09
+updated: 2026-12-24
 tags: [tools, cli, search, productivity, terminal, rust]
 publish: true
 index_line: "Television (tv) fuzzy finder: custom wiki/docs channels, ripgrep full-text, bat preview. Three search tools compared"
@@ -123,5 +124,5 @@ Copy the `.toml` files to `~/.config/television/cable/`. Adjust paths in `[sourc
 
 - [[cli-first-testing]] — CLI-first approach to tooling
 - [[token-efficient-web-requests]] — FTS5 search is the lexical-first approach from this page
-- [[codegraph-guide]] — graph-based search (relationships, not text)
+- [[codegraph-guide]] — where a symbol or a package lives across projects
 - [[fff-agent-file-search]] — fff.nvim: same fuzzy-finder genre, but adds memory (frecency + combo boost) and an MCP surface for AI agents

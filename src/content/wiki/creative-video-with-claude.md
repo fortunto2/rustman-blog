@@ -37,7 +37,9 @@ beat, syncing subtitles) is gone.
 
 Two free skills from [solo-factory](https://github.com/fortunto2/solo-factory) do the work:
 `solo-transcribe` turns speech into text with timings on the Mac, and `solo-video-edit` holds the
-editing rules and the ffmpeg recipes (beats, shots, cuts, render). In a terminal with
+editing rules and the ffmpeg commands for cuts, sound and render. Beats and shot boundaries come from
+the free `life2film-engine` package ([[creative-skills]]), which the assistant installs when it needs
+them. In a terminal with
 [Claude Code](https://claude.com/claude-code):
 
 ```bash
