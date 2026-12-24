@@ -23,7 +23,7 @@ A USB-C cable between a Mac and a Linux box is already a network cable. The Mac 
 | Wi-Fi, a few minutes later | 0.11 Gbit/s (13 MB/s) | 0.16 Gbit/s (20 MB/s) |
 | **USB-C cable, one stream** | **1.99 Gbit/s (249 MB/s)** | **2.83 Gbit/s (354 MB/s)** |
 
-One thing is still open: some ssh logins from my Mac freeze, over Wi-Fi just as often as over the cable (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
+One thing is still open: some connections from my Mac break, over Wi-Fi just as over the cable (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
 
 ```mermaid
 flowchart LR
@@ -262,8 +262,8 @@ The unpatched driver failed there exactly as on the real box, which is what made
 
 ## What still breaks
 
-- **Some ssh connections from my Mac stall, but not because of the cable.** I first blamed the cable. Then I ran the same login in a loop on both paths at once: 7 of 107 froze over USB-C and 7 of 93 over Wi-Fi. In most of the frozen ones the data sat in the Mac's send queue. Both paths also froze at the same moments, within half a second. So the cause is outside the cable and the patched driver, most likely on the Mac. My suspect is a pair of VPN clients there that overwrite each other's DNS settings about 40 times a minute. I have not tested it yet.
-- **The cable itself looks clean.** I sent 8,100 pings, one of each size from 0 to 8,099 bytes, and every one came back on the first try. All five iperf3 runs, which the NAS starts, finished, and so did 144 of 144 plain TCP connections opened from the Mac.
+- **Connections from my Mac sometimes break, but not because of the cable.** I first blamed the cable. Then I ran the same login in a loop on both paths at once: 7 of 107 froze over USB-C and 7 of 93 over Wi-Fi. In most of the frozen ones the data sat in the Mac's send queue. Both paths also froze at the same moments, within half a second. Long transfers break the same way, and in one test a connection to a different computer on Wi-Fi broke in the same second. So the cause is outside the cable and the patched driver, most likely on the Mac. I have not found it yet. Until I do, I retry and compare checksums after every copy.
+- **The cable itself looks clean.** I sent 8,100 pings, one of each size from 0 to 8,099 bytes, and every one came back on the first try. All five iperf3 runs, which the NAS starts, finished.
 - **Real copies are slower than iperf3.** Over ssh I saw 46 to 91 MB/s, but another job was using the cable at the time, so treat it as a floor. The external hard disk on the NAS reads at 238 MB/s by itself, so for big files the disk, not the cable, would be the limit.
 - **It does not survive a reboot**, on purpose, until the stalls are explained.
 
