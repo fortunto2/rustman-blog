@@ -42,6 +42,10 @@
 /projects/project-visa-photo /projects/project-visayes/ 301
 /projects/project-visa-photo/ /projects/project-visayes/ 301
 /projects/project-visa-photo.md /projects/project-visayes.md 301
+# 2026-12-24: the Palomar entries are a section of the Lean page.
+/wiki/venue-palomar /wiki/work-lean-formalizations/ 301
+/wiki/venue-palomar/ /wiki/work-lean-formalizations/ 301
+/wiki/venue-palomar.md /wiki/work-lean-formalizations.md 301
 
 # 2026-11-01: posts and creative notes became ordinary wiki pages (one URL space).
 # Listed slug by slug so /creative/ and /creative/rss.xml stay where they are.
