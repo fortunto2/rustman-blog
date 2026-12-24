@@ -8,7 +8,7 @@ publish: true
 feed: true
 cover_number: "14 bytes"
 cover_label: "changed in the NAS's own driver"
-index_line: "Guide: Apple Silicon Mac ↔ Linux NAS (UGREEN DXP2800, UGOS kernel 6.18.15) network over a USB-C cable. Mac = USB 05ac:1905, two CDC NCM functions, no status endpoint → cdc_ncm 'bind() failure'. Mainline fix a5148bc2fa27 (two id_table rows) in 7.1/7.2/7.3, not in 6.12.y/6.18.y/7.0.y (checked 24 Dec 2026). new_id cannot replace it. No headers → patch the vendor .ko: 14 bytes of 94,992 (script on the page). Measured iperf3: NAS→Mac 1.99, Mac→NAS 2.83 Gbit/s vs Wi-Fi 0.11/0.16. Max working MTU 8178 (8192 frame cap). NAS firewall must allow the port. Open: some Mac-initiated ssh connections stall, data stuck in the Mac's send queue. A 2.5G adapter gives about the same speed with no kernel work."
+index_line: "Guide: Apple Silicon Mac ↔ Linux NAS (UGREEN DXP2800, UGOS kernel 6.18.15) network over a USB-C cable. Mac = USB 05ac:1905, two CDC NCM functions, no status endpoint → cdc_ncm 'bind() failure'. Mainline fix a5148bc2fa27 (two id_table rows) in 7.1/7.2/7.3, not in 6.12.y/6.18.y/7.0.y (checked 24 Dec 2026). new_id cannot replace it. No headers → patch the vendor .ko: 14 bytes of 94,992 (script on the page). Measured iperf3: NAS→Mac 1.99, Mac→NAS 2.83 Gbit/s vs Wi-Fi 0.11/0.16. Max working MTU 8178 (8192 frame cap). NAS firewall must allow the port. Open: ~7% of ssh logins from this Mac stall, over Wi-Fi as often as over the cable (7/93 vs 7/107), so not the driver. A 2.5G adapter gives about the same speed with no kernel work."
 cover: https://rustman.org/covers/mac-to-nas-over-usb-c.webp
 ---
 
@@ -23,7 +23,7 @@ A USB-C cable between a Mac and a Linux box is already a network cable. The Mac 
 | Wi-Fi, a few minutes later | 0.11 Gbit/s (13 MB/s) | 0.16 Gbit/s (20 MB/s) |
 | **USB-C cable, one stream** | **1.99 Gbit/s (249 MB/s)** | **2.83 Gbit/s (354 MB/s)** |
 
-It is not finished: some ssh connections from the Mac stall on this link (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
+One thing is still open: some ssh logins from my Mac freeze, over Wi-Fi just as often as over the cable (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
 
 ```mermaid
 flowchart LR
@@ -262,9 +262,8 @@ The unpatched driver failed there exactly as on the real box, which is what made
 
 ## What still breaks
 
-- **Some ssh connections from the Mac stall.** In one test 6 of 8 logins over the cable finished within 7 seconds; the other two froze in the middle of the key exchange. In a frozen one, 1,720 bytes sat in the Mac's send queue and never reached the NAS. A long transfer was cut once too.
-- **The cable itself looks clean.** I sent 8,100 pings, one of each size from 0 to 8,099 bytes, and every one came back on the first try. All five iperf3 runs, which the NAS starts, finished.
-- **So I suspect something on the Mac**, with a VPN client running there as the first candidate. That is a guess I have not tested.
+- **Some ssh connections from my Mac stall, but not because of the cable.** I first blamed the cable. Then I ran the same login in a loop on both paths at once: 7 of 107 froze over USB-C and 7 of 93 over Wi-Fi. In most of the frozen ones the data sat in the Mac's send queue. Both paths also froze at the same moments, within half a second. So the cause is outside the cable and the patched driver, most likely on the Mac. My suspect is a pair of VPN clients there that overwrite each other's DNS settings about 40 times a minute. I have not tested it yet.
+- **The cable itself looks clean.** I sent 8,100 pings, one of each size from 0 to 8,099 bytes, and every one came back on the first try. All five iperf3 runs, which the NAS starts, finished, and so did 144 of 144 plain TCP connections opened from the Mac.
 - **Real copies are slower than iperf3.** Over ssh I saw 46 to 91 MB/s, but another job was using the cable at the time, so treat it as a floor. The external hard disk on the NAS reads at 238 MB/s by itself, so for big files the disk, not the cable, would be the limit.
 - **It does not survive a reboot**, on purpose, until the stalls are explained.
 
