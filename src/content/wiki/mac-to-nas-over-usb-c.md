@@ -8,7 +8,7 @@ publish: true
 feed: true
 cover_number: "14 bytes"
 cover_label: "changed in the NAS's own driver"
-index_line: "Guide: Apple Silicon Mac ↔ Linux NAS (UGREEN DXP2800, UGOS kernel 6.18.15) network over a USB-C cable. Mac = USB 05ac:1905, two CDC NCM functions, no status endpoint → cdc_ncm 'bind() failure'. Mainline fix a5148bc2fa27 (two id_table rows) in 7.1/7.2/7.3, not in 6.12.y/6.18.y/7.0.y (checked 24 Dec 2026). new_id cannot replace it. No headers → patch the vendor .ko: 14 bytes of 94,992 (script on the page). Measured iperf3: NAS→Mac 1.99, Mac→NAS 2.83 Gbit/s vs Wi-Fi 0.11/0.16. Max working MTU 8178 (8192 frame cap). NAS firewall must allow the port. Open: ~7% of ssh logins from this Mac stall, over Wi-Fi as often as over the cable (7/93 vs 7/107), so not the driver. A 2.5G adapter gives about the same speed with no kernel work."
+index_line: "Guide: Apple Silicon Mac ↔ Linux NAS (UGREEN DXP2800, UGOS kernel 6.18.15) network over a USB-C cable. Mac = USB 05ac:1905, two CDC NCM functions, no status endpoint → cdc_ncm 'bind() failure'. Mainline fix a5148bc2fa27 (two id_table rows) in 7.1/7.2/7.3, not in 6.12.y/6.18.y/7.0.y (checked 24 Dec 2026). new_id cannot replace it. No headers → patch the vendor .ko: 14 bytes of 94,992 (script on the page). Measured iperf3: NAS→Mac 1.99, Mac→NAS 2.83 Gbit/s vs Wi-Fi 0.11/0.16. Max working MTU 8178 (8192 frame cap). NAS firewall must allow the port. 'No route to host' and frozen ssh from the Mac = macOS Local Network privacy on a third-party terminal app: 17/66 failed inside Orca, 0/215 from Terminal.app at the same time; fix per Apple TN3179 = AllowedWiFi/EthernetLocalNetworkAddresses (sudo defaults, restart; not applied yet). A 2.5G adapter gives about the same speed with no kernel work."
 cover: https://rustman.org/covers/mac-to-nas-over-usb-c.webp
 ---
 
@@ -23,7 +23,7 @@ A USB-C cable between a Mac and a Linux box is already a network cable. The Mac 
 | Wi-Fi, a few minutes later | 0.11 Gbit/s (13 MB/s) | 0.16 Gbit/s (20 MB/s) |
 | **USB-C cable, one stream** | **1.99 Gbit/s (249 MB/s)** | **2.83 Gbit/s (354 MB/s)** |
 
-One thing is still open: some connections from my Mac break, over Wi-Fi just as over the cable (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
+One trap cost me more time than the driver: macOS itself was cutting the connections (see "What still breaks"). If you want the speed and not the adventure, a 2.5G Ethernet adapter should get you about the same number with no kernel work.
 
 ```mermaid
 flowchart LR
@@ -262,10 +262,21 @@ The unpatched driver failed there exactly as on the real box, which is what made
 
 ## What still breaks
 
-- **Connections from my Mac sometimes break, but not because of the cable.** I first blamed the cable. Then I ran the same login in a loop on both paths at once: 7 of 107 froze over USB-C and 7 of 93 over Wi-Fi. In most of the frozen ones the data sat in the Mac's send queue. Both paths also froze at the same moments, within half a second. Long transfers break the same way, and in one test a connection to a different computer on Wi-Fi broke in the same second. So the cause is outside the cable and the patched driver, most likely on the Mac. I have not found it yet. Until I do, I retry and compare checksums after every copy.
+- **Connections from my Mac kept breaking, and it was macOS, not the cable.** Logins froze and long copies died with "No route to host", over USB-C and over Wi-Fi at the same moments. The cause is macOS's Local Network privacy check. The same login loop, run at the same time from two apps, failed 17 times out of 66 inside Orca, the app my coding agents run in, and 0 times out of 215 in Apple's Terminal. Apple's own rule explains the difference: tools started from Terminal are exempt, tools started from any other app are not. The system log shows macOS re-reading its app rules on every network change, and two VPN clients were changing the DNS settings about every 1.4 seconds. I think that is why it failed so often, but I have not tested that part.
 - **The cable itself looks clean.** I sent 8,100 pings, one of each size from 0 to 8,099 bytes, and every one came back on the first try. All five iperf3 runs, which the NAS starts, finished.
 - **Real copies are slower than iperf3.** Over ssh I saw 46 to 91 MB/s, but another job was using the cable at the time, so treat it as a floor. The external hard disk on the NAS reads at 238 MB/s by itself, so for big files the disk, not the cable, would be the limit.
-- **It does not survive a reboot**, on purpose, until the stalls are explained.
+- **It does not survive a reboot**, on purpose for now.
+
+### If your Mac says "No route to host" to things on your own network
+
+1. Run the same command from Apple's Terminal. If it works there every time, the network is fine and the privacy check is what stops you.
+2. Check that your terminal or editor is switched on in System Settings → Privacy & Security → Local Network.
+3. If it is on and connections still break, Apple documents an exception list for whole networks in [TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy). It lets every app on the Mac reach those addresses, so list only your own, and it needs a restart. I have not applied it yet:
+
+```sh
+sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddresses -array "192.168.1.0/24"
+sudo defaults write com.apple.network.local-network AllowedEthernetLocalNetworkAddresses -array "fe80::/64"
+```
 
 ## Is it worth it?
 
