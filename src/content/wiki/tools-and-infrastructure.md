@@ -41,6 +41,7 @@ in [[infra-two-tools]]; my own open-source tools are on [/projects/](/projects/)
 
 - [[own-searxng-for-agents]]: your own SearXNG with a Tavily-shaped API as web search for Claude Code, and the engine lessons with numbers
 - [[dns-320l-openwrt-without-uart]]: an old D-Link DNS-320L NAS moved to OpenWrt 25.12 with no serial cable, by un-marking one read-only partition in Alt-F's device tree
+- [[mac-to-nas-over-usb-c]]: a Mac and a Linux NAS joined by one USB-C cable at 2.0 to 2.8 Gbit/s, by changing 14 bytes in the NAS's own network driver
 - [[zero-trust-private-network]]: a private network on Cloudflare Zero Trust instead of a VPN: tunnels, Access logins for people and agents, SSH without keys, WARP private IPs
 
 ## Design references
