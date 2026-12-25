@@ -90,6 +90,7 @@ it. Ask "make it more ambient" and Claude switches the mode, bends the knobs, tu
 ## The kubyz elsewhere
 
 - [[project-kubizbeat|KubizBeat]], the kubyz on the iPhone.
+- [[project-shikhans|Shikhans in 3D]]: the kubyz theme over four hills of Bashkortostan, in the browser.
 - [[project-superduper-dsp|SuperDuper DSP]]: the Kubyz plugin for your DAW, a synthesized reed and mouth.
 
 Built on [LOAF BREAKER](https://github.com/FLEXOR-R/loaf-breaker) by FLEXOR, CHOPPAH by Laurens Profittlich and

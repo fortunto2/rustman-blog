@@ -168,7 +168,7 @@ Systems commonly layer them like this: BM25/FTS5, then graph queries, then vecto
 
 The vector result needs its caveat. The session index found 0 of 39 known sessions because it was stale: Claude Code deletes transcripts after 30 days, nothing re-read the disk, and the index and the disk shared no session. FTS5, which syncs first, found 32. That is a failure of freshness, not a comparison of ranking; I have not compared the two on a fresh session index. The cost measured on vectors themselves was a cold KB search of 14 s against 66 ms.
 
-What stayed is what Grep cannot do: symbol and package search across 195 repositories, the knowledge base, the session archive.
+What stayed is what Grep cannot do: symbol and package search across 194 repositories, the knowledge base, the session archive.
 
 **Key insight:** don't start with "semantic magic." Start with the simplest retrieval that handles your actual queries, and measure each layer you add against it. A stale index fails silently.
 

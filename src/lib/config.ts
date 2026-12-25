@@ -58,6 +58,11 @@ export const HERO_CARDS = [
     href: '/projects/project-superduper-dsp/',
   },
   {
+    title: 'Shikhans in 3D: four hills of Bashkortostan',
+    description: 'Fly, walk or cycle in the browser, from 1900 to today. One of the hills no longer exists',
+    href: 'https://shikhans.rustman.org/en/',
+  },
+  {
     title: 'Open Source',
     description: 'Rust crates, MCP servers, CLI tools. Code intelligence, invoicing, air quality',
     href: '/projects/',
